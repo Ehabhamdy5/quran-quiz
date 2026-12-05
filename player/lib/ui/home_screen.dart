@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('المسابقة القرآنية'),
+        title: const Text('اختبر معلوماتك القرآنية'),
         actions: [
           IconButton(
             tooltip: 'لوحة المتصدرين',

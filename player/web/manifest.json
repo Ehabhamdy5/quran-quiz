@@ -1,11 +1,11 @@
 {
-    "name": "quran_quiz",
-    "short_name": "quran_quiz",
+    "name": "اختبر معلوماتك القرآنية",
+    "short_name": "اختبر معلوماتك القرآنية",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "مسابقة في تفسير القرآن الكريم من مركز تفسير",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

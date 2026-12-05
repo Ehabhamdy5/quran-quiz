@@ -4,7 +4,7 @@ import './globals.css';
 
 const font = Noto_Kufi_Arabic({ subsets: ['arabic'], display: 'swap' });
 
-export const metadata: Metadata = { title: 'لوحة إدارة المسابقة القرآنية' };
+export const metadata: Metadata = { title: 'لوحة إدارة «اختبر معلوماتك القرآنية»' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
