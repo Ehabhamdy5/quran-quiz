@@ -41,7 +41,7 @@ export const questionSchema = z
   .object({
     prompt: z.string().trim().min(1, 'نص السؤال مطلوب'),
     type: z.enum(['mcq', 'true_false', 'visual', 'ordering'], { errorMap: () => ({ message: 'اختر نوع السؤال' }) }),
-    categoryId: z.number({ invalid_type_error: 'اختر التصنيف' }).int().min(1).max(4),
+    categoryId: z.number({ invalid_type_error: 'اختر التصنيف' }).int().min(1).max(6),
     difficulty: z.enum(['beginner', 'intermediate', 'advanced'], { errorMap: () => ({ message: 'اختر المستوى' }) }),
     benefit: z.string().trim().min(1, 'الفائدة مطلوبة'),
     sourceBook: z.string().trim().min(1, 'اسم المصدر مطلوب'),

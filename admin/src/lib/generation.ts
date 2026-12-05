@@ -10,6 +10,8 @@ export const CATEGORY_NAMES: Record<number, string> = {
   2: 'معاني الكلمات',
   3: 'قصص القرآن',
   4: 'قصص الأنبياء',
+  5: 'الأحكام',
+  6: 'أسباب النزول',
 };
 
 export const MAX_AYAT = 5;
@@ -33,7 +35,7 @@ export const requestSchema = z
     surah: z.number({ invalid_type_error: 'اختر السورة' }).int().min(1, 'رقم السورة بين 1 و114').max(114, 'رقم السورة بين 1 و114'),
     fromAyah: z.number({ invalid_type_error: 'حدّد أول آية' }).int().min(1, 'رقم الآية يبدأ من 1'),
     toAyah: z.number({ invalid_type_error: 'حدّد آخر آية' }).int().min(1, 'رقم الآية يبدأ من 1'),
-    categoryId: z.number({ invalid_type_error: 'اختر التصنيف' }).int().min(1).max(4),
+    categoryId: z.number({ invalid_type_error: 'اختر التصنيف' }).int().min(1).max(Object.keys(CATEGORY_NAMES).length),
     difficulty: z.enum(['beginner', 'intermediate', 'advanced'], { errorMap: () => ({ message: 'اختر المستوى' }) }),
     count: z.number().int().min(1, 'من سؤال إلى خمسة').max(MAX_QUESTIONS, 'من سؤال إلى خمسة'),
   })
