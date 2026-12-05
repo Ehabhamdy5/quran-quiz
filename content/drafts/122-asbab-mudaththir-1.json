@@ -1,0 +1,46 @@
+{
+  "request": {
+    "surah": 74,
+    "fromAyah": 1,
+    "toAyah": 1,
+    "categoryId": 6,
+    "difficulty": "beginner",
+    "count": 2
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "أين كان النبي ﷺ يجاور قبل أن ينزل عليه: ﴿يا أيها المدثر﴾، كما في حديث جابر؟",
+      "options": [
+        "بحراء",
+        "بغار ثور",
+        "بالمسجد الحرام",
+        "بالطائف"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "نودي النبي ﷺ فرفع رأسه فرأى جبريل، فقال: دثروني، فنزلت الآيات.",
+      "source": "wahidi_asbab",
+      "surah": 74,
+      "ayah": 1,
+      "evidence": "جاورت بحراء شهرا"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ماذا قال النبي ﷺ لأهله بعد أن رأى جبريل، فنزلت ﴿يا أيها المدثر﴾؟",
+      "options": [
+        "دثّروني دثّروني",
+        "أطعموني",
+        "أغلقوا الباب",
+        "اسقوني ماء"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "المدثر: المتغطي بثيابه، وأُمر بعدها بالإنذار.",
+      "source": "wahidi_asbab",
+      "surah": 74,
+      "ayah": 1,
+      "evidence": "فقلت دثروني دثروني"
+    }
+  ]
+}

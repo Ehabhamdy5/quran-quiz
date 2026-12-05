@@ -1,0 +1,58 @@
+{
+  "request": {
+    "surah": 2,
+    "fromAyah": 234,
+    "toAyah": 234,
+    "categoryId": 5,
+    "difficulty": "intermediate",
+    "count": 3
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "كم عدة المرأة غير الحامل إذا توفي زوجها، بنص الآية؟",
+      "options": [
+        "أربعة أشهر وعشرة أيام",
+        "ثلاثة أشهر",
+        "ستة أشهر",
+        "سنة كاملة"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "نصّت الآية على ﴿أربعة أشهر وعشرا﴾، وهي واجبة على المتوفى عنها غير الحامل.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 234,
+      "evidence": "مدة أربعة أشهر وعشرة أيام"
+    },
+    {
+      "type": "mcq",
+      "prompt": "مما تمتنع عنه المتوفى عنها زوجها في عدتها، بحسب المختصر:",
+      "options": [
+        "الزينة والزواج",
+        "الصلاة والصيام",
+        "الكلام مع أهلها",
+        "الإنفاق من مالها"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "تمتنع في العدة عن الخروج من بيت الزوج، وعن الزينة والزواج.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 234,
+      "evidence": "يمتنعن فيها عن الخروج من بيت الزوج، وعن الزينة والزواج"
+    },
+    {
+      "type": "true_false",
+      "prompt": "ذكر السعدي من حكمة هذه المدة تبيّن الحمل.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "في مدة الأربعة الأشهر يتبيّن الحمل، ويتحرك في الشهر الخامس.",
+      "source": "saadi",
+      "surah": 2,
+      "ayah": 234,
+      "evidence": "والحكمة في ذلك ليتبين الحمل"
+    }
+  ]
+}

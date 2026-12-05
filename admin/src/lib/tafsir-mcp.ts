@@ -1,7 +1,7 @@
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { GenerationError, type AyahContext, type TafsirSource } from './generation';
-import { TAFSIR_SOURCES } from './generation-schema';
+import { NUZOOL_SOURCES, TAFSIR_SOURCES } from './generation-schema';
 
 export type CallTool = (name: string, args: Record<string, unknown>) => Promise<unknown>;
 
@@ -26,6 +26,28 @@ export function readToolPayload(result: ToolResult): unknown {
 
 type TafsirEntry = { source: string; attribution: string; text: string; has_more?: boolean };
 
+/** يجمع أجزاء النص الطويل من أداة تعيد قائمة مداخل في الحقل listKey. */
+async function readParts(
+  call: CallTool,
+  tool: string,
+  listKey: 'tafsirs' | 'sources',
+  surah: number,
+  ayah: number,
+  source: string,
+) {
+  let text = '';
+  let attribution = '';
+  for (let part = 1; part <= MAX_PARTS; part++) {
+    const r = (await call(tool, { surah, ayah, sources: [source], part })) as Record<string, TafsirEntry[] | undefined>;
+    const entry = r?.[listKey]?.find((t) => t.source === source);
+    if (!entry?.text) break;
+    attribution = entry.attribution;
+    text += entry.text;
+    if (!entry.has_more) break;
+  }
+  return { attribution, text };
+}
+
 export function createTafsirSource(call: CallTool): TafsirSource {
   return {
     async getAyah(surah, ayah) {
@@ -34,19 +56,15 @@ export function createTafsirSource(call: CallTool): TafsirSource {
 
       const tafsirs: AyahContext['tafsirs'] = [];
       for (const source of TAFSIR_SOURCES) {
-        let text = '';
-        let attribution = '';
-        for (let part = 1; part <= MAX_PARTS; part++) {
-          const r = (await call('fetch_tafsir', { surah, ayah, sources: [source], part })) as { tafsirs?: TafsirEntry[] };
-          const entry = r?.tafsirs?.find((t) => t.source === source);
-          if (!entry) break;
-          attribution = entry.attribution;
-          text += entry.text;
-          if (!entry.has_more) break;
-        }
+        const { attribution, text } = await readParts(call, 'fetch_tafsir', 'tafsirs', surah, ayah, source);
         if (text) tafsirs.push({ source, attribution, text });
       }
       if (tafsirs.length === 0) throw new GenerationError(`لا يوجد تفسير للآية ${surah}:${ayah} في المختصر ولا السعدي`);
+      // أسباب النزول قليلة التغطية؛ تُضاف إن وُجدت للآية ولا يُشترط وجودها.
+      for (const source of NUZOOL_SOURCES) {
+        const { attribution, text } = await readParts(call, 'fetch_nuzool_reason', 'sources', surah, ayah, source);
+        if (text) tafsirs.push({ source, attribution, text });
+      }
 
       return { surah, ayah, text: a.text_uthmani || a.text, tafsirs };
     },

@@ -1,0 +1,46 @@
+{
+  "request": {
+    "surah": 59,
+    "fromAyah": 5,
+    "toAyah": 5,
+    "categoryId": 6,
+    "difficulty": "intermediate",
+    "count": 2
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "نخل أي قوم قطعه النبي ﷺ وحرّقه، فنزل قوله تعالى: ﴿ما قطعتم من لينة﴾؟",
+      "options": [
+        "بني النضير",
+        "بني قريظة",
+        "بني قينقاع",
+        "أهل خيبر"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "بيّن الله أن ما قُطع وما تُرك كان بإذنه، وليخزي الفاسقين.",
+      "source": "nuzool",
+      "surah": 59,
+      "ayah": 5,
+      "evidence": "حرق رسول الله صلى الله عليه وسلم نخل بني النضير"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿لينة﴾ في هذه الآية بحسب ابن عباس؟",
+      "options": [
+        "النخلة",
+        "الشجرة الصغيرة",
+        "الحصن",
+        "الزرع"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "اللينة النخلة، وكان القطع والترك بإذن الله.",
+      "source": "nuzool",
+      "surah": 59,
+      "ayah": 5,
+      "evidence": "اللينة النخلة"
+    }
+  ]
+}

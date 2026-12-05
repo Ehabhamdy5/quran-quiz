@@ -21,6 +21,7 @@ describe('createTafsirSource', () => {
     const source = createTafsirSource(async (name, args) => {
       calls.push(`${name}:${JSON.stringify(args)}`);
       if (name === 'fetch_ayah') return { surah: 112, ayah: 1, text: 'قل هو الله أحد', text_uthmani: 'قُلْ هُوَ ٱللَّهُ أَحَدٌ' };
+      if (name === 'fetch_nuzool_reason') return { surah: 112, ayah: 1, sources: [] };
       const [src] = args.sources as string[];
       if (src === 'mukhtasar_ar') {
         return { tafsirs: [{ source: 'mukhtasar_ar', attribution: 'المختصر', text: 'هو الله المنفرد بالألوهية' }] };
@@ -40,6 +41,29 @@ describe('createTafsirSource', () => {
       ],
     });
     expect(calls.filter((c) => c.includes('"saadi"'))).toHaveLength(2);
+  });
+
+  it('adds the أسباب النزول texts that exist for the ayah', async () => {
+    const source = createTafsirSource(async (name, args) => {
+      if (name === 'fetch_ayah') return { surah: 80, ayah: 1, text: 'عبس وتولى' };
+      if (name === 'fetch_tafsir') {
+        const [src] = args.sources as string[];
+        return { tafsirs: [{ source: src, attribution: src, text: `نص ${src}` }] };
+      }
+      const [src] = args.sources as string[];
+      if (src === 'wahidi_asbab') return { surah: 80, ayah: 1, sources: [], available: false };
+      return args.part === 1
+        ? { sources: [{ source: 'nuzool', attribution: 'أسباب النزول — الواحدي ولباب النقول', text: 'أنزل في ابن أم مكتوم ', has_more: true }] }
+        : { sources: [{ source: 'nuzool', attribution: 'أسباب النزول — الواحدي ولباب النقول', text: 'الأعمى', has_more: false }] };
+    });
+
+    const ctx = await source.getAyah(80, 1);
+    expect(ctx.tafsirs.map((t) => t.source)).toEqual(['mukhtasar_ar', 'saadi', 'nuzool']);
+    expect(ctx.tafsirs[2]).toEqual({
+      source: 'nuzool',
+      attribution: 'أسباب النزول — الواحدي ولباب النقول',
+      text: 'أنزل في ابن أم مكتوم الأعمى',
+    });
   });
 
   it('reports a missing ayah in Arabic', async () => {

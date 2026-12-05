@@ -1,0 +1,41 @@
+{
+  "request": {
+    "surah": 5,
+    "fromAyah": 101,
+    "toAyah": 101,
+    "categoryId": 6,
+    "difficulty": "intermediate",
+    "count": 2
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما السؤال الذي سأله الرجل فنزل قوله تعالى: ﴿لا تسألوا عن أشياء إن تبد لكم تسؤكم﴾، في حديث أنس؟",
+      "options": [
+        "من أبي؟",
+        "متى الساعة؟",
+        "أين أدخل؟",
+        "كم أعيش؟"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "نهى الله عن كثرة السؤال عما لا يعني، مما قد يسوء السائل إن أُجيب.",
+      "source": "nuzool",
+      "surah": 5,
+      "ayah": 101,
+      "evidence": "فقام ذاك الرجل فقال من أبي"
+    },
+    {
+      "type": "true_false",
+      "prompt": "في رواية ابن عباس أن قومًا كانوا يسألون النبي ﷺ استهزاءً، فنزلت الآية.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "قد يتعدد سبب النزول، والآية تشمل الصورتين.",
+      "source": "nuzool",
+      "surah": 5,
+      "ayah": 101,
+      "evidence": "كان قوم يسألون رسول الله صلى الله عليه وسلم استهزاء"
+    }
+  ]
+}

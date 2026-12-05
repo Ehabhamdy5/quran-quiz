@@ -1,0 +1,75 @@
+{
+  "request": {
+    "surah": 65,
+    "fromAyah": 4,
+    "toAyah": 4,
+    "categoryId": 5,
+    "difficulty": "intermediate",
+    "count": 4
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "كم عدة المطلقة التي يئست من الحيض لكبر سنها، بنص الآية؟",
+      "options": [
+        "ثلاثة أشهر",
+        "أربعة أشهر وعشر",
+        "ثلاث حيض",
+        "شهر واحد"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "جُعل كل شهر في مقابل حيضة لمن لا تحيض.",
+      "source": "mukhtasar_ar",
+      "surah": 65,
+      "ayah": 4,
+      "evidence": "فعدتهن ثلاثة أشهر"
+    },
+    {
+      "type": "true_false",
+      "prompt": "عدة الصغيرة التي لم تبلغ سن الحيض ثلاثة أشهر كذلك.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "قال تعالى: ﴿واللائي لم يحضن﴾ أي عدتهن ثلاثة أشهر كالآيسات.",
+      "source": "mukhtasar_ar",
+      "surah": 65,
+      "ayah": 4,
+      "evidence": "لصغرهن فعدتهن ثلاثة أشهر كذلك"
+    },
+    {
+      "type": "mcq",
+      "prompt": "متى تنتهي عدة الحامل المطلقة، بنص الآية؟",
+      "options": [
+        "بوضع حملها",
+        "بعد ثلاثة أشهر",
+        "بعد أربعة أشهر وعشر",
+        "بعد سنة"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "قال تعالى: ﴿وأولات الأحمال أجلهن أن يضعن حملهن﴾.",
+      "source": "mukhtasar_ar",
+      "surah": 65,
+      "ayah": 4,
+      "evidence": "إذا وضعن حملهن"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما ثمرة التقوى المذكورة في ختام الآية: ﴿ومن يتق الله يجعل له من أمره يسرا﴾؟",
+      "options": [
+        "تيسير أموره",
+        "كثرة ماله فقط",
+        "طول عمره",
+        "كثرة أولاده"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "من اتقى الله يسّر الله له أموره وسهّل له كل عسير.",
+      "source": "mukhtasar_ar",
+      "surah": 65,
+      "ayah": 4,
+      "evidence": "ييسر الله له أموره"
+    }
+  ]
+}

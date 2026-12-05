@@ -1,0 +1,41 @@
+{
+  "request": {
+    "surah": 5,
+    "fromAyah": 90,
+    "toAyah": 90,
+    "categoryId": 6,
+    "difficulty": "intermediate",
+    "count": 2
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ماذا أصاب سعدًا رضي الله عنه حين شرب مع نفر من الأنصار والمهاجرين، فنزل تحريم الخمر؟",
+      "options": [
+        "ضربه رجل بلحي جزور فجرح أنفه",
+        "سقط عن دابته",
+        "فاتته الصلاة",
+        "أُغمي عليه"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "تفاخروا وهم يشربون، فضُرب سعد فجُرح أنفه، فنزلت آية تحريم الخمر. والحديث في صحيح مسلم.",
+      "source": "nuzool",
+      "surah": 5,
+      "ayah": 90,
+      "evidence": "فأخذ رجل أحد لحيي الرأس، فضربني به فجرح بأنفي"
+    },
+    {
+      "type": "true_false",
+      "prompt": "كانت قصة سعد مع نفر الأنصار والمهاجرين قبل أن تُحرَّم الخمر.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "تدرّج تحريم الخمر، وكانت هذه الحادثة من أسباب نزول آية التحريم.",
+      "source": "nuzool",
+      "surah": 5,
+      "ayah": 90,
+      "evidence": "وذلك قبل أن تحرم الخمر"
+    }
+  ]
+}

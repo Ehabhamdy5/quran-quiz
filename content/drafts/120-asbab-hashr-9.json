@@ -1,0 +1,41 @@
+{
+  "request": {
+    "surah": 59,
+    "fromAyah": 9,
+    "toAyah": 9,
+    "categoryId": 6,
+    "difficulty": "intermediate",
+    "count": 2
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "في من نزل قوله تعالى: ﴿ويؤثرون على أنفسهم ولو كان بهم خصاصة﴾؟",
+      "options": [
+        "رجل من الأنصار أضاف ضيف النبي ﷺ",
+        "أبو بكر الصديق",
+        "عثمان بن عفان",
+        "رجل من المهاجرين"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "آثر الأنصاري وامرأته ضيف رسول الله ﷺ بقوت صبيانهما، وباتا جائعين.",
+      "source": "nuzool",
+      "surah": 59,
+      "ayah": 9,
+      "evidence": "فقال رجل من الأنصار أنا فانطلق به إلى امرأته"
+    },
+    {
+      "type": "true_false",
+      "prompt": "أطفأ الأنصاري وامرأته السراج ليُرِيا الضيف أنهما يأكلان معه.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "قال النبي ﷺ: «ضحك الله الليلة، أو عجب من فعالكما».",
+      "source": "nuzool",
+      "surah": 59,
+      "ayah": 9,
+      "evidence": "فجعلا يريانه أنهما يأكلان"
+    }
+  ]
+}

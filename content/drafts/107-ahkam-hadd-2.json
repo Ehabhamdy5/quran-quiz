@@ -1,0 +1,58 @@
+{
+  "request": {
+    "surah": 24,
+    "fromAyah": 2,
+    "toAyah": 2,
+    "categoryId": 5,
+    "difficulty": "intermediate",
+    "count": 3
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "كم جلدة حد الزاني والزانية البكرين، بنص الآية؟",
+      "options": [
+        "مئة جلدة",
+        "ثمانون جلدة",
+        "خمسون جلدة",
+        "أربعون جلدة"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "قال تعالى: ﴿فاجلدوا كل واحد منهما مائة جلدة﴾.",
+      "source": "mukhtasar_ar",
+      "surah": 24,
+      "ayah": 2,
+      "evidence": "فاجلدوا كل واحد منهما مئة جلدة"
+    },
+    {
+      "type": "true_false",
+      "prompt": "نهت الآية عن أن تمنع الرأفةُ من إقامة الحد أو تخفيفه.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "إقامة حدود الله من الإيمان بالله واليوم الآخر، ولا تعطَّل رحمةً بالجاني.",
+      "source": "mukhtasar_ar",
+      "surah": 24,
+      "ayah": 2,
+      "evidence": "بحيث لا تقيمون عليهما الحد أو تخففونه عنهما"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما الحكمة من حضور طائفة من المؤمنين إقامة الحد، بحسب المختصر؟",
+      "options": [
+        "الردع لهما ولغيرهما",
+        "تعليم طريقة الجلد",
+        "الشهادة على الزنا",
+        "إحصاء عدد الجلدات"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "في حضور المؤمنين إقامة الحد ردع للجانيين ولغيرهما.",
+      "source": "mukhtasar_ar",
+      "surah": 24,
+      "ayah": 2,
+      "evidence": "وردعا لهما ولغيرهما"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "request": {
+    "surah": 2,
+    "fromAyah": 196,
+    "toAyah": 196,
+    "categoryId": 6,
+    "difficulty": "intermediate",
+    "count": 3
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "في أي صحابي نزل قوله تعالى: ﴿ففدية من صيام أو صدقة أو نسك﴾؟",
+      "options": [
+        "كعب بن عجرة",
+        "كعب بن مالك",
+        "أبي بن كعب",
+        "سعد بن معاذ"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "قال كعب: نزلت فيّ خاصة، وهي لكم عامة؛ فالعبرة بعموم اللفظ لا بخصوص السبب.",
+      "source": "nuzool",
+      "surah": 2,
+      "ayah": 196,
+      "evidence": "فقال كعب رضي الله عنه نزلت في"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما الأذى الذي أصاب كعب بن عجرة فكان سببًا في نزول الآية؟",
+      "options": [
+        "القمل يتناثر على وجهه من رأسه",
+        "جرح في رأسه",
+        "حمّى شديدة",
+        "كسر في رجله"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "رخّص الله للمحرم الذي به أذى من رأسه أن يحلق ويفتدي.",
+      "source": "nuzool",
+      "surah": 2,
+      "ayah": 196,
+      "evidence": "والقمل يتناثر على وجهي"
+    },
+    {
+      "type": "true_false",
+      "prompt": "قال كعب بن عجرة عن الآية: نزلت فيّ خاصة، وهي لكم عامة.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "سبب النزول لا يخصّص الحكم بصاحبه.",
+      "source": "nuzool",
+      "surah": 2,
+      "ayah": 196,
+      "evidence": "فنزلت في خاصة وهي لكم عامة"
+    }
+  ]
+}

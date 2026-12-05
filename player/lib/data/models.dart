@@ -5,6 +5,8 @@ const categoryNames = <int, String>{
   2: 'معاني الكلمات',
   3: 'قصص القرآن',
   4: 'قصص الأنبياء',
+  5: 'الأحكام',
+  6: 'أسباب النزول',
 };
 
 const levelNames = <String, String>{

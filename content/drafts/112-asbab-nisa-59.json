@@ -1,0 +1,41 @@
+{
+  "request": {
+    "surah": 4,
+    "fromAyah": 59,
+    "toAyah": 59,
+    "categoryId": 6,
+    "difficulty": "intermediate",
+    "count": 2
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "في من نزل قوله تعالى: ﴿أطيعوا الله وأطيعوا الرسول وأولي الأمر منكم﴾، بحسب ابن عباس؟",
+      "options": [
+        "عبد الله بن حذافة",
+        "خالد بن الوليد",
+        "أسامة بن زيد",
+        "عمرو بن العاص"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "بعث النبي ﷺ عبد الله بن حذافة على سرية، فنزلت الآية في طاعة أولي الأمر.",
+      "source": "nuzool",
+      "surah": 4,
+      "ayah": 59,
+      "evidence": "نزلت في عبد الله بن حذافة بن قيس بن عدي"
+    },
+    {
+      "type": "true_false",
+      "prompt": "بعث النبي ﷺ عبد الله بن حذافة في سرية، وفيه نزلت آية طاعة أولي الأمر.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "طاعة أولي الأمر تابعة لطاعة الله ورسوله.",
+      "source": "nuzool",
+      "surah": 4,
+      "ayah": 59,
+      "evidence": "إذ بعثه النبي صلى الله عليه وسلم في سرية"
+    }
+  ]
+}
