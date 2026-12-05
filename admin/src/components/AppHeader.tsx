@@ -3,7 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { STATUS_LABELS } from '@/lib/status';
 import { signOut } from '@/app/login/actions';
 
-const linkCls = 'text-sm text-blue-800 hover:underline';
+const linkCls = 'text-sm text-brand-deep hover:underline';
 
 export async function AppHeader() {
   const supabase = await createClient();
@@ -36,10 +36,10 @@ export async function AppHeader() {
           </Link>
         </>
       )}
-      <Link href="/questions/generate" className="ms-auto text-sm text-emerald-800 hover:underline">
+      <Link href="/questions/generate" className="ms-auto text-sm text-brand-olive hover:underline">
         توليد مساعَد
       </Link>
-      <Link href="/questions/new" className="rounded bg-emerald-700 px-3 py-1.5 text-white">
+      <Link href="/questions/new" className="rounded bg-brand-olive px-3 py-1.5 text-white">
         سؤال جديد
       </Link>
       <form action={signOut}>

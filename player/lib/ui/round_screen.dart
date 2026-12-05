@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/game_api.dart';
 import '../data/models.dart';
+import 'brand.dart';
 import 'media_view.dart';
 import 'question_view.dart';
 import 'report_dialog.dart';
@@ -161,7 +162,7 @@ class _RoundScreenState extends State<RoundScreen> {
             : 'إجابة غير صحيحة';
     return [
       Card(
-        color: r.isCorrect ? Colors.green.shade50 : Colors.orange.shade50,
+        color: r.isCorrect ? BrandColors.correctTint : BrandColors.wrongTint,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

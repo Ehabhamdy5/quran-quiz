@@ -1,0 +1,92 @@
+{
+  "request": {
+    "surah": 74,
+    "fromAyah": 1,
+    "toAyah": 5,
+    "categoryId": 2,
+    "difficulty": "beginner",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿المدثر﴾ في قوله تعالى: ﴿يا أيها المدثر﴾؟",
+      "options": [
+        "المسافر",
+        "المريض",
+        "الخائف",
+        "المتغشي بثيابه"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "المدثر: المتغشي بثيابه، والخطاب للنبي ﷺ.",
+      "source": "mukhtasar_ar",
+      "surah": 74,
+      "ayah": 1,
+      "evidence": "يا أيها المتغشي بثيابه"
+    },
+    {
+      "type": "true_false",
+      "prompt": "ذكر السعدي أن المزمل والمدثر بمعنى واحد.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "المزمل والمدثر كلاهما بمعنى المتغطي بثيابه.",
+      "source": "saadi",
+      "surah": 74,
+      "ayah": 1,
+      "evidence": "تقدم أن المزمل والمدثر بمعنى واحد"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى قوله تعالى: ﴿قم فأنذر﴾؟",
+      "options": [
+        "قم فصلِّ بالليل",
+        "قم فهاجر",
+        "قم فاقرأ القرآن",
+        "انهض فخوّف من عذاب الله"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "أُمر النبي ﷺ بالإعلان بالدعوة وتخويف الناس من عذاب الله.",
+      "source": "mukhtasar_ar",
+      "surah": 74,
+      "ayah": 2,
+      "evidence": "انهض فخوف من عذاب الله"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى قوله تعالى: ﴿وربك فكبر﴾ بحسب السعدي؟",
+      "options": [
+        "عظّمه بالتوحيد",
+        "اذكره كثيرًا",
+        "اشكره على نعمه",
+        "استغفره"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "أي: عظّم ربك بالتوحيد، واجعل قصدك في إنذارك وجه الله.",
+      "source": "saadi",
+      "surah": 74,
+      "ayah": 3,
+      "evidence": "أي: عظمه بالتوحيد، واجعل قصدك في إنذارك وجه الله"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى قوله تعالى: ﴿والرجز فاهجر﴾ بحسب المختصر؟",
+      "options": [
+        "اهجر قومك",
+        "اترك مكة",
+        "ابتعد عن الشعر",
+        "ابتعد عن عبادة الأوثان"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "الرجز هنا الأوثان، فأُمر بالابتعاد عن عبادتها والبراءة منها.",
+      "source": "mukhtasar_ar",
+      "surah": 74,
+      "ayah": 5,
+      "evidence": "وابتعد عن عبادة الأوثان"
+    }
+  ]
+}

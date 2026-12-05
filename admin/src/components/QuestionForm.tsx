@@ -173,7 +173,7 @@ export function QuestionForm({
       <MediaFields placement="question" title="وسيط مع السؤال" d={defaults?.media.question ?? null} />
       <MediaFields placement="answer" title="شرح مرئي مع الإجابة" d={defaults?.media.answer ?? null} />
 
-      <button disabled={pending} className="rounded bg-emerald-700 px-4 py-2 text-white disabled:opacity-50">
+      <button disabled={pending} className="rounded bg-brand-olive px-4 py-2 text-white disabled:opacity-50">
         {pending ? 'جارٍ الحفظ…' : 'حفظ'}
       </button>
     </form>

@@ -68,7 +68,7 @@ class _StartScreenState extends State<StartScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(24),
                     child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                      Text('المسابقة القرآنية', style: theme.textTheme.headlineMedium, textAlign: TextAlign.center),
+                      Text('اختبر معلوماتك القرآنية', style: theme.textTheme.headlineMedium, textAlign: TextAlign.center),
                       const SizedBox(height: 8),
                       Text('أسئلة في التفسير ومعاني الكلمات وقصص القرآن، يراجعها الفريق العلمي لمركز تفسير.',
                           style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
