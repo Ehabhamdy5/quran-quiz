@@ -1,0 +1,92 @@
+{
+  "request": {
+    "surah": 4,
+    "fromAyah": 12,
+    "toAyah": 12,
+    "categoryId": 5,
+    "difficulty": "advanced",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "كم نصيب الزوج من زوجته إذا لم يكن لها ولد؟",
+      "options": [
+        "النصف",
+        "الربع",
+        "الثلث",
+        "الثمن"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "قال تعالى: ﴿ولكم نصف ما ترك أزواجكم إن لم يكن لهن ولد﴾.",
+      "source": "mukhtasar_ar",
+      "surah": 4,
+      "ayah": 12,
+      "evidence": "ولكم - أيها الأزواج - نصف ما تركت زوجاتكم"
+    },
+    {
+      "type": "mcq",
+      "prompt": "كم نصيب الزوج إذا كان لزوجته ولد، منه أو من غيره؟",
+      "options": [
+        "الربع",
+        "النصف",
+        "الثمن",
+        "السدس"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "ينقص نصيب الزوج من النصف إلى الربع بوجود الولد.",
+      "source": "mukhtasar_ar",
+      "surah": 4,
+      "ayah": 12,
+      "evidence": "فلكم الربع مما تركن من المال"
+    },
+    {
+      "type": "mcq",
+      "prompt": "كم نصيب الزوجة إذا كان لزوجها ولد؟",
+      "options": [
+        "الثمن",
+        "الربع",
+        "السدس",
+        "النصف"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "قال تعالى: ﴿فإن كان لكم ولد فلهن الثمن مما تركتم﴾.",
+      "source": "mukhtasar_ar",
+      "surah": 4,
+      "ayah": 12,
+      "evidence": "فلهن الثمن مما تركتم"
+    },
+    {
+      "type": "true_false",
+      "prompt": "الإخوة لأم إذا كانوا أكثر من واحد يشتركون في الثلث، يستوي فيه ذكرهم وأنثاهم.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "قال تعالى: ﴿فإن كانوا أكثر من ذلك فهم شركاء في الثلث﴾.",
+      "source": "mukhtasar_ar",
+      "surah": 4,
+      "ayah": 12,
+      "evidence": "يستوي في ذلك ذكرهم وأنثاهم"
+    },
+    {
+      "type": "mcq",
+      "prompt": "مما ذكره المختصر مثالًا للوصية التي تضر بالورثة:",
+      "options": [
+        "الوصية بأكثر من ثلث المال",
+        "الوصية للفقراء",
+        "الوصية ببناء مسجد",
+        "الوصية بالثلث فما دونه"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "قيّد الله الوصية بقوله: ﴿غير مضار﴾، فلا تُدخل الضرر على الورثة.",
+      "source": "mukhtasar_ar",
+      "surah": 4,
+      "ayah": 12,
+      "evidence": "كأن تكون وصية بأكثر من ثلث ماله"
+    }
+  ]
+}
