@@ -1,0 +1,87 @@
+{
+  "request": {
+    "surah": 111,
+    "fromAyah": 1,
+    "toAyah": 5,
+    "categoryId": 1,
+    "difficulty": "beginner",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿تبت﴾ في قوله تعالى: ﴿تبت يدا أبي لهب وتب﴾؟",
+      "options": [
+        "امتدت",
+        "ضعفت",
+        "خسرت",
+        "تعبت"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "خسرت يدا أبي لهب بخسران عمله، إذ كان يؤذي النبي ﷺ.",
+      "source": "mukhtasar_ar",
+      "surah": 111,
+      "ayah": 1,
+      "evidence": "خسرت يدا عم النبي صلى الله عليه وسلم أبي لهب"
+    },
+    {
+      "type": "mcq",
+      "prompt": "من المقصودة بـ﴿حمالة الحطب﴾ في سورة المسد؟",
+      "options": [
+        "أم جميل زوجة أبي لهب",
+        "هند بنت عتبة",
+        "زوجة أبي جهل",
+        "امرأة من ثقيف"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "حمالة الحطب: أم جميل زوجة أبي لهب، وكانت شديدة الأذى للنبي ﷺ.",
+      "source": "mukhtasar_ar",
+      "surah": 111,
+      "ayah": 4,
+      "evidence": "وستدخلها زوجته أم جميل"
+    },
+    {
+      "type": "true_false",
+      "prompt": "من أذى أم جميل للنبي ﷺ أنها كانت تلقي الشوك في طريقه، بحسب المختصر.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "كانت تؤذي النبي ﷺ بإلقاء الشوك في طريقه، وتتعاون مع زوجها على الإثم والعدوان.",
+      "source": "mukhtasar_ar",
+      "surah": 111,
+      "ayah": 4,
+      "evidence": "تؤذي النبي صلى الله عليه وسلم بإلقاء الشوك في طريقه"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿جيدها﴾ في قوله تعالى: ﴿في جيدها حبل من مسد﴾؟",
+      "options": [
+        "يدها",
+        "ظهرها",
+        "رأسها",
+        "عنقها"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "في عنقها حبل محكم الفتل تُساق به إلى النار.",
+      "source": "mukhtasar_ar",
+      "surah": 111,
+      "ayah": 5,
+      "evidence": "في عنقها حبل محكم الفتل"
+    },
+    {
+      "type": "true_false",
+      "prompt": "نزلت سورة المسد وأبو لهب وامرأته على قيد الحياة، فأخبرت أنهما سيعذّبان في النار، فلم يُسلما.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "هذه آية باهرة: أخبر الله بمصيرهما وهما حيّان، فوقع كما أخبر.",
+      "source": "saadi",
+      "surah": 111,
+      "ayah": 5,
+      "evidence": "الله أنزل هذه السورة وأبو لهب وامرأته لم يهلكا"
+    }
+  ]
+}
