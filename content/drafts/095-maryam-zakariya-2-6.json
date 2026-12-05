@@ -1,0 +1,92 @@
+{
+  "request": {
+    "surah": 19,
+    "fromAyah": 2,
+    "toAyah": 6,
+    "categoryId": 4,
+    "difficulty": "beginner",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "كيف دعا زكريا ربه، كما في قوله تعالى: ﴿إذ نادى ربه نداء خفيا﴾؟",
+      "options": [
+        "دعاءً خفيًّا",
+        "بصوت عالٍ أمام قومه",
+        "في المسجد أمام الناس",
+        "بالكتابة"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "دعا زكريا ربه دعاءً خفيًّا؛ ليكون أكمل إخلاصًا وأقرب إلى الإجابة.",
+      "source": "mukhtasar_ar",
+      "surah": 19,
+      "ayah": 3,
+      "evidence": "إذ دعا ربه سبحانه دعاء خفيا ليكون أقرب إلى الإجابة"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿وهن العظم مني﴾ في دعاء زكريا؟",
+      "options": [
+        "ضعفت عظامي",
+        "انكسرت عظامي",
+        "قويت عظامي",
+        "مرضت"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "توسّل زكريا إلى ربه بضعفه وعجزه، وهذا من أحب الوسائل إلى الله.",
+      "source": "mukhtasar_ar",
+      "surah": 19,
+      "ayah": 4,
+      "evidence": "ضعفت عظامي"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى قول زكريا: ﴿ولم أكن بدعائك رب شقيا﴾؟",
+      "options": [
+        "لم أكن خائبًا في دعائي لك",
+        "لم أكن تعيسًا في حياتي",
+        "لم أكن أدعو كثيرًا",
+        "لم أكن عاصيًا"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "توسّل زكريا بعادة الله في إجابته: كلما دعاه أجابه.",
+      "source": "mukhtasar_ar",
+      "surah": 19,
+      "ayah": 4,
+      "evidence": "ولم أكن خائبا في دعائي لك"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما المراد بـ﴿عاقرا﴾ في قوله: ﴿وكانت امرأتي عاقرا﴾؟",
+      "options": [
+        "عقيمًا لا تلد",
+        "كبيرة في السن فقط",
+        "مريضة",
+        "غائبة عنه"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "مع عقم امرأته وكبر سنه سأل زكريا ربه الولد، والله على كل شيء قدير.",
+      "source": "mukhtasar_ar",
+      "surah": 19,
+      "ayah": 5,
+      "evidence": "وكانت امرأتي عقيما لا تلد"
+    },
+    {
+      "type": "true_false",
+      "prompt": "طلب زكريا الولد ليرث عنه المال والملك.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": false,
+      "benefit": "طلب ولدًا يرث عنه النبوة ويقوم بالدين من بعده.",
+      "source": "mukhtasar_ar",
+      "surah": 19,
+      "ayah": 6,
+      "evidence": "يرث النبوة عني"
+    }
+  ]
+}
