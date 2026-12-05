@@ -1,0 +1,70 @@
+{
+  "request": {
+    "surah": 24,
+    "fromAyah": 4,
+    "toAyah": 4,
+    "categoryId": 5,
+    "difficulty": "intermediate",
+    "count": 4
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "كم شاهدًا يلزم من يرمي المحصنات بالفاحشة بنص الآية؟",
+      "options": [
+        "أربعة شهداء",
+        "شاهدان",
+        "ثلاثة شهداء",
+        "شاهد واحد"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "من لم يأتِ بأربعة شهداء على ما رمى به أقيم عليه حد القذف.",
+      "source": "mukhtasar_ar",
+      "surah": 24,
+      "ayah": 4,
+      "evidence": "ثم لم يأتوا بأربعة شهود"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما حد القاذف الذي لم يأت بالشهداء، بنص الآية؟",
+      "options": [
+        "ثمانون جلدة",
+        "مئة جلدة",
+        "أربعون جلدة",
+        "السجن سنة"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "قال تعالى: ﴿فاجلدوهم ثمانين جلدة﴾، صيانةً للأعراض.",
+      "source": "mukhtasar_ar",
+      "surah": 24,
+      "ayah": 4,
+      "evidence": "فاجلدوهم -أيها الحكام - ثمانين جلدة"
+    },
+    {
+      "type": "true_false",
+      "prompt": "بنص الآية، من عقوبة القاذف ألا تُقبل له شهادة.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "رتّبت الآية على القاذف ثلاثة أحكام: الجلد، ورد الشهادة، والحكم بفسقه.",
+      "source": "mukhtasar_ar",
+      "surah": 24,
+      "ayah": 4,
+      "evidence": "ولا تقبلوا لهم شهادة أبدا"
+    },
+    {
+      "type": "true_false",
+      "prompt": "يدخل في حكم الآية من رمى الرجال العفيفين، كما ذكر المختصر.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "قذف الرجل العفيف كقذف المرأة العفيفة في الحكم.",
+      "source": "mukhtasar_ar",
+      "surah": 24,
+      "ayah": 4,
+      "evidence": "والأعفاء من الرجال مثلهن"
+    }
+  ]
+}

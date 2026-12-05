@@ -1,0 +1,92 @@
+{
+  "request": {
+    "surah": 5,
+    "fromAyah": 6,
+    "toAyah": 6,
+    "categoryId": 5,
+    "difficulty": "intermediate",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "أي الأعضاء الآتية يُمسح في الوضوء ولا يُغسل، بنص الآية؟",
+      "options": [
+        "الرأس",
+        "الوجه",
+        "اليدان",
+        "الرجلان"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "أمرت الآية بغسل الوجه واليدين والرجلين، ومسح الرأس.",
+      "source": "mukhtasar_ar",
+      "surah": 5,
+      "ayah": 6,
+      "evidence": "وتمسحوا برؤوسكم"
+    },
+    {
+      "type": "mcq",
+      "prompt": "إلى أين تُغسل اليدان في الوضوء، بحسب المختصر؟",
+      "options": [
+        "مع المرفقين",
+        "إلى الكوعين",
+        "إلى نصف الذراع",
+        "إلى الكتفين"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "قال تعالى: ﴿وأيديكم إلى المرافق﴾، والمرافق داخلة في الغسل.",
+      "source": "mukhtasar_ar",
+      "surah": 5,
+      "ayah": 6,
+      "evidence": "وتغسلوا أيديكم مع مرافقها"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما الذي أُمر به المُحدث حدثًا أكبر في قوله تعالى: ﴿وإن كنتم جنبا فاطهروا﴾؟",
+      "options": [
+        "الاغتسال",
+        "الوضوء فقط",
+        "التيمم مطلقًا",
+        "غسل اليدين"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "الجنب يتطهر بالاغتسال، فإن لم يجد الماء تيمّم.",
+      "source": "mukhtasar_ar",
+      "surah": 5,
+      "ayah": 6,
+      "evidence": "وإن كنتم محدثين حدثا أكبر فاغتسلوا"
+    },
+    {
+      "type": "true_false",
+      "prompt": "بنص الآية، يُشرع التيمم لمن لم يجد الماء.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "شرع الله التيمم بديلًا عن الماء عند فقده أو عند المرض، رفعًا للحرج.",
+      "source": "mukhtasar_ar",
+      "surah": 5,
+      "ayah": 6,
+      "evidence": "ولم تجدوا ماء بعد البحث عنه لتتطهروا به"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿فتيمموا صعيدا طيبا﴾ بحسب المختصر؟",
+      "options": [
+        "فاقصدوا وجه الأرض",
+        "فاغسلوا بالماء الطاهر",
+        "فاتركوا الصلاة",
+        "فانتظروا الماء"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "يقصد المتيمم وجه الأرض، فيضربه بيديه ويمسح وجهه ويديه.",
+      "source": "mukhtasar_ar",
+      "surah": 5,
+      "ayah": 6,
+      "evidence": "فاقصدوا وجه الأرض"
+    }
+  ]
+}
