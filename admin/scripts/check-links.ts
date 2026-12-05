@@ -1,9 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 import { runLinkCheck } from '../src/lib/link-check';
+import { normalizeSupabaseUrl } from '../src/lib/supabase-url';
 
 async function main() {
-  const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = normalizeSupabaseUrl(process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   if (!url || !key) {
     console.error('اضبط SUPABASE_URL و SUPABASE_SERVICE_ROLE_KEY');
     process.exit(1);

@@ -6,6 +6,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { parseDraftFile } from '../src/lib/draft-file';
 import { generateDrafts, GenerationError } from '../src/lib/generation';
 import { connectTafsirMcp } from '../src/lib/tafsir-mcp';
+import { normalizeSupabaseUrl } from '../src/lib/supabase-url';
 
 async function main() {
   const args = process.argv.slice(2);
@@ -20,8 +21,8 @@ async function main() {
   let db: SupabaseClient | null = null;
   let authorId = '';
   if (!dryRun) {
-    const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const url = normalizeSupabaseUrl(process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL);
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
     const email = process.env.DRAFT_AUTHOR_EMAIL?.toLowerCase();
     if (!url || !key || !email) {
       console.error('للحفظ اضبط SUPABASE_URL و SUPABASE_SERVICE_ROLE_KEY و DRAFT_AUTHOR_EMAIL (كاتب تُنسب إليه المسودات)');

@@ -1,10 +1,11 @@
 // ينشئ أول حساب مدير في مشروع جديد (أو يرقّي حسابًا موجودًا إلى مدير).
 //   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... ADMIN_EMAIL=... ADMIN_PASSWORD=... ADMIN_NAME=... npm run bootstrap-admin
 import { createClient } from '@supabase/supabase-js';
+import { normalizeSupabaseUrl } from '../src/lib/supabase-url';
 
 async function main() {
-  const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = normalizeSupabaseUrl(process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL);
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD;
   const name = process.env.ADMIN_NAME?.trim() || 'المدير';
