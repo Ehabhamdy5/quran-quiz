@@ -1,0 +1,41 @@
+{
+  "request": {
+    "surah": 66,
+    "fromAyah": 1,
+    "toAyah": 1,
+    "categoryId": 6,
+    "difficulty": "intermediate",
+    "count": 2
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما الذي حلف النبي ﷺ ألا يعود إليه، فنزل قوله تعالى ﴿لم تحرم ما أحل الله لك﴾، في حديث عائشة؟",
+      "options": [
+        "شرب العسل",
+        "أكل اللحم",
+        "أكل التمر",
+        "شرب اللبن"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "حديث عائشة في الصحيحين: شرب ﷺ عسلًا عند زينب بنت جحش ثم قال: لن أعود له.",
+      "source": "nuzool",
+      "surah": 66,
+      "ayah": 1,
+      "evidence": "لا، بل شربت عسلا عند زينب بنت جحش، ولن أعود له"
+    },
+    {
+      "type": "true_false",
+      "prompt": "في رواية ابن عباس أن العسل الذي شربه النبي ﷺ كان عند سودة رضي الله عنها.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "تعددت الروايات في من شرب عندها ﷺ العسل، ورواية ابن عباس حسّنها المحقق.",
+      "source": "nuzool",
+      "surah": 66,
+      "ayah": 1,
+      "evidence": "كان رسول الله صلى الله عليه وسلم يشرب عند سودة العسل"
+    }
+  ]
+}

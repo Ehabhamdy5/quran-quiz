@@ -1,0 +1,29 @@
+{
+  "request": {
+    "surah": 112,
+    "fromAyah": 1,
+    "toAyah": 1,
+    "categoryId": 6,
+    "difficulty": "intermediate",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ماذا طلب المشركون من النبي ﷺ فنزل قوله تعالى ﴿قل هو الله أحد﴾؟",
+      "options": [
+        "انسب لنا ربك",
+        "أرنا ربك جهرة",
+        "اجعل لنا إلهًا",
+        "ائتنا بملَك"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "رواه الترمذي عن أبيّ بن كعب، وحسّنه الألباني.",
+      "source": "nuzool",
+      "surah": 112,
+      "ayah": 1,
+      "evidence": "انسب لنا ربك"
+    }
+  ]
+}

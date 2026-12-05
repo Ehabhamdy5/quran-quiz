@@ -1,0 +1,41 @@
+{
+  "request": {
+    "surah": 3,
+    "fromAyah": 128,
+    "toAyah": 128,
+    "categoryId": 6,
+    "difficulty": "intermediate",
+    "count": 2
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "متى نزل قوله تعالى ﴿ليس لك من الأمر شيء﴾؟",
+      "options": [
+        "يوم أحد، حين كُسرت رباعيته وشُجّ رأسه",
+        "يوم بدر",
+        "يوم الخندق",
+        "يوم حنين"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "نزلت يوم أحد لما أصيب النبي ﷺ. والحديث في صحيح مسلم.",
+      "source": "nuzool",
+      "surah": 3,
+      "ayah": 128,
+      "evidence": "كسرت رباعيته يوم أحد، وشج في رأسه"
+    },
+    {
+      "type": "true_false",
+      "prompt": "قال النبي ﷺ يوم أحد: «كيف يفلح قوم شجّوا نبيهم وكسروا رباعيته وهو يدعوهم إلى الله»، فنزل قوله تعالى ﴿ليس لك من الأمر شيء﴾.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "نزلت الآية تعليمًا بأن الأمر كله لله، يتوب على من يشاء ويعذب من يشاء.",
+      "source": "nuzool",
+      "surah": 3,
+      "ayah": 128,
+      "evidence": "كيف يفلح قوم شجوا نبيهم وكسروا رباعيته"
+    }
+  ]
+}
