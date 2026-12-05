@@ -15,7 +15,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # مثبّت: الإصدار 3 جعل «db push» يستهدف القاعدة المحلية افتراضيًا.
+          version: 3.5.0
       - name: Check secrets
         run: |
           if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$SUPABASE_DB_PASSWORD" ] || [ -z "$SUPABASE_PROJECT_REF" ]; then
@@ -23,4 +24,4 @@ jobs:
             exit 1
           fi
       - run: supabase link --project-ref "$SUPABASE_PROJECT_REF" -p "$SUPABASE_DB_PASSWORD"
-      - run: supabase db push -p "$SUPABASE_DB_PASSWORD"
+      - run: supabase db push --remote --yes -p "$SUPABASE_DB_PASSWORD"
