@@ -31,7 +31,7 @@ export function MemberForm() {
           ))}
         </ul>
       ) : null}
-      {state?.message ? <p className="text-sm text-emerald-700">{state.message}</p> : null}
+      {state?.message ? <p className="text-sm text-brand-olive">{state.message}</p> : null}
       <div className="grid gap-3 sm:grid-cols-2">
         <input name="displayName" required placeholder="الاسم" className={inputCls} />
         <input name="email" type="email" required placeholder="البريد الإلكتروني" dir="ltr" className={inputCls} />
@@ -44,7 +44,7 @@ export function MemberForm() {
           ))}
         </select>
       </div>
-      <button disabled={pending} className="rounded bg-emerald-700 px-4 py-2 text-white disabled:opacity-50">
+      <button disabled={pending} className="rounded bg-brand-olive px-4 py-2 text-white disabled:opacity-50">
         {pending ? 'جارٍ الإنشاء…' : 'إنشاء الحساب'}
       </button>
     </form>

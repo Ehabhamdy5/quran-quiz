@@ -20,7 +20,7 @@ export function RoleForm({ id, role }: { id: string; role: Role }) {
         حفظ
       </button>
       {state?.errors.length ? <span className="text-sm text-red-700">{state.errors.join('، ')}</span> : null}
-      {state?.message ? <span className="text-sm text-emerald-700">{state.message}</span> : null}
+      {state?.message ? <span className="text-sm text-brand-olive">{state.message}</span> : null}
     </form>
   );
 }

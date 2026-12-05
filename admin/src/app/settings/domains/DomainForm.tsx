@@ -9,7 +9,7 @@ export function DomainForm() {
     <form action={action} className="space-y-2">
       <div className="flex gap-2">
         <input name="domain" required dir="ltr" placeholder="tafsir.net" className="flex-1 rounded border p-2" />
-        <button disabled={pending} className="rounded bg-emerald-700 px-4 py-2 text-white disabled:opacity-50">
+        <button disabled={pending} className="rounded bg-brand-olive px-4 py-2 text-white disabled:opacity-50">
           إضافة
         </button>
       </div>

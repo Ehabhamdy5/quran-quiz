@@ -64,7 +64,7 @@ export function GenerateForm() {
             <input name="count" type="number" min={1} max={MAX_QUESTIONS} defaultValue={3} required className={inputCls} />
           </Field>
         </div>
-        <button disabled={pending} className="rounded bg-emerald-700 px-4 py-2 text-white disabled:opacity-50">
+        <button disabled={pending} className="rounded bg-brand-olive px-4 py-2 text-white disabled:opacity-50">
           {pending ? 'جارٍ جلب التفسير واقتراح الأسئلة… قد يستغرق دقيقة' : 'اقترح أسئلة'}
         </button>
       </form>
@@ -86,7 +86,7 @@ export function GenerateForm() {
             <ul className="list-disc space-y-1 ps-6">
               {state.created.map((q) => (
                 <li key={q.id}>
-                  <Link href={`/questions/${q.id}`} className="text-blue-800 hover:underline">
+                  <Link href={`/questions/${q.id}`} className="text-brand-deep hover:underline">
                     {q.prompt}
                   </Link>
                 </li>

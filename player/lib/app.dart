@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'data/game_api.dart';
+import 'ui/brand.dart';
 import 'ui/start_screen.dart';
 
 class QuizApp extends StatelessWidget {
@@ -15,7 +16,7 @@ class QuizApp extends StatelessWidget {
       locale: const Locale('ar'),
       supportedLocales: const [Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0F766E))),
+      theme: buildBrandTheme(),
       home: StartScreen(api: api),
     );
   }

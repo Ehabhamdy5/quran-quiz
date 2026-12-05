@@ -12,7 +12,7 @@ export default function LoginPage() {
         <input name="email" type="email" required placeholder="البريد الإلكتروني" dir="ltr" className="w-full rounded border p-2" />
         <input name="password" type="password" required placeholder="كلمة المرور" dir="ltr" className="w-full rounded border p-2" />
         {error && <p className="text-sm text-red-700">{error}</p>}
-        <button disabled={pending} className="w-full rounded bg-emerald-700 p-2 text-white disabled:opacity-50">
+        <button disabled={pending} className="w-full rounded bg-brand-olive p-2 text-white disabled:opacity-50">
           دخول
         </button>
       </form>

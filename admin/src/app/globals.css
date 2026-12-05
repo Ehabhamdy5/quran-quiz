@@ -5,6 +5,15 @@
   --foreground: #171717;
 }
 
+@theme {
+  /* هوية مركز تفسير */
+  --color-brand-olive: #617335;
+  --color-brand-deep: #4A5624;
+  --color-brand-gold: #A58646;
+  --color-brand-cream: #F7F1E5;
+  --color-brand-paper: #FAF6EB;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

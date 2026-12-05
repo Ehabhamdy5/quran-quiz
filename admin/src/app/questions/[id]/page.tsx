@@ -24,7 +24,7 @@ function QuestionSummary({ q }: { q: QuestionRow }) {
           <dd>
             <ol className="list-decimal ps-5">
               {q.options.map((o, i) => (
-                <li key={i} className={q.correct_answer === i ? 'font-bold text-emerald-800' : ''}>
+                <li key={i} className={q.correct_answer === i ? 'font-bold text-brand-olive' : ''}>
                   {o}
                 </li>
               ))}
@@ -89,8 +89,8 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
       )}
 
       {q.source_excerpt && (
-        <figure className="rounded border border-emerald-200 bg-emerald-50 p-3">
-          <figcaption className="mb-1 text-sm font-medium text-emerald-900">
+        <figure className="rounded border border-brand-olive/30 bg-brand-paper p-3">
+          <figcaption className="mb-1 text-sm font-medium text-brand-deep">
             الاقتباس الذي بُني عليه السؤال: {q.source_book}، {q.source_page}
           </figcaption>
           <blockquote className="text-gray-900">«{q.source_excerpt}»</blockquote>

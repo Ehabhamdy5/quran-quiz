@@ -65,7 +65,7 @@ export default async function QuestionsPage({
             {data.map((q) => (
               <tr key={q.id} className="border-b hover:bg-gray-50">
                 <td className="p-2">
-                  <Link href={`/questions/${q.id}`} className="text-blue-800 hover:underline">
+                  <Link href={`/questions/${q.id}`} className="text-brand-deep hover:underline">
                     {q.prompt}
                   </Link>
                   {q.origin === 'ai' && <span className="ms-2 rounded bg-amber-100 px-1.5 text-xs text-amber-900">آلي</span>}
