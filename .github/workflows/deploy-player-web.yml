@@ -26,6 +26,9 @@ jobs:
             echo "::error::Add SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in Settings > Secrets and variables > Actions"
             exit 1
           fi
+          # يكفي أصل الرابط؛ نحذف أي «/» أو مسار أو مسافة نُسخت معه من لوحة Supabase.
+          echo "PLAYER_SUPABASE_URL=$(echo "$SUPABASE_URL" | sed -E 's#^[[:space:]]*(https?://[^/[:space:]]+).*#\1#')" >> "$GITHUB_ENV"
+          echo "PLAYER_SUPABASE_KEY=$(echo "$SUPABASE_PUBLISHABLE_KEY" | tr -d '[:space:]')" >> "$GITHUB_ENV"
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -34,8 +37,8 @@ jobs:
       - run: >
           flutter build web --release --no-web-resources-cdn
           --base-href "/${{ github.event.repository.name }}/"
-          --dart-define=SUPABASE_URL=$SUPABASE_URL
-          --dart-define=SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY
+          --dart-define=SUPABASE_URL=$PLAYER_SUPABASE_URL
+          --dart-define=SUPABASE_PUBLISHABLE_KEY=$PLAYER_SUPABASE_KEY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: player/build/web
