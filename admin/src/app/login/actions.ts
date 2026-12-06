@@ -9,7 +9,12 @@ export async function login(_prev: string | null, fd: FormData): Promise<string 
     email: String(fd.get('email') ?? ''),
     password: String(fd.get('password') ?? ''),
   });
-  if (error) return 'البريد أو كلمة المرور غير صحيحة';
+  if (error) {
+    if (error.code === 'invalid_credentials') return 'البريد أو كلمة المرور غير صحيحة';
+    if (error.code === 'email_not_confirmed') return 'البريد لم يُؤكَّد بعد؛ أكّده من لوحة Supabase';
+    // خطأ في الإعداد (رابط المشروع أو المفتاح) لا في بيانات الدخول؛ نُظهره كما هو ليسهل إصلاحه.
+    return `تعذّر الدخول: ${error.message}`;
+  }
   // حسابات اللاعبين تسجّل الدخول في التطبيق، لا في لوحة الفريق.
   const { data: role } = await supabase.rpc('my_role');
   if (!role) {
