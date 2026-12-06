@@ -17,7 +17,7 @@ export function TransitionPanel({
   if (targets.length === 0) return null;
 
   return (
-    <form action={formAction} className="space-y-2 rounded border bg-white p-4">
+    <form action={formAction} className="space-y-2 rounded border bg-brand-paper p-4">
       {state?.errors.length ? <p className="text-sm text-red-700">{state.errors.join('، ')}</p> : null}
       {generated && targets.includes('approved') && (
         <p className="text-sm text-amber-800">سؤال مولَّد آليًا: طابِق الإجابة بالاقتباس والتفسير قبل الاعتماد.</p>

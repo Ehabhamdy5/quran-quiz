@@ -22,7 +22,7 @@ export function MemberForm() {
   }
 
   return (
-    <form ref={ref} onSubmit={onSubmit} className="space-y-3 rounded border bg-white p-4">
+    <form ref={ref} onSubmit={onSubmit} className="space-y-3 rounded border bg-brand-paper p-4">
       <h2 className="font-bold">إضافة عضو</h2>
       {state?.errors.length ? (
         <ul className="list-disc rounded border border-red-300 bg-red-50 p-3 ps-8 text-sm text-red-800">
