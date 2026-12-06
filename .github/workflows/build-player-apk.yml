@@ -1,0 +1,51 @@
+name: build-player-apk
+
+# يبني ملف APK من تطبيق اللاعب للتجربة على أندرويد، وينشره في صفحة Releases ليُنزَّل من الجوال.
+# النسخة موقَّعة بمفتاح التطوير: تصلح للتجربة والتوزيع المباشر، لا لمتجر Google Play.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: player
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::error::Add SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in Settings > Secrets and variables > Actions"
+            exit 1
+          fi
+          echo "PLAYER_SUPABASE_URL=$(echo "$SUPABASE_URL" | sed -E 's#^[[:space:]]*(https?://[^/[:space:]]+).*#\1#')" >> "$GITHUB_ENV"
+          echo "PLAYER_SUPABASE_KEY=$(echo "$SUPABASE_PUBLISHABLE_KEY" | tr -d '[:space:]')" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+      - run: flutter pub get
+      - run: >
+          flutter build apk --release
+          --build-number=${{ github.run_number }}
+          --dart-define=SUPABASE_URL=$PLAYER_SUPABASE_URL
+          --dart-define=SUPABASE_PUBLISHABLE_KEY=$PLAYER_SUPABASE_KEY
+      - run: cp build/app/outputs/flutter-apk/app-release.apk ../quran-quiz-${{ github.run_number }}.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: نسخة أندرويد للتجربة ${{ github.run_number }}
+          body: ملف APK للتجربة. نزّله على جوال أندرويد واسمح بالتثبيت من مصادر غير معروفة عند السؤال.
+          prerelease: true
+          files: quran-quiz-${{ github.run_number }}.apk
