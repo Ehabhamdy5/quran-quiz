@@ -5,7 +5,7 @@ import type { FormState } from '@/app/questions/actions';
 import { TYPE_LABELS, DIFFICULTY_LABELS, type QuestionRow } from '@/lib/question-schema';
 import type { Placement } from '@/lib/media';
 
-const inputCls = 'w-full rounded border border-gray-300 bg-white p-2';
+const inputCls = 'w-full rounded border border-brand-gold/30 bg-brand-paper p-2';
 
 type Category = { id: number; name_ar: string };
 

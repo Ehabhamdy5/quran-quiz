@@ -6,7 +6,7 @@ import { generateQuestions, type GenerateState } from './actions';
 import { DIFFICULTY_LABELS } from '@/lib/question-schema';
 import { CATEGORY_NAMES, MAX_QUESTIONS } from '@/lib/generation';
 
-const inputCls = 'w-full rounded border border-gray-300 bg-white p-2';
+const inputCls = 'w-full rounded border border-brand-gold/30 bg-brand-paper p-2';
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -29,7 +29,7 @@ export function GenerateForm() {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={onSubmit} className="max-w-3xl space-y-4 rounded border bg-white p-4">
+      <form onSubmit={onSubmit} className="max-w-3xl space-y-4 rounded border bg-brand-paper p-4">
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label="رقم السورة">
             <input name="surah" type="number" min={1} max={114} required className={inputCls} />
@@ -101,7 +101,7 @@ export function GenerateForm() {
           <h2 className="font-bold">مقترحات رُفضت آليًا ({state.rejected.length})</h2>
           <ul className="space-y-1 text-sm">
             {state.rejected.map((r, i) => (
-              <li key={i} className="rounded border bg-white p-2">
+              <li key={i} className="rounded border bg-brand-paper p-2">
                 <span className="text-gray-800">{r.prompt}</span>
                 <span className="ms-2 text-red-700">({r.reason})</span>
               </li>

@@ -21,7 +21,7 @@ export async function QuestionInsights({ id, canResolve }: { id: string; canReso
   if (!stats || (stats.answers === 0 && (reports ?? []).length === 0)) return null;
 
   return (
-    <section className="space-y-2 rounded border bg-white p-4 text-sm">
+    <section className="space-y-2 rounded border bg-brand-paper p-4 text-sm">
       <h2 className="font-medium">من اللعب</h2>
       <p>
         أجاب {stats.answers} لاعبًا، أصاب منهم {stats.correct}

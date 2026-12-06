@@ -52,7 +52,7 @@ export default async function QuestionsPage({
       {!data || data.length === 0 ? (
         <p className="text-gray-600">لا توجد أسئلة في هذه القائمة.</p>
       ) : (
-        <table className="w-full border-collapse bg-white text-sm">
+        <table className="w-full border-collapse bg-brand-paper text-sm">
           <thead>
             <tr className="border-b">
               <th className="p-2 text-start">السؤال</th>

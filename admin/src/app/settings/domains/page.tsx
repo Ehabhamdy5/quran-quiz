@@ -13,7 +13,7 @@ export default async function DomainsPage() {
         لا يُقبل رابط وسيط إلا من هذه المواقع أو نطاقاتها الفرعية، وبـ https. حذف موقع لا يمسّ الوسائط المحفوظة، لكنه
         يمنع حفظ روابط جديدة منه.
       </p>
-      <ul className="divide-y rounded border bg-white">
+      <ul className="divide-y rounded border bg-brand-paper">
         {(data ?? []).map(({ domain }) => (
           <li key={domain} className="flex items-center justify-between p-2">
             <span dir="ltr">{domain}</span>

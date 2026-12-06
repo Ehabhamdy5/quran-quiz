@@ -21,7 +21,7 @@ export default async function TeamPage() {
   return (
     <div className="max-w-3xl space-y-6">
       <h1 className="text-xl font-bold">الفريق</h1>
-      <table className="w-full border-collapse bg-white text-sm">
+      <table className="w-full border-collapse bg-brand-paper text-sm">
         <thead>
           <tr className="border-b">
             <th className="p-2 text-start">الاسم</th>

@@ -6,7 +6,7 @@ import { login } from './actions';
 export default function LoginPage() {
   const [error, action, pending] = useActionState(login, null);
   return (
-    <main className="mx-auto mt-24 max-w-sm space-y-4 rounded border bg-white p-6">
+    <main className="mx-auto mt-24 max-w-sm space-y-4 rounded border bg-brand-paper p-6">
       <h1 className="text-xl font-bold">دخول فريق المحتوى</h1>
       <form action={action} className="space-y-3">
         <input name="email" type="email" required placeholder="البريد الإلكتروني" dir="ltr" className="w-full rounded border p-2" />

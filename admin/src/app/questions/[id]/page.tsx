@@ -13,7 +13,7 @@ type MediaRow = MediaDefaults & { placement: Placement; broken_at: string | null
 
 function QuestionSummary({ q }: { q: QuestionRow }) {
   return (
-    <dl className="grid gap-2 rounded border bg-white p-4 sm:grid-cols-[10rem_1fr]">
+    <dl className="grid gap-2 rounded border bg-brand-paper p-4 sm:grid-cols-[10rem_1fr]">
       <dt className="font-medium">النوع والمستوى</dt>
       <dd>
         {TYPE_LABELS[q.type]} · {DIFFICULTY_LABELS[q.difficulty]}
