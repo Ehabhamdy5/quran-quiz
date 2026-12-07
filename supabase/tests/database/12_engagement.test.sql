@@ -72,6 +72,11 @@ set local role authenticated;
 set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000000f1","role":"authenticated"}';
 create temp table n1 as select (public.start_round(null) ->> 'round_id')::uuid as id;
 select pg_temp.play((select id from n1), 6, '{2}');
+-- كل الإجابات في معاملة الاختبار بالوقت نفسه؛ نؤخر هذه الجولة ليكون ترتيب المحاولات ثابتًا.
+reset role;
+update public.round_questions set answered_at = answered_at + interval '1 minute' where round_id = (select id from n1);
+set local role authenticated;
+set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000000f1","role":"authenticated"}';
 create temp table f2 as select public.finish_round((select id from n1)) as res;
 select is((select (res ->> 'day_streak')::int from f2), 3, 'playing on the next day extends the streak');
 select is((select res -> 'new_badges' from f2), '["streak_3"]'::jsonb, 'three days in a row earn the streak badge');
