@@ -14,4 +14,15 @@ abstract class GameApi {
   Future<RoundSummary> finishRound(String roundId);
   Future<List<LeaderboardEntry>> leaderboard({required String kind, int? categoryId});
   Future<void> report(String questionId, String reason);
+
+  /// تحدي اليوم: خمسة أسئلة موحدة لكل اللاعبين، مرة في اليوم، بنقاط مضاعفة.
+  Future<RoundStart> startDailyRound();
+  Future<DailyStatus> dailyStatus();
+
+  /// تحدي صديق برابط جولته.
+  Future<ChallengeInfo> challengeInfo(String sourceRoundId);
+  Future<RoundStart> startChallenge(String sourceRoundId);
+
+  Future<PlayerProfile> myProfile();
+  Future<List<NotebookEntry>> myNotebook();
 }

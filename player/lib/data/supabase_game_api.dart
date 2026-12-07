@@ -59,4 +59,27 @@ class SupabaseGameApi implements GameApi {
   @override
   Future<void> report(String questionId, String reason) =>
       _call(() => client.rpc('report_question', params: {'p_question': questionId, 'p_reason': reason}));
+
+  @override
+  Future<RoundStart> startDailyRound() async => RoundStart.fromJson(await _rpc('start_daily_round', {}));
+
+  @override
+  Future<DailyStatus> dailyStatus() async => DailyStatus.fromJson(await _rpc('daily_status', {}));
+
+  @override
+  Future<ChallengeInfo> challengeInfo(String sourceRoundId) async =>
+      ChallengeInfo.fromJson(await _rpc('challenge_info', {'p_source': sourceRoundId}));
+
+  @override
+  Future<RoundStart> startChallenge(String sourceRoundId) async =>
+      RoundStart.fromJson(await _rpc('start_challenge', {'p_source': sourceRoundId}));
+
+  @override
+  Future<PlayerProfile> myProfile() async => PlayerProfile.fromJson(await _rpc('my_profile', {}));
+
+  @override
+  Future<List<NotebookEntry>> myNotebook() => _call(() async {
+    final rows = await client.rpc('my_notebook') as List;
+    return rows.map((r) => NotebookEntry.fromJson((r as Map).cast<String, dynamic>())).toList();
+  });
 }

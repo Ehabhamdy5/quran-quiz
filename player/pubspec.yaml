@@ -39,6 +39,7 @@ dependencies:
   youtube_player_iframe: ^6.0.3
   shared_preferences: ^2.5.6
   share_plus: ^13.3.1
+  audioplayers: ^6.8.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -70,6 +71,16 @@ flutter:
           weight: 500
         - asset: assets/fonts/Tajawal-Bold.ttf
           weight: 700
+    # خط Amiri النسخي للآيات (رخصة SIL OFL 1.1).
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/Amiri-Regular.ttf
+        - asset: assets/fonts/Amiri-Bold.ttf
+          weight: 700
+
+  # مؤثرات صوتية قصيرة مولَّدة لهذا المشروع.
+  assets:
+    - assets/sounds/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

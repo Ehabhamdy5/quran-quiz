@@ -11,5 +11,8 @@ const supabaseKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(url: supabaseUrl, publishableKey: supabaseKey);
-  runApp(QuizApp(api: SupabaseGameApi(Supabase.instance.client)));
+  // رابط تحدي صديق: ‎?challenge=<معرّف الجولة>‎ (معرّف UUID فقط).
+  final challenge = Uri.base.queryParameters['challenge'];
+  final valid = challenge != null && RegExp(r'^[0-9a-fA-F-]{36}$').hasMatch(challenge);
+  runApp(QuizApp(api: SupabaseGameApi(Supabase.instance.client), challengeId: valid ? challenge : null));
 }
