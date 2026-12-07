@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/game_api.dart';
 import '../data/models.dart';
 import 'brand.dart';
+import 'extras.dart';
 import 'media_view.dart';
 import 'question_view.dart';
 import 'report_dialog.dart';
@@ -13,9 +14,15 @@ import 'summary_screen.dart';
 
 /// جولة كاملة: سؤال بعدّاد، ثم كشف الإجابة في مكانها مع الفائدة، حتى الملخص.
 class RoundScreen extends StatefulWidget {
-  const RoundScreen({super.key, required this.api, required this.categoryId});
+  const RoundScreen({super.key, required this.api, required this.categoryId, this.kind = 'normal', this.challengeId});
   final GameApi api;
   final int? categoryId;
+
+  /// normal | daily | challenge
+  final String kind;
+
+  /// جولة المصدر في تحدي صديق.
+  final String? challengeId;
 
   @override
   State<RoundScreen> createState() => _RoundScreenState();
@@ -56,7 +63,11 @@ class _RoundScreenState extends State<RoundScreen> {
   }
 
   Future<void> _start() => _guard(() async {
-    final round = await widget.api.startRound(widget.categoryId);
+    final round = switch (widget.kind) {
+      'daily' => await widget.api.startDailyRound(),
+      'challenge' => await widget.api.startChallenge(widget.challengeId!),
+      _ => await widget.api.startRound(widget.categoryId),
+    };
     setState(() => _round = round);
     await _show();
   });
@@ -85,7 +96,10 @@ class _RoundScreenState extends State<RoundScreen> {
       }
     });
     // تكة خفيفة في الثواني الثلاث الأخيرة.
-    if (_delay == 0 && _remaining.ceil() != before && before <= 3 && before > 0) HapticFeedback.selectionClick();
+    if (_delay == 0 && _remaining.ceil() != before && before <= 3 && before > 0) {
+      HapticFeedback.selectionClick();
+      Sfx.tick();
+    }
     if (_delay == 0 && _remaining == 0) _submit(null);
   }
 
@@ -109,7 +123,13 @@ class _RoundScreenState extends State<RoundScreen> {
           sourceText: r.sourceText,
         ),
       );
-      r.isCorrect ? HapticFeedback.lightImpact() : HapticFeedback.mediumImpact();
+      if (r.isCorrect) {
+        HapticFeedback.lightImpact();
+        Sfx.correct();
+      } else {
+        HapticFeedback.mediumImpact();
+        Sfx.wrong();
+      }
       setState(() => _result = r);
     });
     if (mounted) setState(() => _sending = false);
@@ -152,6 +172,12 @@ class _RoundScreenState extends State<RoundScreen> {
     return leave ?? false;
   }
 
+  String get _roundTitle => switch (widget.kind) {
+    'daily' => 'تحدي اليوم',
+    'challenge' => 'تحدي صديق',
+    _ => 'جولة جديدة',
+  };
+
   @override
   Widget build(BuildContext context) {
     final q = _question;
@@ -169,7 +195,9 @@ class _RoundScreenState extends State<RoundScreen> {
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(tooltip: 'خروج من الجولة', icon: const Icon(Icons.close), onPressed: () => Navigator.of(context).maybePop()),
-          title: Text(q == null ? 'جولة جديدة' : 'السؤال ${q.position} من ${q.questionCount}'),
+          title: Text(
+            q == null ? _roundTitle : '${widget.kind == 'normal' ? '' : '$_roundTitle · '}السؤال ${q.position} من ${q.questionCount}',
+          ),
           actions: [
             if (q != null) _ScoreBadge(score: _result?.score ?? q.score, streak: _result?.streak ?? 0),
             const SizedBox(width: 12),
@@ -207,7 +235,7 @@ class _RoundScreenState extends State<RoundScreen> {
       Card(
         child: Padding(
           padding: const EdgeInsets.all(18),
-          child: Text(q.prompt, style: r == null ? theme.textTheme.titleLarge : theme.textTheme.titleMedium),
+          child: QuranText(q.prompt, style: r == null ? theme.textTheme.titleLarge : theme.textTheme.titleMedium),
         ),
       ),
       const SizedBox(height: 16),
@@ -497,7 +525,7 @@ class _BenefitCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          Text(benefit, style: theme.textTheme.bodyLarge),
+          QuranText(benefit, style: theme.textTheme.bodyLarge),
           const SizedBox(height: 8),
           Text('المصدر: $source', style: theme.textTheme.bodySmall),
         ],

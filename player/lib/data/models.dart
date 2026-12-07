@@ -20,15 +20,19 @@ class Player {
 }
 
 class RoundStart {
-  const RoundStart({required this.roundId, required this.questionCount, required this.timeLimit});
+  const RoundStart({required this.roundId, required this.questionCount, required this.timeLimit, this.kind = 'normal'});
   final String roundId;
   final int questionCount;
   final int timeLimit;
+
+  /// normal | daily | challenge
+  final String kind;
 
   factory RoundStart.fromJson(Map<String, dynamic> j) => RoundStart(
     roundId: j['round_id'] as String,
     questionCount: (j['question_count'] as num).toInt(),
     timeLimit: (j['time_limit'] as num).toInt(),
+    kind: j['kind'] as String? ?? 'normal',
   );
 }
 
@@ -156,18 +160,200 @@ class AnswerResult {
 }
 
 class RoundSummary {
-  const RoundSummary({required this.score, required this.correct, required this.total, this.promotedTo});
+  const RoundSummary({
+    required this.score,
+    required this.correct,
+    required this.total,
+    this.promotedTo,
+    this.roundId,
+    this.kind = 'normal',
+    this.dayStreak = 0,
+    this.newBadges = const [],
+    this.opponent,
+  });
   final int score;
   final int correct;
   final int total;
   final String? promotedTo;
+  final String? roundId;
+  final String kind;
+  final int dayStreak;
+  final List<String> newBadges;
+
+  /// في جولة التحدي: نتيجة من أرسل التحدي.
+  final ChallengeScore? opponent;
 
   factory RoundSummary.fromJson(Map<String, dynamic> j) => RoundSummary(
     score: (j['score'] as num).toInt(),
     correct: (j['correct'] as num).toInt(),
     total: (j['total'] as num).toInt(),
     promotedTo: j['promoted_to'] as String?,
+    roundId: j['round_id'] as String?,
+    kind: j['kind'] as String? ?? 'normal',
+    dayStreak: (j['day_streak'] as num? ?? 0).toInt(),
+    newBadges: _strings(j['new_badges']) ?? const [],
+    opponent: j['challenge'] is Map ? ChallengeScore.fromJson((j['challenge'] as Map).cast<String, dynamic>()) : null,
   );
+}
+
+class ChallengeScore {
+  const ChallengeScore({required this.name, required this.score, required this.correct, required this.total});
+  final String name;
+  final int score;
+  final int correct;
+  final int total;
+
+  factory ChallengeScore.fromJson(Map<String, dynamic> j) => ChallengeScore(
+    name: j['name'] as String? ?? '',
+    score: (j['score'] as num).toInt(),
+    correct: (j['correct'] as num).toInt(),
+    total: (j['total'] as num).toInt(),
+  );
+}
+
+/// بيانات رابط التحدي قبل قبوله.
+class ChallengeInfo {
+  const ChallengeInfo({
+    required this.roundId,
+    required this.sender,
+    required this.categoryId,
+    required this.isMine,
+    required this.played,
+    this.myScore,
+  });
+  final String roundId;
+  final ChallengeScore sender;
+  final int? categoryId;
+  final bool isMine;
+  final bool played;
+  final int? myScore;
+
+  factory ChallengeInfo.fromJson(Map<String, dynamic> j) => ChallengeInfo(
+    roundId: j['round_id'] as String,
+    sender: ChallengeScore.fromJson(j),
+    categoryId: (j['category_id'] as num?)?.toInt(),
+    isMine: j['is_mine'] as bool? ?? false,
+    played: j['played'] as bool? ?? false,
+    myScore: (j['my_score'] as num?)?.toInt(),
+  );
+}
+
+class DailyStatus {
+  const DailyStatus({required this.played, required this.inProgress, this.score, required this.dayStreak, required this.secondsToReset});
+  final bool played;
+  final bool inProgress;
+  final int? score;
+  final int dayStreak;
+  final int secondsToReset;
+
+  factory DailyStatus.fromJson(Map<String, dynamic> j) => DailyStatus(
+    played: j['played'] as bool? ?? false,
+    inProgress: j['in_progress'] as bool? ?? false,
+    score: (j['score'] as num?)?.toInt(),
+    dayStreak: (j['day_streak'] as num? ?? 0).toInt(),
+    secondsToReset: (j['seconds_to_reset'] as num? ?? 0).toInt(),
+  );
+}
+
+class EarnedBadge {
+  const EarnedBadge(this.id, this.earnedAt);
+  final String id;
+  final DateTime? earnedAt;
+}
+
+class PlayerProfile {
+  const PlayerProfile({
+    required this.name,
+    required this.level,
+    required this.promoteProgress,
+    required this.promoteNeeded,
+    required this.dayStreak,
+    required this.bestDayStreak,
+    required this.rounds,
+    required this.bestScore,
+    required this.answered,
+    required this.correct,
+    required this.avgSeconds,
+    required this.badges,
+  });
+  final String name;
+  final String level;
+
+  /// الجولات الجيدة المتتالية نحو الترقية؛ null في أعلى مستوى.
+  final int? promoteProgress;
+  final int promoteNeeded;
+  final int dayStreak;
+  final int bestDayStreak;
+  final int rounds;
+  final int? bestScore;
+  final int answered;
+  final int correct;
+  final double? avgSeconds;
+  final List<EarnedBadge> badges;
+
+  double get accuracy => answered == 0 ? 0 : correct / answered;
+
+  factory PlayerProfile.fromJson(Map<String, dynamic> j) => PlayerProfile(
+    name: j['name'] as String,
+    level: j['level'] as String,
+    promoteProgress: (j['promote_progress'] as num?)?.toInt(),
+    promoteNeeded: (j['promote_needed'] as num? ?? 3).toInt(),
+    dayStreak: (j['day_streak'] as num? ?? 0).toInt(),
+    bestDayStreak: (j['best_day_streak'] as num? ?? 0).toInt(),
+    rounds: (j['rounds'] as num? ?? 0).toInt(),
+    bestScore: (j['best_score'] as num?)?.toInt(),
+    answered: (j['answered'] as num? ?? 0).toInt(),
+    correct: (j['correct'] as num? ?? 0).toInt(),
+    avgSeconds: (j['avg_seconds'] as num?)?.toDouble(),
+    badges: [
+      for (final b in (j['badges'] as List? ?? const []))
+        EarnedBadge((b as Map)['badge'] as String, DateTime.tryParse(b['earned_at'] as String? ?? '')),
+    ],
+  );
+}
+
+/// سؤال أخطأ فيه اللاعب، بإجابته الصحيحة وفائدته.
+class NotebookEntry {
+  const NotebookEntry({
+    required this.questionId,
+    required this.prompt,
+    required this.correctText,
+    required this.benefit,
+    required this.sourceText,
+    required this.categoryId,
+  });
+  final String questionId;
+  final String prompt;
+  final String correctText;
+  final String benefit;
+  final String sourceText;
+  final int? categoryId;
+
+  factory NotebookEntry.fromJson(Map<String, dynamic> j) {
+    final source = (j['source'] as Map).cast<String, dynamic>();
+    final type = j['type'] as String;
+    final options = _strings(j['options']);
+    final answer = j['correct_answer'];
+    String correct;
+    if (type == 'true_false') {
+      correct = answer == true ? 'صواب' : 'خطأ';
+    } else if (type == 'ordering') {
+      final o = options ?? const [];
+      correct = [for (var i = 0; i < o.length; i++) '${i + 1}. ${o[i]}'].join('\n');
+    } else {
+      final i = (answer as num?)?.toInt();
+      correct = i != null && options != null && i < options.length ? options[i] : '';
+    }
+    final volume = source['volume'] as String?;
+    return NotebookEntry(
+      questionId: j['question_id'] as String,
+      prompt: j['prompt'] as String,
+      correctText: correct,
+      benefit: j['benefit'] as String,
+      sourceText: [source['book'], if (volume != null && volume.isNotEmpty) 'الجزء $volume', source['page']].join('، '),
+      categoryId: (j['category_id'] as num?)?.toInt(),
+    );
+  }
 }
 
 class LeaderboardEntry {
@@ -184,3 +370,22 @@ class LeaderboardEntry {
     isMe: j['is_me'] as bool,
   );
 }
+
+/// الشارات المعروفة: الاسم، والوصف، والأيقونة تُختار في الواجهة.
+const badgeInfo = <String, (String, String)>{
+  'first_round': ('البداية', 'أنهيت أول جولة'),
+  'perfect_round': ('جولة كاملة', 'أجبت عن كل أسئلة جولة بلا خطأ'),
+  'daily_player': ('تحدي اليوم', 'أنهيت تحدي اليوم'),
+  'challenger': ('المتحدّي', 'خضت تحديًا من صديق'),
+  'streak_3': ('ثلاثة أيام', 'لعبت ثلاثة أيام متتالية'),
+  'streak_7': ('أسبوع كامل', 'لعبت سبعة أيام متتالية'),
+  'streak_30': ('شهر من المواظبة', 'لعبت ثلاثين يومًا متتالية'),
+  'rounds_10': ('عشر جولات', 'أنهيت عشر جولات'),
+  'rounds_50': ('خمسون جولة', 'أنهيت خمسين جولة'),
+  'master_1': ('متقن التفسير', 'ثلاثون إجابة صحيحة في التفسير'),
+  'master_2': ('متقن معاني الكلمات', 'ثلاثون إجابة صحيحة في معاني الكلمات'),
+  'master_3': ('متقن قصص القرآن', 'ثلاثون إجابة صحيحة في قصص القرآن'),
+  'master_4': ('متقن قصص الأنبياء', 'ثلاثون إجابة صحيحة في قصص الأنبياء'),
+  'master_5': ('متقن الأحكام', 'ثلاثون إجابة صحيحة في الأحكام'),
+  'master_6': ('متقن أسباب النزول', 'ثلاثون إجابة صحيحة في أسباب النزول'),
+};

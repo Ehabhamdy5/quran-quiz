@@ -2,6 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quran_quiz/app.dart';
 import 'package:quran_quiz/data/local_store.dart';
+import 'package:quran_quiz/ui/challenge_screen.dart';
+import 'package:quran_quiz/ui/extras.dart';
+import 'package:quran_quiz/ui/notebook_screen.dart';
+import 'package:quran_quiz/ui/profile_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:quran_quiz/data/models.dart';
 import 'package:quran_quiz/ui/home_screen.dart';
@@ -16,6 +20,7 @@ void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     LocalStore.resetForTests();
+    Sfx.enabled = false;
   });
 
   // شاشة هاتف (390×844) بدل سطح الاختبار الافتراضي.
@@ -99,6 +104,7 @@ void main() {
     expect(find.text('2 إجابات صحيحة من 3'), findsOneWidget);
     expect(find.textContaining('انتقلت إلى المستوى «متوسط»'), findsOneWidget);
     // مراجعة الخطأ الوحيد، وزرّا الإعادة والمشاركة.
+    await tester.scrollUntilVisible(find.text('راجع ما فاتك (1)'), 200);
     expect(find.text('راجع ما فاتك (1)'), findsOneWidget);
     expect(find.text('جولة أخرى'), findsOneWidget);
     expect(find.text('شارك نتيجتك'), findsOneWidget);
@@ -202,5 +208,68 @@ void main() {
     expect(daysUntilFriday(DateTime(2026, 12, 4)), 0); // جمعة
     expect(daysUntilFriday(DateTime(2026, 12, 5)), 6); // سبت
     expect(daysUntilFriday(DateTime(2026, 12, 7)), 4); // اثنين
+  });
+
+  testWidgets('the daily challenge doubles points and shows on the results', (tester) async {
+    phone(tester);
+    final api = FakeGameApi();
+    await tester.pumpWidget(wrap(RoundScreen(api: api, categoryId: null, kind: 'daily')));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('تحدي اليوم · السؤال 1 من 3'), findsOneWidget);
+    await tester.tap(find.text('السيد الذي تصمد إليه الخلائق'));
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.text('السؤال التالي'));
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.text('صواب'));
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.text('السؤال التالي'));
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.text('تأكيد الترتيب'));
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.text('عرض النتيجة'));
+    await tester.pumpAndSettle();
+    expect(find.text('نتيجة تحدي اليوم'), findsOneWidget);
+    expect(find.text('90'), findsOneWidget); // 45 × 2
+    expect(find.text('نقاط تحدي اليوم مضاعفة'), findsOneWidget);
+    expect(find.text('شارة جديدة!'), findsOneWidget);
+    expect(find.text('تحدَّ صديقًا بالأسئلة نفسها'), findsOneWidget);
+  });
+
+  testWidgets('a challenge link shows the sender and starts the same questions', (tester) async {
+    phone(tester);
+    final api = FakeGameApi(
+      player: const Player(name: 'سارة', level: 'beginner'),
+    );
+    await tester.pumpWidget(wrap(ChallengeScreen(api: api, sourceRoundId: 'src')));
+    await tester.pumpAndSettle();
+    expect(find.text('خالد يتحدّاك!'), findsOneWidget);
+    await tester.tap(find.text('اقبل التحدي'));
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('تحدي صديق · السؤال 1 من 3'), findsOneWidget);
+  });
+
+  testWidgets('the profile shows level progress, stats and badges', (tester) async {
+    phone(tester);
+    await tester.pumpWidget(wrap(ProfileScreen(api: FakeGameApi())));
+    await tester.pumpAndSettle();
+    expect(find.text('الطريق إلى مستوى «متوسط»'), findsOneWidget);
+    expect(find.text('75%'), findsOneWidget);
+    expect(find.textContaining('الشارات (2 من'), findsOneWidget);
+  });
+
+  testWidgets('the notebook lists missed questions with their benefit', (tester) async {
+    phone(tester);
+    await tester.pumpWidget(wrap(NotebookScreen(api: FakeGameApi())));
+    await tester.pumpAndSettle();
+    expect(find.text('السيد الذي تصمد إليه الخلائق'), findsOneWidget);
+    expect(find.text('فائدة الصمد'), findsOneWidget);
   });
 }

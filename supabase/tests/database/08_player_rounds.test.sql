@@ -63,7 +63,9 @@ set local role authenticated;
 set local request.jwt.claims to '{"sub":"00000000-0000-0000-0000-0000000000f1","role":"authenticated"}';
 select is(public.answer_question((select id from r1), 4::smallint, '0') ->> 'timed_out', 'true', 'a late answer times out');
 
-select is(public.finish_round((select id from r1)), '{"score": 50, "total": 4, "correct": 3, "promoted_to": null}'::jsonb,
+select is((select jsonb_build_object('score', f -> 'score', 'total', f -> 'total', 'correct', f -> 'correct', 'promoted_to', f -> 'promoted_to')
+           from (select public.finish_round((select id from r1)) as f) x),
+  '{"score": 50, "total": 4, "correct": 3, "promoted_to": null}'::jsonb,
   'finishing reports score, correct and total');
 
 -- ترقية: جولتان سابقتان كاملتان، ثم جولة بدقة 100%.

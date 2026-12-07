@@ -78,8 +78,74 @@ class FakeGameApi implements GameApi {
   }
 
   @override
-  Future<RoundSummary> finishRound(String roundId) async =>
-      RoundSummary(score: score, correct: correct, total: questions.length, promotedTo: promoteTo);
+  Future<RoundSummary> finishRound(String roundId) async {
+    final daily = roundId == 'daily';
+    if (daily) dailyPlayed = true;
+    return RoundSummary(
+      score: daily ? score * 2 : score,
+      correct: correct,
+      total: questions.length,
+      promotedTo: promoteTo,
+      roundId: roundId,
+      kind: daily ? 'daily' : (roundId == 'challenge' ? 'challenge' : 'normal'),
+      dayStreak: 2,
+      newBadges: const ['first_round'],
+      opponent: roundId == 'challenge' ? const ChallengeScore(name: 'خالد', score: 20, correct: 1, total: 3) : null,
+    );
+  }
+
+  bool dailyPlayed = false;
+
+  @override
+  Future<RoundStart> startDailyRound() async {
+    if (dailyPlayed) throw GameException('خضت تحدي اليوم، عد غدًا لتحدٍّ جديد');
+    return RoundStart(roundId: 'daily', questionCount: questions.length, timeLimit: 20, kind: 'daily');
+  }
+
+  @override
+  Future<DailyStatus> dailyStatus() async =>
+      DailyStatus(played: dailyPlayed, inProgress: false, score: dailyPlayed ? score * 2 : null, dayStreak: 2, secondsToReset: 5 * 3600);
+
+  @override
+  Future<ChallengeInfo> challengeInfo(String sourceRoundId) async => ChallengeInfo(
+    roundId: sourceRoundId,
+    sender: const ChallengeScore(name: 'خالد', score: 20, correct: 1, total: 3),
+    categoryId: 1,
+    isMine: false,
+    played: false,
+  );
+
+  @override
+  Future<RoundStart> startChallenge(String sourceRoundId) async =>
+      RoundStart(roundId: 'challenge', questionCount: questions.length, timeLimit: 20, kind: 'challenge');
+
+  @override
+  Future<PlayerProfile> myProfile() async => PlayerProfile(
+    name: player?.name ?? 'أنا',
+    level: player?.level ?? 'beginner',
+    promoteProgress: 1,
+    promoteNeeded: 3,
+    dayStreak: 2,
+    bestDayStreak: 4,
+    rounds: 5,
+    bestScore: 120,
+    answered: 40,
+    correct: 30,
+    avgSeconds: 6.5,
+    badges: [EarnedBadge('first_round', DateTime(2026, 12, 1)), EarnedBadge('streak_3', DateTime(2026, 12, 3))],
+  );
+
+  @override
+  Future<List<NotebookEntry>> myNotebook() async => const [
+    NotebookEntry(
+      questionId: 'q1',
+      prompt: 'ما معنى ﴿الصمد﴾؟',
+      correctText: 'السيد الذي تصمد إليه الخلائق',
+      benefit: 'فائدة الصمد',
+      sourceText: 'تفسير السعدي، 112:2',
+      categoryId: 2,
+    ),
+  ];
 
   @override
   Future<List<LeaderboardEntry>> leaderboard({required String kind, int? categoryId}) async => [

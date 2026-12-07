@@ -5,8 +5,11 @@ import 'ui/brand.dart';
 import 'ui/start_screen.dart';
 
 class QuizApp extends StatelessWidget {
-  const QuizApp({super.key, required this.api});
+  const QuizApp({super.key, required this.api, this.challengeId});
   final GameApi api;
+
+  /// معرّف جولة من رابط ?challenge=… إن فُتح التطبيق به.
+  final String? challengeId;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +20,7 @@ class QuizApp extends StatelessWidget {
       supportedLocales: const [Locale('ar')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: buildBrandTheme(),
-      home: StartScreen(api: api),
+      home: StartScreen(api: api, challengeId: challengeId),
     );
   }
 }

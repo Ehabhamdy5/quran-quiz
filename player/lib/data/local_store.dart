@@ -25,6 +25,9 @@ class LocalStore {
 
   Future<void> markHowToSeen() => _prefs.setBool('seen_how_to', true);
 
+  bool get soundMuted => _prefs.getBool('sound_muted') ?? false;
+  Future<void> setSoundMuted(bool value) => _prefs.setBool('sound_muted', value);
+
   /// يسجّل نتيجة جولة ويعيد أفضل نتيجة سابقة (قبل هذه الجولة) لنفس التصنيف.
   Future<int?> recordScore(int? category, int score) async {
     final previous = best(category);
