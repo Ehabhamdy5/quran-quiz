@@ -1,19 +1,8 @@
 // نماذج بيانات اللعب كما تعيدها دوال الخادم.
 
-const categoryNames = <int, String>{
-  1: 'التفسير',
-  2: 'معاني الكلمات',
-  3: 'قصص القرآن',
-  4: 'قصص الأنبياء',
-  5: 'الأحكام',
-  6: 'أسباب النزول',
-};
+const categoryNames = <int, String>{1: 'التفسير', 2: 'معاني الكلمات', 3: 'قصص القرآن', 4: 'قصص الأنبياء', 5: 'الأحكام', 6: 'أسباب النزول'};
 
-const levelNames = <String, String>{
-  'beginner': 'مبتدئ',
-  'intermediate': 'متوسط',
-  'advanced': 'متقدم',
-};
+const levelNames = <String, String>{'beginner': 'مبتدئ', 'intermediate': 'متوسط', 'advanced': 'متقدم'};
 
 class GameException implements Exception {
   GameException(this.message);
@@ -27,8 +16,7 @@ class Player {
   final String name;
   final String level;
 
-  factory Player.fromJson(Map<String, dynamic> j) =>
-      Player(name: j['display_name'] as String, level: j['level'] as String);
+  factory Player.fromJson(Map<String, dynamic> j) => Player(name: j['display_name'] as String, level: j['level'] as String);
 }
 
 class RoundStart {
@@ -38,10 +26,10 @@ class RoundStart {
   final int timeLimit;
 
   factory RoundStart.fromJson(Map<String, dynamic> j) => RoundStart(
-        roundId: j['round_id'] as String,
-        questionCount: (j['question_count'] as num).toInt(),
-        timeLimit: (j['time_limit'] as num).toInt(),
-      );
+    roundId: j['round_id'] as String,
+    questionCount: (j['question_count'] as num).toInt(),
+    timeLimit: (j['time_limit'] as num).toInt(),
+  );
 }
 
 class Media {
@@ -91,17 +79,17 @@ class ShownQuestion {
   final int score;
 
   factory ShownQuestion.fromJson(Map<String, dynamic> j) => ShownQuestion(
-        position: (j['position'] as num).toInt(),
-        questionCount: (j['question_count'] as num).toInt(),
-        questionId: j['question_id'] as String,
-        type: j['type'] as String,
-        prompt: j['prompt'] as String,
-        options: _strings(j['options']),
-        media: Media.fromJson(j['media']),
-        timeLimit: (j['time_limit'] as num).toInt(),
-        timerDelay: (j['timer_delay'] as num? ?? 0).toInt(),
-        score: (j['score'] as num? ?? 0).toInt(),
-      );
+    position: (j['position'] as num).toInt(),
+    questionCount: (j['question_count'] as num).toInt(),
+    questionId: j['question_id'] as String,
+    type: j['type'] as String,
+    prompt: j['prompt'] as String,
+    options: _strings(j['options']),
+    media: Media.fromJson(j['media']),
+    timeLimit: (j['time_limit'] as num).toInt(),
+    timerDelay: (j['timer_delay'] as num? ?? 0).toInt(),
+    score: (j['score'] as num? ?? 0).toInt(),
+  );
 }
 
 class AnswerResult {
@@ -164,8 +152,7 @@ class AnswerResult {
     return i != null && options != null && i < options!.length ? options![i] : '';
   }
 
-  String get sourceText =>
-      [sourceBook, if (sourceVolume != null && sourceVolume!.isNotEmpty) 'الجزء $sourceVolume', sourcePage].join('، ');
+  String get sourceText => [sourceBook, if (sourceVolume != null && sourceVolume!.isNotEmpty) 'الجزء $sourceVolume', sourcePage].join('، ');
 }
 
 class RoundSummary {
@@ -176,11 +163,11 @@ class RoundSummary {
   final String? promotedTo;
 
   factory RoundSummary.fromJson(Map<String, dynamic> j) => RoundSummary(
-        score: (j['score'] as num).toInt(),
-        correct: (j['correct'] as num).toInt(),
-        total: (j['total'] as num).toInt(),
-        promotedTo: j['promoted_to'] as String?,
-      );
+    score: (j['score'] as num).toInt(),
+    correct: (j['correct'] as num).toInt(),
+    total: (j['total'] as num).toInt(),
+    promotedTo: j['promoted_to'] as String?,
+  );
 }
 
 class LeaderboardEntry {
@@ -191,9 +178,9 @@ class LeaderboardEntry {
   final bool isMe;
 
   factory LeaderboardEntry.fromJson(Map<String, dynamic> j) => LeaderboardEntry(
-        rank: (j['rank'] as num).toInt(),
-        name: j['display_name'] as String,
-        points: (j['points'] as num).toInt(),
-        isMe: j['is_me'] as bool,
-      );
+    rank: (j['rank'] as num).toInt(),
+    name: j['display_name'] as String,
+    points: (j['points'] as num).toInt(),
+    isMe: j['is_me'] as bool,
+  );
 }

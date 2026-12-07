@@ -1,7 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quran_quiz/app.dart';
+import 'package:quran_quiz/data/local_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:quran_quiz/data/models.dart';
+import 'package:quran_quiz/ui/home_screen.dart';
 import 'package:quran_quiz/ui/leaderboard_screen.dart';
 import 'package:quran_quiz/ui/round_screen.dart';
 
@@ -10,7 +13,20 @@ import 'fake_api.dart';
 Widget wrap(Widget child) => MaterialApp(locale: const Locale('ar'), home: child);
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    LocalStore.resetForTests();
+  });
+
+  // شاشة هاتف (390×844) بدل سطح الاختبار الافتراضي.
+  void phone(WidgetTester tester) {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+  }
+
   testWidgets('a new player picks a name and reaches the home screen', (tester) async {
+    phone(tester);
     final api = FakeGameApi();
     await tester.pumpWidget(QuizApp(api: api));
     await tester.pumpAndSettle();
@@ -29,13 +45,20 @@ void main() {
   });
 
   testWidgets('a returning player goes straight home, in right-to-left layout', (tester) async {
-    await tester.pumpWidget(QuizApp(api: FakeGameApi(player: const Player(name: 'سارة', level: 'intermediate'))));
+    await tester.pumpWidget(
+      QuizApp(
+        api: FakeGameApi(
+          player: const Player(name: 'سارة', level: 'intermediate'),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text('أهلًا سارة'), findsOneWidget);
     expect(Directionality.of(tester.element(find.text('أهلًا سارة'))), TextDirection.rtl);
   });
 
   testWidgets('a full round: answer, see the benefit and source, then the summary', (tester) async {
+    phone(tester);
     final api = FakeGameApi(promoteTo: 'intermediate');
     await tester.pumpWidget(wrap(RoundScreen(api: api, categoryId: null)));
     await tester.pump();
@@ -64,16 +87,25 @@ void main() {
     await tester.tap(find.text('تأكيد الترتيب'));
     await tester.pump();
     await tester.pump();
-    expect(api.answers, [0, false, ['الأول', 'الثاني', 'الثالث']]);
+    expect(api.answers, [
+      0,
+      false,
+      ['الأول', 'الثاني', 'الثالث'],
+    ]);
 
     await tester.tap(find.text('عرض النتيجة'));
     await tester.pumpAndSettle();
-    expect(find.text('30 نقطة'), findsOneWidget);
+    expect(find.text('30'), findsOneWidget);
     expect(find.text('2 إجابات صحيحة من 3'), findsOneWidget);
     expect(find.textContaining('انتقلت إلى المستوى «متوسط»'), findsOneWidget);
+    // مراجعة الخطأ الوحيد، وزرّا الإعادة والمشاركة.
+    expect(find.text('راجع ما فاتك (1)'), findsOneWidget);
+    expect(find.text('جولة أخرى'), findsOneWidget);
+    expect(find.text('شارك نتيجتك'), findsOneWidget);
   });
 
   testWidgets('when the 20 seconds run out the question times out', (tester) async {
+    phone(tester);
     final api = FakeGameApi();
     await tester.pumpWidget(wrap(RoundScreen(api: api, categoryId: 1)));
     await tester.pump();
@@ -89,6 +121,7 @@ void main() {
   });
 
   testWidgets('a player reports a mistake from the answer screen', (tester) async {
+    phone(tester);
     final api = FakeGameApi();
     await tester.pumpWidget(wrap(RoundScreen(api: api, categoryId: null)));
     await tester.pump();
@@ -115,5 +148,59 @@ void main() {
     await tester.tap(find.text('كل الأوقات'));
     await tester.pumpAndSettle();
     expect(find.text('أنا دائمًا (أنت)'), findsOneWidget);
+  });
+
+  testWidgets('after answering, the question and options stay, with the right and wrong choices marked', (tester) async {
+    phone(tester);
+    await tester.pumpWidget(wrap(RoundScreen(api: FakeGameApi(), categoryId: null)));
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.text('الخالق'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('ما معنى الصمد؟'), findsOneWidget);
+    expect(find.text('الخالق'), findsOneWidget);
+    expect(find.bySemanticsLabel('السيد الذي تصمد إليه الخلائق، الإجابة الصحيحة'), findsOneWidget);
+    expect(find.bySemanticsLabel('الخالق، اختيارك غير صحيح'), findsOneWidget);
+    expect(find.text('إجابة غير صحيحة'), findsOneWidget);
+  });
+
+  testWidgets('leaving a round in the middle asks for confirmation', (tester) async {
+    phone(tester);
+    final nav = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: nav,
+        home: const Scaffold(body: Text('الرئيسية')),
+      ),
+    );
+    nav.currentState!.push(MaterialPageRoute(builder: (_) => RoundScreen(api: FakeGameApi(), categoryId: null)));
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.tap(find.byTooltip('خروج من الجولة'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('الخروج من الجولة؟'), findsOneWidget);
+    await tester.tap(find.text('متابعة اللعب'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('ما معنى الصمد؟'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('خروج من الجولة'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('خروج'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('الرئيسية'), findsOneWidget);
+  });
+
+  test('the weekly board resets on Friday', () {
+    expect(daysUntilFriday(DateTime(2026, 12, 4)), 0); // جمعة
+    expect(daysUntilFriday(DateTime(2026, 12, 5)), 6); // سبت
+    expect(daysUntilFriday(DateTime(2026, 12, 7)), 4); // اثنين
   });
 }

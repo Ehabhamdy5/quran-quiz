@@ -20,17 +20,17 @@ class FakeGameApi implements GameApi {
   ];
 
   static ShownQuestion _q(int pos, String type, String prompt, List<String>? options) => ShownQuestion(
-        position: pos,
-        questionCount: 3,
-        questionId: 'q$pos',
-        type: type,
-        prompt: prompt,
-        options: options,
-        media: null,
-        timeLimit: 20,
-        timerDelay: 0,
-        score: 0,
-      );
+    position: pos,
+    questionCount: 3,
+    questionId: 'q$pos',
+    type: type,
+    prompt: prompt,
+    options: options,
+    media: null,
+    timeLimit: 20,
+    timerDelay: 0,
+    score: 0,
+  );
 
   @override
   Future<void> ensureSession() async {}
@@ -45,8 +45,7 @@ class FakeGameApi implements GameApi {
   }
 
   @override
-  Future<RoundStart> startRound(int? categoryId) async =>
-      RoundStart(roundId: 'r1', questionCount: questions.length, timeLimit: 20);
+  Future<RoundStart> startRound(int? categoryId) async => RoundStart(roundId: 'r1', questionCount: questions.length, timeLimit: 20);
 
   @override
   Future<ShownQuestion> showQuestion(String roundId, int position) async => questions[position - 1];
@@ -84,9 +83,9 @@ class FakeGameApi implements GameApi {
 
   @override
   Future<List<LeaderboardEntry>> leaderboard({required String kind, int? categoryId}) async => [
-        const LeaderboardEntry(rank: 1, name: 'عبد الله', points: 300, isMe: false),
-        LeaderboardEntry(rank: 2, name: kind == 'weekly' ? 'أنا' : 'أنا دائمًا', points: 120, isMe: true),
-      ];
+    const LeaderboardEntry(rank: 1, name: 'عبد الله', points: 300, isMe: false),
+    LeaderboardEntry(rank: 2, name: kind == 'weekly' ? 'أنا' : 'أنا دائمًا', points: 120, isMe: true),
+  ];
 
   @override
   Future<void> report(String questionId, String reason) async => reports.add('$questionId: $reason');
