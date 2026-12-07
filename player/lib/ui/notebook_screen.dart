@@ -37,7 +37,7 @@ class _NotebookScreenState extends State<NotebookScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.menu_book_outlined, size: 52, color: BrandColors.muted),
+                      Icon(Icons.menu_book_outlined, size: 52, color: BrandColors.muted),
                       const SizedBox(height: 10),
                       Text('دفترك فارغ', style: theme.textTheme.titleMedium),
                       const SizedBox(height: 4),
@@ -125,7 +125,7 @@ class _Entry extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.lightbulb_outline, color: BrandColors.gold, size: 20),
+                Icon(Icons.lightbulb_outline, color: BrandColors.gold, size: 20),
                 const SizedBox(width: 6),
                 Expanded(child: QuranText(entry.benefit, style: theme.textTheme.bodyLarge)),
               ],

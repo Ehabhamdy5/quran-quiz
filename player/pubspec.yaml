@@ -40,6 +40,7 @@ dependencies:
   shared_preferences: ^2.5.6
   share_plus: ^13.3.1
   audioplayers: ^6.8.1
+  image_picker: ^1.2.4
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -70,6 +71,14 @@ flutter:
         - asset: assets/fonts/Tajawal-Medium.ttf
           weight: 500
         - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
+    # خط Cairo، اختيار ثالث للاعب (رخصة SIL OFL 1.1).
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+        - asset: assets/fonts/Cairo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Cairo-Bold.ttf
           weight: 700
     # خط Amiri النسخي للآيات (رخصة SIL OFL 1.1).
     - family: Amiri

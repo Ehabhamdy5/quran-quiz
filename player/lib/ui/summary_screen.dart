@@ -199,7 +199,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                   decoration: BoxDecoration(color: BrandColors.oliveDark, borderRadius: BorderRadius.circular(16)),
                   child: Row(
                     children: [
-                      const Icon(Icons.military_tech, color: BrandColors.goldBright, size: 36),
+                      Icon(Icons.military_tech, color: BrandColors.goldBright, size: 36),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -273,7 +273,7 @@ class _ChallengeResult extends StatelessWidget {
             '$score',
             style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: highlight ? BrandColors.olive : BrandColors.muted),
           ),
-          Text('$correct من ${me.total}', style: const TextStyle(fontSize: 13, color: BrandColors.muted)),
+          Text('$correct من ${me.total}', style: TextStyle(fontSize: 13, color: BrandColors.muted)),
         ],
       ),
     );
@@ -293,7 +293,7 @@ class _ChallengeResult extends StatelessWidget {
             Row(
               children: [
                 side('أنت', me.score, me.correct, won || tie),
-                const Text('×', style: TextStyle(fontSize: 22, color: BrandColors.muted)),
+                Text('×', style: TextStyle(fontSize: 22, color: BrandColors.muted)),
                 side(opponent.name, opponent.score, opponent.correct, !won || tie),
               ],
             ),
@@ -311,7 +311,7 @@ class _NewBadges extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(color: const Color(0xFFF6EBD2), borderRadius: BorderRadius.circular(16)),
+    decoration: BoxDecoration(color: BrandColors.goldTint, borderRadius: BorderRadius.circular(16)),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -333,7 +333,7 @@ class _NewBadges extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(badgeInfo[id]?.$1 ?? id, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                      Text(badgeInfo[id]?.$2 ?? '', style: const TextStyle(fontSize: 13, color: BrandColors.muted)),
+                      Text(badgeInfo[id]?.$2 ?? '', style: TextStyle(fontSize: 13, color: BrandColors.muted)),
                     ],
                   ),
                 ),
@@ -431,7 +431,7 @@ class _Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-    decoration: BoxDecoration(color: muted ? BrandColors.cream : const Color(0xFFF6EBD2), borderRadius: BorderRadius.circular(24)),
+    decoration: BoxDecoration(color: muted ? BrandColors.cream : BrandColors.goldTint, borderRadius: BorderRadius.circular(24)),
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [

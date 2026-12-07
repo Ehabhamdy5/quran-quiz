@@ -25,6 +25,11 @@ export async function AppHeader() {
       <Link href="/questions?reported=1" className="text-sm text-amber-800 hover:underline">
         عليها بلاغات
       </Link>
+      {(role === 'admin' || role === 'reviewer') && (
+        <Link href="/photos" className={linkCls}>
+          صور اللاعبين
+        </Link>
+      )}
       {role === 'admin' && (
         <>
           <span className="text-gray-300">|</span>

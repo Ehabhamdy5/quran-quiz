@@ -25,4 +25,14 @@ abstract class GameApi {
 
   Future<PlayerProfile> myProfile();
   Future<List<NotebookEntry>> myNotebook();
+
+  /// إعدادات الحساب: وقت السؤال والصورة الجاهزة.
+  Future<Player> updateSettings({int? timeLimit, String? avatar, bool clearAvatar = false});
+
+  /// يرفع صورة (PNG مصغّرة) ويضعها بانتظار المراجعة.
+  Future<Player> uploadPhoto(List<int> pngBytes);
+  Future<Player> clearPhoto();
+
+  /// رابط عرض صورة مرفوعة.
+  String photoUrl(String path);
 }

@@ -155,4 +155,40 @@ class FakeGameApi implements GameApi {
 
   @override
   Future<void> report(String questionId, String reason) async => reports.add('$questionId: $reason');
+
+  int timeLimit = 20;
+  String? avatar;
+  String? photoPath;
+
+  Player get _me => Player(
+    name: player?.name ?? 'أنا',
+    level: player?.level ?? 'beginner',
+    timeLimit: timeLimit,
+    avatar: avatar,
+    photoPath: photoPath,
+    photoStatus: photoPath == null ? null : 'pending',
+  );
+
+  @override
+  Future<Player> updateSettings({int? timeLimit, String? avatar, bool clearAvatar = false}) async {
+    if (timeLimit != null) this.timeLimit = timeLimit;
+    if (avatar != null) this.avatar = avatar;
+    if (clearAvatar) this.avatar = null;
+    return player = _me;
+  }
+
+  @override
+  Future<Player> uploadPhoto(List<int> pngBytes) async {
+    photoPath = 'me/1.png';
+    return player = _me;
+  }
+
+  @override
+  Future<Player> clearPhoto() async {
+    photoPath = null;
+    return player = _me;
+  }
+
+  @override
+  String photoUrl(String path) => 'https://example.invalid/$path';
 }

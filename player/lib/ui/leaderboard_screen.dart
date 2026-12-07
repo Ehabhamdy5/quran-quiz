@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/game_api.dart';
 import '../data/models.dart';
+import 'avatars.dart';
 import 'brand.dart';
 
 class LeaderboardScreen extends StatefulWidget {
@@ -83,7 +84,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.emoji_events_outlined, size: 48, color: BrandColors.muted),
+                            Icon(Icons.emoji_events_outlined, size: 48, color: BrandColors.muted),
                             const SizedBox(height: 8),
                             Text('لا نتائج بعد. كن أول من يلعب!', style: theme.textTheme.bodyLarge),
                           ],
@@ -94,7 +95,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
                       itemCount: rows.length,
                       separatorBuilder: (_, _) => const SizedBox(height: 8),
-                      itemBuilder: (_, i) => _Row(entry: rows[i]),
+                      itemBuilder: (_, i) => _Row(entry: rows[i], api: widget.api),
                     );
                   },
                 ),
@@ -110,14 +111,14 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
 const _medals = {1: Color(0xFFD4A94A), 2: Color(0xFFA7A9A0), 3: Color(0xFFB5794A)};
 
 class _Row extends StatelessWidget {
-  const _Row({required this.entry});
+  const _Row({required this.entry, required this.api});
   final LeaderboardEntry entry;
+  final GameApi api;
 
   @override
   Widget build(BuildContext context) {
     final e = entry;
     final medal = _medals[e.rank];
-    final initial = e.name.trim().isEmpty ? '؟' : e.name.trim().characters.first;
     return Semantics(
       label: 'المركز ${e.rank}، ${e.name}${e.isMe ? '، أنت' : ''}، ${e.points} نقطة',
       excludeSemantics: true,
@@ -137,15 +138,16 @@ class _Row extends StatelessWidget {
                   : Text(
                       '${e.rank}',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: BrandColors.muted),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: BrandColors.muted),
                     ),
             ),
             const SizedBox(width: 8),
-            CircleAvatar(
-              radius: 18,
-              backgroundColor: e.isMe ? BrandColors.olive : BrandColors.cream,
-              foregroundColor: e.isMe ? Colors.white : BrandColors.deepGreen,
-              child: Text(initial, style: const TextStyle(fontWeight: FontWeight.w700)),
+            PlayerAvatar(
+              name: e.name,
+              avatar: e.avatar,
+              photoUrl: e.photoPath == null ? null : api.photoUrl(e.photoPath!),
+              size: 38,
+              highlight: e.isMe,
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -157,10 +159,10 @@ class _Row extends StatelessWidget {
             ),
             Text(
               '${e.points}',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: BrandColors.olive),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: BrandColors.olive),
             ),
             const SizedBox(width: 4),
-            const Text('نقطة', style: TextStyle(fontSize: 13, color: BrandColors.muted)),
+            Text('نقطة', style: TextStyle(fontSize: 13, color: BrandColors.muted)),
           ],
         ),
       ),

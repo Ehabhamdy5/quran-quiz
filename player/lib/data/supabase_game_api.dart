@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'game_api.dart';
@@ -29,7 +31,7 @@ class SupabaseGameApi implements GameApi {
 
   @override
   Future<Player?> currentPlayer() => _call(() async {
-    final row = await client.from('players').select('display_name, level').maybeSingle();
+    final row = await client.from('players').select('display_name, level, time_limit, avatar, photo_path, photo_status').maybeSingle();
     return row == null ? null : Player.fromJson(row);
   });
 
@@ -82,4 +84,29 @@ class SupabaseGameApi implements GameApi {
     final rows = await client.rpc('my_notebook') as List;
     return rows.map((r) => NotebookEntry.fromJson((r as Map).cast<String, dynamic>())).toList();
   });
+
+  @override
+  Future<Player> updateSettings({int? timeLimit, String? avatar, bool clearAvatar = false}) async =>
+      Player.fromJson(await _rpc('update_player_settings', {'p_time_limit': timeLimit, 'p_avatar': avatar, 'p_clear_avatar': clearAvatar}));
+
+  @override
+  Future<Player> uploadPhoto(List<int> pngBytes) => _call(() async {
+    final uid = client.auth.currentUser!.id;
+    // اسم جديد لكل رفع، فلا تبقى نسخة قديمة في ذاكرة المتصفحات.
+    final path = '$uid/${DateTime.now().millisecondsSinceEpoch}.png';
+    try {
+      await client.storage
+          .from('avatars')
+          .uploadBinary(path, Uint8List.fromList(pngBytes), fileOptions: const FileOptions(contentType: 'image/png', upsert: true));
+    } on StorageException catch (e) {
+      throw GameException('تعذّر رفع الصورة: ${e.message}');
+    }
+    return Player.fromJson(await _rpc('set_player_photo', {'p_path': path}));
+  });
+
+  @override
+  Future<Player> clearPhoto() async => Player.fromJson(await _rpc('clear_player_photo', {}));
+
+  @override
+  String photoUrl(String path) => client.storage.from('avatars').getPublicUrl(path);
 }

@@ -4,6 +4,8 @@ import 'package:quran_quiz/app.dart';
 import 'package:quran_quiz/data/local_store.dart';
 import 'package:quran_quiz/ui/challenge_screen.dart';
 import 'package:quran_quiz/ui/extras.dart';
+import 'package:quran_quiz/ui/appearance.dart';
+import 'package:quran_quiz/ui/settings_screen.dart';
 import 'package:quran_quiz/ui/notebook_screen.dart';
 import 'package:quran_quiz/ui/profile_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -21,6 +23,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     LocalStore.resetForTests();
     Sfx.enabled = false;
+    AppSettings.instance.reset();
   });
 
   // شاشة هاتف (390×844) بدل سطح الاختبار الافتراضي.
@@ -286,5 +289,37 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(MediaQuery.textScalerOf(tester.element(find.text('أهلًا سارة'))).scale(10), 12);
+  });
+
+  testWidgets('settings: a ready-made avatar, 30 seconds, night mode and a larger font', (tester) async {
+    phone(tester);
+    final api = FakeGameApi(
+      player: const Player(name: 'سارة', level: 'beginner'),
+    );
+    await tester.pumpWidget(QuizApp(api: api));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('إعداداتي'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsScreen), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('صورة جاهزة 3'));
+    await tester.pumpAndSettle();
+    expect(api.avatar, 'p3');
+
+    await tester.tap(find.text('30 ثانية'));
+    await tester.pumpAndSettle();
+    expect(api.timeLimit, 30);
+
+    await tester.scrollUntilVisible(find.text('الوضع الليلي'), 200);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(SwitchListTile, 'الوضع الليلي'));
+    await tester.pumpAndSettle();
+    expect(AppSettings.instance.dark, isTrue);
+    expect(Theme.of(tester.element(find.text('الوضع الليلي'))).brightness, Brightness.dark);
+
+    await tester.scrollUntilVisible(find.text('كبير'), 200);
+    await tester.tap(find.text('كبير'));
+    await tester.pumpAndSettle();
+    expect(MediaQuery.textScalerOf(tester.element(find.text('كبير'))).scale(10), closeTo(11.5, 0.01));
   });
 }
