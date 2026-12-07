@@ -50,8 +50,10 @@ void main() {
       expect(r.isLast, pos == round.questionCount);
       lastScore = r.score;
     }
-    await expectLater(api.answer(round.roundId, 1, 0),
-        throwsA(isA<GameException>().having((e) => e.message, 'message', 'أُجيب عن هذا السؤال من قبل')));
+    await expectLater(
+      api.answer(round.roundId, 1, 0),
+      throwsA(isA<GameException>().having((e) => e.message, 'message', 'أُجيب عن هذا السؤال من قبل')),
+    );
 
     final summary = await api.finishRound(round.roundId);
     expect(summary.score, lastScore);

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/game_api.dart';
 import '../data/models.dart';
+import 'brand.dart';
 import 'home_screen.dart';
 
 /// أول تشغيل: دخول مجهول، ثم اختيار اسم يظهر في لوحات المتصدرين.
@@ -38,7 +39,11 @@ class _StartScreenState extends State<StartScreen> {
 
   void _goHome(Player p) {
     if (!mounted) return;
-    Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => HomeScreen(api: widget.api, player: p)));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (_) => HomeScreen(api: widget.api, player: p),
+      ),
+    );
   }
 
   Future<void> _register() async {
@@ -62,31 +67,87 @@ class _StartScreenState extends State<StartScreen> {
       body: SafeArea(
         child: Center(
           child: _loading
-              ? const CircularProgressIndicator()
-              : ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 420),
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                      Text('اختبر معلوماتك القرآنية', style: theme.textTheme.headlineMedium, textAlign: TextAlign.center),
-                      const SizedBox(height: 8),
-                      Text('أسئلة في التفسير ومعاني الكلمات وقصص القرآن، يراجعها الفريق العلمي لمركز تفسير.',
-                          style: theme.textTheme.bodyMedium, textAlign: TextAlign.center),
-                      const SizedBox(height: 24),
-                      TextField(
-                        controller: _name,
-                        maxLength: 24,
-                        decoration: const InputDecoration(labelText: 'اسمك في لوحة المتصدرين', border: OutlineInputBorder()),
-                        onSubmitted: (_) => _register(),
+              ? const Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    BrandMark(size: 72),
+                    SizedBox(height: 16),
+                    SizedBox(width: 160, child: LinearProgressIndicator()),
+                  ],
+                )
+              : SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const Center(child: BrandMark(size: 80)),
+                          const SizedBox(height: 16),
+                          Text('اختبر معلوماتك القرآنية', style: theme.textTheme.headlineMedium, textAlign: TextAlign.center),
+                          const SizedBox(height: 8),
+                          Text(
+                            'أسئلة في التفسير ومعاني الكلمات وقصص القرآن، يراجعها الفريق العلمي لمركز تفسير.',
+                            style: theme.textTheme.bodyMedium,
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 16),
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: const [
+                              _Fact(icon: Icons.quiz_outlined, text: '10 أسئلة'),
+                              _Fact(icon: Icons.timer_outlined, text: '20 ثانية للسؤال'),
+                              _Fact(icon: Icons.category_outlined, text: '6 تصنيفات'),
+                            ],
+                          ),
+                          const SizedBox(height: 24),
+                          TextField(
+                            controller: _name,
+                            maxLength: 24,
+                            textInputAction: TextInputAction.go,
+                            decoration: const InputDecoration(labelText: 'اسمك في لوحة المتصدرين', prefixIcon: Icon(Icons.person_outline)),
+                            onSubmitted: (_) => _register(),
+                          ),
+                          if (_error != null) Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+                          const SizedBox(height: 12),
+                          FilledButton(onPressed: _saving ? null : _register, child: const Text('ابدأ')),
+                          const SizedBox(height: 16),
+                          Text('مراجعة علمية: الفريق العلمي لمركز تفسير', style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
+                        ],
                       ),
-                      if (_error != null) Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
-                      const SizedBox(height: 12),
-                      FilledButton(onPressed: _saving ? null : _register, child: const Text('ابدأ')),
-                    ]),
+                    ),
                   ),
                 ),
         ),
       ),
     );
   }
+}
+
+class _Fact extends StatelessWidget {
+  const _Fact({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    decoration: BoxDecoration(
+      color: BrandColors.card,
+      borderRadius: BorderRadius.circular(20),
+      border: Border.all(color: BrandColors.border),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 18, color: BrandColors.olive),
+        const SizedBox(width: 6),
+        Text(text, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+      ],
+    ),
+  );
 }

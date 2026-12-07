@@ -25,11 +25,11 @@ class AltText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: Colors.grey.shade200, borderRadius: BorderRadius.circular(8)),
-        child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
-      );
+    width: double.infinity,
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(color: Colors.grey.shade200, borderRadius: BorderRadius.circular(8)),
+    child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
+  );
 }
 
 class MediaView extends StatefulWidget {
@@ -71,12 +71,7 @@ class _MediaViewState extends State<MediaView> {
     if (m.kind == 'image') {
       return ClipRRect(
         borderRadius: BorderRadius.circular(8),
-        child: Image.network(
-          m.url,
-          semanticLabel: m.alt,
-          fit: BoxFit.contain,
-          errorBuilder: (_, _, _) => AltText(m.alt),
-        ),
+        child: Image.network(m.url, semanticLabel: m.alt, fit: BoxFit.contain, errorBuilder: (_, _, _) => AltText(m.alt)),
       );
     }
     if (_yt != null) return YoutubePlayer(controller: _yt!);
