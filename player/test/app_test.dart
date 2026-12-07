@@ -136,7 +136,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    await tester.tap(find.text('إبلاغ عن خطأ في هذا السؤال'));
+    await tester.tap(find.byTooltip('إبلاغ عن خطأ في هذا السؤال'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'الخيارات متشابهة');
     await tester.tap(find.text('إرسال'));
@@ -216,7 +216,7 @@ void main() {
     await tester.pumpWidget(wrap(RoundScreen(api: api, categoryId: null, kind: 'daily')));
     await tester.pump();
     await tester.pump();
-    expect(find.text('تحدي اليوم · السؤال 1 من 3'), findsOneWidget);
+    expect(find.text('السؤال 1 من 3'), findsOneWidget);
     await tester.tap(find.text('السيد الذي تصمد إليه الخلائق'));
     await tester.pump();
     await tester.pump();
@@ -253,7 +253,7 @@ void main() {
     await tester.pump();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('تحدي صديق · السؤال 1 من 3'), findsOneWidget);
+    expect(find.text('السؤال 1 من 3'), findsOneWidget);
   });
 
   testWidgets('the profile shows level progress, stats and badges', (tester) async {
@@ -271,5 +271,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('السيد الذي تصمد إليه الخلائق'), findsOneWidget);
     expect(find.text('فائدة الصمد'), findsOneWidget);
+  });
+
+  testWidgets('a very large system font is capped, so the answer screen still fits a phone', (tester) async {
+    phone(tester);
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(
+      QuizApp(
+        api: FakeGameApi(
+          player: const Player(name: 'سارة', level: 'beginner'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(MediaQuery.textScalerOf(tester.element(find.text('أهلًا سارة'))).scale(10), 12);
   });
 }

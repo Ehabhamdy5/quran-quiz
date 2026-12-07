@@ -196,7 +196,9 @@ class _RoundScreenState extends State<RoundScreen> {
         appBar: AppBar(
           leading: IconButton(tooltip: 'خروج من الجولة', icon: const Icon(Icons.close), onPressed: () => Navigator.of(context).maybePop()),
           title: Text(
-            q == null ? _roundTitle : '${widget.kind == 'normal' ? '' : '$_roundTitle · '}السؤال ${q.position} من ${q.questionCount}',
+            q == null
+                ? _roundTitle
+                : '${widget.kind == 'normal' || MediaQuery.sizeOf(context).width < 420 ? '' : '$_roundTitle · '}السؤال ${q.position} من ${q.questionCount}',
           ),
           actions: [
             if (q != null) _ScoreBadge(score: _result?.score ?? q.score, streak: _result?.streak ?? 0),
@@ -275,20 +277,26 @@ class _RoundScreenState extends State<RoundScreen> {
       child: Readable(
         shrinkHeight: true,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+          child: Row(
             children: [
-              FilledButton.icon(
-                onPressed: _next,
-                icon: Icon(r.isLast ? Icons.emoji_events : Icons.arrow_forward),
-                label: Text(r.isLast ? 'عرض النتيجة' : 'السؤال التالي'),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: _next,
+                  icon: Icon(r.isLast ? Icons.emoji_events : Icons.arrow_forward),
+                  label: Text(r.isLast ? 'عرض النتيجة' : 'السؤال التالي'),
+                ),
               ),
-              TextButton.icon(
+              const SizedBox(width: 8),
+              IconButton.outlined(
+                tooltip: 'إبلاغ عن خطأ في هذا السؤال',
                 onPressed: () => showReportDialog(context, widget.api, q.questionId),
-                icon: const Icon(Icons.flag_outlined, size: 18),
-                label: const Text('إبلاغ عن خطأ في هذا السؤال'),
+                icon: const Icon(Icons.flag_outlined),
+                style: IconButton.styleFrom(
+                  minimumSize: const Size(minTouch + 4, minTouch + 4),
+                  side: const BorderSide(color: BrandColors.border),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                ),
               ),
             ],
           ),
