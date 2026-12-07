@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/game_api.dart';
 import '../data/models.dart';
+import 'avatars.dart';
 import 'brand.dart';
 import 'extras.dart';
 
@@ -26,7 +27,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         builder: (context, snap) {
           if (snap.hasError) return Center(child: Text('${snap.error}'));
           if (!snap.hasData) return const Center(child: CircularProgressIndicator());
-          return Readable(child: _Body(p: snap.data!));
+          return Readable(
+            child: _Body(p: snap.data!, api: widget.api),
+          );
         },
       ),
     ),
@@ -34,8 +37,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
 }
 
 class _Body extends StatelessWidget {
-  const _Body({required this.p});
+  const _Body({required this.p, required this.api});
   final PlayerProfile p;
+  final GameApi api;
 
   @override
   Widget build(BuildContext context) {
@@ -57,11 +61,12 @@ class _Body extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    CircleAvatar(
-                      radius: 26,
-                      backgroundColor: BrandColors.olive,
-                      foregroundColor: Colors.white,
-                      child: Text(p.name.characters.first, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+                    PlayerAvatar(
+                      name: p.name,
+                      avatar: p.avatar,
+                      photoUrl: p.photoPath == null ? null : api.photoUrl(p.photoPath!),
+                      size: 56,
+                      highlight: true,
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -171,11 +176,11 @@ class _Stat extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: const TextStyle(fontSize: 13, color: BrandColors.muted),
+                  style: TextStyle(fontSize: 13, color: BrandColors.muted),
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-                if (note != null) Text(note!, style: const TextStyle(fontSize: 12, color: BrandColors.muted)),
+                if (note != null) Text(note!, style: TextStyle(fontSize: 12, color: BrandColors.muted)),
               ],
             ),
           ),
@@ -214,7 +219,7 @@ class _BadgeRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                    Text(description, style: const TextStyle(fontSize: 13, color: BrandColors.muted)),
+                    Text(description, style: TextStyle(fontSize: 13, color: BrandColors.muted)),
                   ],
                 ),
               ),

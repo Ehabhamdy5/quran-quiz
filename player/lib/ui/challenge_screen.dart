@@ -59,7 +59,7 @@ class _ChallengeScreenState extends State<ChallengeScreen> {
               child: ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
-                  const Center(child: Icon(Icons.sports_kabaddi, size: 64, color: BrandColors.gold)),
+                  Center(child: Icon(Icons.sports_kabaddi, size: 64, color: BrandColors.gold)),
                   const SizedBox(height: 12),
                   Text('${c.sender.name} يتحدّاك!', style: theme.textTheme.headlineMedium, textAlign: TextAlign.center),
                   const SizedBox(height: 8),

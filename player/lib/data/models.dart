@@ -12,11 +12,28 @@ class GameException implements Exception {
 }
 
 class Player {
-  const Player({required this.name, required this.level});
+  const Player({required this.name, required this.level, this.timeLimit = 20, this.avatar, this.photoPath, this.photoStatus});
   final String name;
   final String level;
 
-  factory Player.fromJson(Map<String, dynamic> j) => Player(name: j['display_name'] as String, level: j['level'] as String);
+  /// وقت السؤال الذي اختاره اللاعب: 15 أو 20 أو 30 ثانية.
+  final int timeLimit;
+
+  /// صورة جاهزة (p1…p12).
+  final String? avatar;
+
+  /// الصورة المرفوعة في حاوية avatars، وحالة مراجعتها: pending | approved | rejected.
+  final String? photoPath;
+  final String? photoStatus;
+
+  factory Player.fromJson(Map<String, dynamic> j) => Player(
+    name: j['display_name'] as String,
+    level: j['level'] as String,
+    timeLimit: (j['time_limit'] as num? ?? 20).toInt(),
+    avatar: j['avatar'] as String?,
+    photoPath: j['photo_path'] as String?,
+    photoStatus: j['photo_status'] as String?,
+  );
 }
 
 class RoundStart {
@@ -275,9 +292,13 @@ class PlayerProfile {
     required this.correct,
     required this.avgSeconds,
     required this.badges,
+    this.avatar,
+    this.photoPath,
   });
   final String name;
   final String level;
+  final String? avatar;
+  final String? photoPath;
 
   /// الجولات الجيدة المتتالية نحو الترقية؛ null في أعلى مستوى.
   final int? promoteProgress;
@@ -296,6 +317,8 @@ class PlayerProfile {
   factory PlayerProfile.fromJson(Map<String, dynamic> j) => PlayerProfile(
     name: j['name'] as String,
     level: j['level'] as String,
+    avatar: j['avatar'] as String?,
+    photoPath: j['photo_path'] as String?,
     promoteProgress: (j['promote_progress'] as num?)?.toInt(),
     promoteNeeded: (j['promote_needed'] as num? ?? 3).toInt(),
     dayStreak: (j['day_streak'] as num? ?? 0).toInt(),
@@ -357,17 +380,21 @@ class NotebookEntry {
 }
 
 class LeaderboardEntry {
-  const LeaderboardEntry({required this.rank, required this.name, required this.points, required this.isMe});
+  const LeaderboardEntry({required this.rank, required this.name, required this.points, required this.isMe, this.avatar, this.photoPath});
   final int rank;
   final String name;
   final int points;
   final bool isMe;
+  final String? avatar;
+  final String? photoPath;
 
   factory LeaderboardEntry.fromJson(Map<String, dynamic> j) => LeaderboardEntry(
     rank: (j['rank'] as num).toInt(),
     name: j['display_name'] as String,
     points: (j['points'] as num).toInt(),
     isMe: j['is_me'] as bool,
+    avatar: j['avatar'] as String?,
+    photoPath: j['photo_path'] as String?,
   );
 }
 

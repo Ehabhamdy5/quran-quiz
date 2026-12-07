@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/game_api.dart';
 import '../data/local_store.dart';
 import '../data/models.dart';
+import 'avatars.dart';
 import 'brand.dart';
 import 'challenge_screen.dart';
 import 'extras.dart';
@@ -10,6 +11,7 @@ import 'leaderboard_screen.dart';
 import 'notebook_screen.dart';
 import 'profile_screen.dart';
 import 'round_screen.dart';
+import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.api, required this.player, this.challengeId});
@@ -135,7 +137,11 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ),
         actions: [
-          const SoundToggle(),
+          IconButton(
+            tooltip: 'إعداداتي',
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => _open(SettingsScreen(api: widget.api, player: _player)),
+          ),
           if (width < 420)
             IconButton(tooltip: 'المتصدرون', onPressed: _openLeaderboard, icon: const Icon(Icons.leaderboard))
           else
@@ -156,6 +162,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   last: _last,
                   streak: _daily?.dayStreak ?? 0,
                   onPlay: () => _play(null),
+                  avatar: PlayerAvatar(
+                    name: _player.name,
+                    avatar: _player.avatar,
+                    photoUrl: _player.photoPath == null ? null : widget.api.photoUrl(_player.photoPath!),
+                    size: 56,
+                  ),
+                  onAvatarTap: () => _open(SettingsScreen(api: widget.api, player: _player)),
                 ),
                 if (_daily != null) ...[const SizedBox(height: 12), _DailyCard(status: _daily!, onPlay: _playDaily)],
                 if (_showHowTo) ...[const SizedBox(height: 12), _HowTo(onClose: _dismissHowTo)],
@@ -217,7 +230,18 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _Hero extends StatelessWidget {
-  const _Hero({required this.name, required this.level, required this.best, required this.last, required this.onPlay, this.streak = 0});
+  const _Hero({
+    required this.name,
+    required this.level,
+    required this.best,
+    required this.last,
+    required this.onPlay,
+    required this.avatar,
+    required this.onAvatarTap,
+    this.streak = 0,
+  });
+  final Widget avatar;
+  final VoidCallback onAvatarTap;
   final String name;
   final String level;
   final int? best;
@@ -231,7 +255,7 @@ class _Hero extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [BrandColors.olive, BrandColors.oliveDark],
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
@@ -256,11 +280,14 @@ class _Hero extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.local_fire_department, color: BrandColors.goldBright, size: 20),
+                            Icon(Icons.local_fire_department, color: BrandColors.goldBright, size: 20),
                             const SizedBox(width: 4),
-                            Text(
-                              streak == 1 ? 'بدأت سلسلة أيامك' : '$streak أيام متتالية',
-                              style: white.copyWith(fontSize: 14, fontWeight: FontWeight.w700),
+                            Flexible(
+                              child: Text(
+                                streak == 1 ? 'بدأت سلسلة أيامك' : '$streak أيام متتالية',
+                                style: white.copyWith(fontSize: 14, fontWeight: FontWeight.w700),
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           ],
                         ),
@@ -268,7 +295,22 @@ class _Hero extends StatelessWidget {
                   ],
                 ),
               ),
-              const BrandMark(size: 52, color: BrandColors.goldBright),
+              Semantics(
+                button: true,
+                label: 'تغيير صورتي',
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: onAvatarTap,
+                  child: Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: BrandColors.goldBright, width: 2),
+                    ),
+                    child: avatar,
+                  ),
+                ),
+              ),
             ],
           ),
           if (best != null) ...[
@@ -316,7 +358,7 @@ class _Stat extends StatelessWidget {
           Text(label, style: const TextStyle(color: Colors.white, fontSize: 13)),
           Text(
             value,
-            style: const TextStyle(color: BrandColors.goldBright, fontSize: 22, fontWeight: FontWeight.w700),
+            style: TextStyle(color: BrandColors.goldBright, fontSize: 22, fontWeight: FontWeight.w700),
           ),
         ],
       ),
@@ -423,12 +465,12 @@ class _WeeklyBanner extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           child: Row(
             children: [
-              const Icon(Icons.emoji_events, color: BrandColors.gold, size: 30),
+              Icon(Icons.emoji_events, color: BrandColors.gold, size: 30),
               const SizedBox(width: 12),
               Expanded(
                 child: Text('تتجدد لوحة الأسبوع $when، الجمعة. نافس على صدارتها الآن.', style: Theme.of(context).textTheme.bodyMedium),
               ),
-              const Icon(Icons.chevron_right, color: BrandColors.muted),
+              Icon(Icons.chevron_right, color: BrandColors.muted),
             ],
           ),
         ),
@@ -459,8 +501,8 @@ class _DailyCard extends StatelessWidget {
             Container(
               width: 48,
               height: 48,
-              decoration: BoxDecoration(color: const Color(0xFFF6EBD2), borderRadius: BorderRadius.circular(14)),
-              child: const Icon(Icons.wb_sunny, color: BrandColors.gold, size: 28),
+              decoration: BoxDecoration(color: BrandColors.goldTint, borderRadius: BorderRadius.circular(14)),
+              child: Icon(Icons.wb_sunny, color: BrandColors.gold, size: 28),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -470,7 +512,7 @@ class _DailyCard extends StatelessWidget {
                   const Text('تحدي اليوم', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                   Text(
                     d.played ? 'أنهيته بـ ${d.score ?? 0} نقطة. التحدي التالي $reset.' : 'خمسة أسئلة موحدة لكل اللاعبين، بنقاط مضاعفة.',
-                    style: const TextStyle(fontSize: 14, color: BrandColors.muted),
+                    style: TextStyle(fontSize: 14, color: BrandColors.muted),
                   ),
                 ],
               ),

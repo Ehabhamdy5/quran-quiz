@@ -294,7 +294,7 @@ class _RoundScreenState extends State<RoundScreen> {
                 icon: const Icon(Icons.flag_outlined),
                 style: IconButton.styleFrom(
                   minimumSize: const Size(minTouch + 4, minTouch + 4),
-                  side: const BorderSide(color: BrandColors.border),
+                  side: BorderSide(color: BrandColors.border),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
               ),
@@ -369,7 +369,7 @@ class _ScoreBadge extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.star_rounded, color: BrandColors.goldBright, size: 18),
+              Icon(Icons.star_rounded, color: BrandColors.goldBright, size: 18),
               const SizedBox(width: 4),
               Text(
                 '$score نقطة',
@@ -430,7 +430,7 @@ class _TimerBar extends StatelessWidget {
     if (delay > 0) {
       return Row(
         children: [
-          const Icon(Icons.play_circle_outline, color: BrandColors.muted),
+          Icon(Icons.play_circle_outline, color: BrandColors.muted),
           const SizedBox(width: 8),
           Text('شاهد اللقطة، ثم يبدأ العدّاد', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: BrandColors.muted)),
         ],
@@ -520,14 +520,14 @@ class _BenefitCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: BrandColors.paper,
         borderRadius: BorderRadius.circular(16),
-        border: const BorderDirectional(start: BorderSide(color: BrandColors.gold, width: 4)),
+        border: BorderDirectional(start: BorderSide(color: BrandColors.gold, width: 4)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.lightbulb_outline, color: BrandColors.gold),
+              Icon(Icons.lightbulb_outline, color: BrandColors.gold),
               const SizedBox(width: 6),
               Text('فائدة', style: theme.textTheme.titleSmall),
             ],
@@ -571,7 +571,7 @@ class _ErrorView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.wifi_off, size: 48, color: BrandColors.muted),
+          Icon(Icons.wifi_off, size: 48, color: BrandColors.muted),
           const SizedBox(height: 12),
           Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge),
           const SizedBox(height: 16),

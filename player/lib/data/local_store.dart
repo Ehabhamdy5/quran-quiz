@@ -25,6 +25,9 @@ class LocalStore {
 
   Future<void> markHowToSeen() => _prefs.setBool('seen_how_to', true);
 
+  String? appearance(String key) => _prefs.getString('look_$key');
+  Future<void> setAppearance(String key, String value) => _prefs.setString('look_$key', value);
+
   bool get soundMuted => _prefs.getBool('sound_muted') ?? false;
   Future<void> setSoundMuted(bool value) => _prefs.setBool('sound_muted', value);
 

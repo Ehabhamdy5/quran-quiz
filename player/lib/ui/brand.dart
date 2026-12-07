@@ -1,37 +1,46 @@
 import 'package:material_ui/material_ui.dart';
 
-/// هوية مركز تفسير البصرية: أخضر زيتوني وذهبي على خلفية كريمية.
-/// الألوان مأخوذة من تصاميم المركز المعتمدة، والتباين محسوب وفق WCAG AA (4.5:1 فأكثر للنص).
+import 'appearance.dart';
+
+export 'appearance.dart' show AppSettings;
+
+/// ألوان الواجهة: تأتي من لوحة اللاعب المختارة (الافتراضية هوية مركز تفسير: زيتوني وذهبي على كريمي)،
+/// والتباين محسوب وفق WCAG AA. الأسماء القديمة باقية لتعني الدور لا اللون الحرفي.
 abstract final class BrandColors {
-  /// الأخضر الزيتوني: الأزرار والعناوين الرئيسة (5.23:1 مع الأبيض).
-  static const olive = Color(0xFF617335);
+  static Palette get _p => AppSettings.instance.palette;
 
-  /// الأخضر الداكن: النص الأساسي (7.05:1 مع الخلفية).
-  static const deepGreen = Color(0xFF4A5624);
+  /// اللون الأساسي: الأزرار والعناوين الرئيسة.
+  static Color get olive => _p.primary;
 
-  /// زيتوني أغمق للبطاقات المميزة والرؤوس.
-  static const oliveDark = Color(0xFF3F4B26);
+  /// النص الأساسي.
+  static Color get deepGreen => _p.text;
+
+  /// الأساسي الداكن للبطاقات المميزة والرؤوس (نصها أبيض).
+  static Color get oliveDark => _p.primaryDark;
 
   /// الذهبي: اللمسات والعناوين الثانوية.
-  static const gold = Color(0xFFA58646);
+  static Color get gold => _p.gold;
 
   /// ذهبي أفتح للنقاط والشارات على الخلفيات الداكنة.
-  static const goldBright = Color(0xFFD4A94A);
+  static Color get goldBright => _p.goldBright;
 
-  /// النص الثانوي (6.06:1 مع الخلفية) بدل الرمادي الباهت.
-  static const muted = Color(0xFF5A5C50);
+  /// النص الثانوي.
+  static Color get muted => _p.muted;
 
-  /// الكريمي: خلفية الشاشات.
-  static const cream = Color(0xFFF7F1E5);
+  /// خلفية الشاشات.
+  static Color get cream => _p.background;
 
-  /// كريمي أفتح للبطاقات الهادئة.
-  static const paper = Color(0xFFFAF6EB);
+  /// خلفية البطاقات الهادئة.
+  static Color get paper => _p.paper;
 
   /// سطح البطاقات والخيارات.
-  static const card = Color(0xFFFFFFFF);
+  static Color get card => _p.card;
 
   /// حدود الخيارات العادية.
-  static const border = Color(0xFFD9D6C6);
+  static Color get border => _p.border;
+
+  /// خلفية ذهبية فاتحة للشارات والتنبيهات.
+  static Color get goldTint => _p.goldTint;
 
   /// الإجابة الصحيحة: خلفية مع نص أبيض (5.13:1).
   static const correct = Color(0xFF2E7D32);
@@ -42,15 +51,15 @@ abstract final class BrandColors {
   /// تحذير الوقت.
   static const warning = Color(0xFFD9822B);
 
-  /// خلفية بطاقة الإجابة الصحيحة.
-  static const correctTint = Color(0xFFE6EBD6);
+  /// خلفية فاتحة من اللون الأساسي.
+  static Color get correctTint => _p.tint;
 
   /// خلفية بطاقة الإجابة غير الصحيحة.
-  static const wrongTint = Color(0xFFF8E3E0);
+  static Color get wrongTint => _p.wrongTint;
 }
 
-/// خط التطبيق (مضمَّن في assets/fonts).
-const brandFontFamily = 'Tajawal';
+/// خط الواجهة الذي اختاره اللاعب (مضمَّن في assets/fonts).
+String get brandFontFamily => AppSettings.instance.fontFamily;
 
 /// أقصى عرض للمحتوى: يمنع تمدد الشاشة على الكمبيوتر.
 const readableWidth = 720.0;
@@ -60,6 +69,7 @@ const minTouch = 48.0;
 
 ThemeData buildBrandTheme() {
   final scheme = ColorScheme.fromSeed(
+    brightness: AppSettings.instance.dark ? Brightness.dark : Brightness.light,
     seedColor: BrandColors.olive,
     primary: BrandColors.olive,
     onPrimary: Colors.white,
@@ -72,21 +82,21 @@ ThemeData buildBrandTheme() {
     outline: BrandColors.border,
   );
   final base = ThemeData(colorScheme: scheme, fontFamily: brandFontFamily);
-  const ink = BrandColors.deepGreen;
+  final ink = BrandColors.deepGreen;
   final text = base.textTheme
       .copyWith(
-        displaySmall: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, height: 1.2),
-        headlineMedium: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700, height: 1.3, color: BrandColors.olive),
-        headlineSmall: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.4),
-        titleLarge: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.6),
-        titleMedium: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.5),
-        titleSmall: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, height: 1.5, color: BrandColors.gold),
-        bodyLarge: const TextStyle(fontSize: 16, height: 1.7),
-        bodyMedium: const TextStyle(fontSize: 15, height: 1.7),
-        bodySmall: const TextStyle(fontSize: 13, height: 1.5, color: BrandColors.muted),
-        labelLarge: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-        labelMedium: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: BrandColors.muted),
-        labelSmall: const TextStyle(fontSize: 12, height: 1.5, color: BrandColors.muted),
+        displaySmall: TextStyle(fontSize: 40, fontWeight: FontWeight.w700, height: 1.2),
+        headlineMedium: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, height: 1.3, color: BrandColors.olive),
+        headlineSmall: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.4),
+        titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.6),
+        titleMedium: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.5),
+        titleSmall: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, height: 1.5, color: BrandColors.gold),
+        bodyLarge: TextStyle(fontSize: 16, height: 1.7),
+        bodyMedium: TextStyle(fontSize: 15, height: 1.7),
+        bodySmall: TextStyle(fontSize: 13, height: 1.5, color: BrandColors.muted),
+        labelLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        labelMedium: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: BrandColors.muted),
+        labelSmall: TextStyle(fontSize: 12, height: 1.5, color: BrandColors.muted),
       )
       .apply(fontFamily: brandFontFamily, bodyColor: ink, displayColor: ink);
   // apply() يوحّد اللون، فنعيد ألوان العناوين المميزة.
@@ -101,7 +111,7 @@ ThemeData buildBrandTheme() {
   return base.copyWith(
     scaffoldBackgroundColor: BrandColors.cream,
     textTheme: textTheme,
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       backgroundColor: BrandColors.cream,
       foregroundColor: BrandColors.deepGreen,
       surfaceTintColor: Colors.transparent,
@@ -115,34 +125,34 @@ ThemeData buildBrandTheme() {
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: BrandColors.border),
+        side: BorderSide(color: BrandColors.border),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: BrandColors.olive,
         foregroundColor: Colors.white,
-        minimumSize: const Size(minTouch, minTouch + 4),
+        minimumSize: Size(minTouch, minTouch + 4),
         shape: shape,
-        textStyle: const TextStyle(fontFamily: brandFontFamily, fontSize: 17, fontWeight: FontWeight.w700),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+        textStyle: TextStyle(fontFamily: brandFontFamily, fontSize: 17, fontWeight: FontWeight.w700),
+        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 14),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: BrandColors.olive,
-        minimumSize: const Size(minTouch, minTouch + 4),
-        side: const BorderSide(color: BrandColors.olive, width: 1.4),
+        minimumSize: Size(minTouch, minTouch + 4),
+        side: BorderSide(color: BrandColors.olive, width: 1.4),
         shape: shape,
-        textStyle: const TextStyle(fontFamily: brandFontFamily, fontSize: 16, fontWeight: FontWeight.w700),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        textStyle: TextStyle(fontFamily: brandFontFamily, fontSize: 16, fontWeight: FontWeight.w700),
+        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: BrandColors.olive,
-        minimumSize: const Size(minTouch, minTouch),
-        textStyle: const TextStyle(fontFamily: brandFontFamily, fontSize: 15, fontWeight: FontWeight.w700),
+        minimumSize: Size(minTouch, minTouch),
+        textStyle: TextStyle(fontFamily: brandFontFamily, fontSize: 15, fontWeight: FontWeight.w700),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
@@ -151,31 +161,31 @@ ThemeData buildBrandTheme() {
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: BrandColors.border),
+        borderSide: BorderSide(color: BrandColors.border),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: BrandColors.olive, width: 1.6),
+        borderSide: BorderSide(color: BrandColors.olive, width: 1.6),
       ),
     ),
     chipTheme: base.chipTheme.copyWith(
       backgroundColor: BrandColors.card,
       selectedColor: BrandColors.olive,
       showCheckmark: false,
-      side: const BorderSide(color: BrandColors.border),
-      labelStyle: const TextStyle(fontFamily: brandFontFamily, fontSize: 14, color: BrandColors.deepGreen),
-      secondaryLabelStyle: const TextStyle(fontFamily: brandFontFamily, fontSize: 14, color: Colors.white),
-      shape: const StadiumBorder(),
+      side: BorderSide(color: BrandColors.border),
+      labelStyle: TextStyle(fontFamily: brandFontFamily, fontSize: 14, color: BrandColors.deepGreen),
+      secondaryLabelStyle: TextStyle(fontFamily: brandFontFamily, fontSize: 14, color: Colors.white),
+      shape: StadiumBorder(),
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: ButtonStyle(
-        minimumSize: const WidgetStatePropertyAll(Size(minTouch, minTouch)),
+        minimumSize: WidgetStatePropertyAll(Size(minTouch, minTouch)),
         backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? BrandColors.olive : BrandColors.card),
         foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Colors.white : BrandColors.deepGreen),
       ),
     ),
-    dividerTheme: const DividerThemeData(color: BrandColors.border, space: 1),
-    progressIndicatorTheme: const ProgressIndicatorThemeData(color: BrandColors.olive),
+    dividerTheme: DividerThemeData(color: BrandColors.border, space: 1),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: BrandColors.olive),
   );
 }
 
@@ -211,14 +221,16 @@ const categoryIcons = <int, IconData>{
 
 /// شعار مبسّط: نجمة ثمانية في دائرة، يُرسم بلا ملفات صور.
 class BrandMark extends StatelessWidget {
-  const BrandMark({super.key, this.size = 56, this.color = BrandColors.olive});
+  const BrandMark({super.key, this.size = 56, this.color});
   final double size;
-  final Color color;
+
+  /// اللون الأساسي للوحة إن لم يُحدَّد.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => SizedBox.square(
     dimension: size,
-    child: CustomPaint(painter: _StarPainter(color)),
+    child: CustomPaint(painter: _StarPainter(color ?? BrandColors.olive)),
   );
 }
 
