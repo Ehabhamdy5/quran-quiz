@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.5.0
       - name: Start Supabase (database and auth only)
         run: supabase start -x edge-runtime,postgres-meta,storage-api,studio,imgproxy,realtime,logflare,vector
       - name: pgTAP tests
