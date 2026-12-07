@@ -6,6 +6,7 @@ import 'package:quran_quiz/ui/challenge_screen.dart';
 import 'package:quran_quiz/ui/extras.dart';
 import 'package:quran_quiz/ui/appearance.dart';
 import 'package:quran_quiz/ui/settings_screen.dart';
+import 'package:quran_quiz/ui/summary_screen.dart';
 import 'package:quran_quiz/ui/notebook_screen.dart';
 import 'package:quran_quiz/ui/profile_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -321,5 +322,25 @@ void main() {
     await tester.tap(find.text('كبير'));
     await tester.pumpAndSettle();
     expect(MediaQuery.textScalerOf(tester.element(find.text('كبير'))).scale(10), closeTo(11.5, 0.01));
+  });
+
+  testWidgets('sharing opens a sheet with apps and copy, on any device', (tester) async {
+    phone(tester);
+    await tester.pumpWidget(
+      wrap(
+        SummaryScreen(
+          summary: const RoundSummary(score: 40, correct: 4, total: 5, roundId: 'r1'),
+          api: FakeGameApi(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('تحدَّ صديقًا بالأسئلة نفسها'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('واتساب'), findsOneWidget);
+    expect(find.bySemanticsLabel('نسخ'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel('نسخ'));
+    await tester.pumpAndSettle();
+    expect(find.text('نُسخ النص والرابط، الصقه حيث تريد'), findsOneWidget);
   });
 }

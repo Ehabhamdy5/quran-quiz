@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../data/game_api.dart';
 import '../data/local_store.dart';
@@ -10,6 +9,7 @@ import '../data/models.dart';
 import 'brand.dart';
 import 'extras.dart';
 import 'round_screen.dart';
+import 'share_sheet.dart';
 
 /// رابط اللعبة الذي يُرفق بالمشاركة.
 const shareUrl = 'https://ehabhamdy5.github.io/quran-quiz/';
@@ -77,38 +77,24 @@ class _SummaryScreenState extends State<SummaryScreen> {
     return '$shareUrl?challenge=${s.roundId}';
   }
 
-  Future<void> _shareMessage(String text) async {
-    try {
-      await SharePlus.instance.share(ShareParams(text: text));
-    } catch (_) {
-      await Clipboard.setData(ClipboardData(text: text));
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('نُسخ النص، الصقه حيث تريد')));
-      }
-    }
-  }
-
-  Future<void> _shareImage() async {
-    try {
+  Future<void> _shareResult() => showShareSheet(
+    context,
+    title: 'شارك نتيجتك',
+    text: _shareText,
+    image: () async {
       final png = await captureBoundary(_cardKey);
-      if (png == null) return await _shareMessage(_shareText);
-      await SharePlus.instance.share(
-        ShareParams(
-          text: _shareText,
-          files: [XFile.fromData(Uint8List.fromList(png), mimeType: 'image/png', name: 'quran-quiz-result.png')],
-          fileNameOverrides: ['quran-quiz-result.png'],
-        ),
-      );
-    } catch (_) {
-      await _shareMessage(_shareText);
-    }
-  }
+      return png == null ? null : Uint8List.fromList(png);
+    },
+  );
 
   Future<void> _challengeFriend() {
     final s = widget.summary;
-    return _shareMessage(
-      'حصلت على ${s.score} نقطة في «اختبر معلوماتك القرآنية» من مركز تفسير. '
-      'هل تتفوق عليّ بالأسئلة نفسها؟\n${_challengeLink!}',
+    return showShareSheet(
+      context,
+      title: 'تحدَّ صديقًا',
+      text:
+          'حصلت على ${s.score} نقطة في «اختبر معلوماتك القرآنية» من مركز تفسير. '
+          'هل تتفوق عليّ بالأسئلة نفسها؟\n${_challengeLink!}',
     );
   }
 
@@ -221,7 +207,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     const SizedBox(width: 12),
                   ],
                   Expanded(
-                    child: OutlinedButton.icon(onPressed: _shareImage, icon: const Icon(Icons.share), label: const Text('شارك نتيجتك')),
+                    child: OutlinedButton.icon(onPressed: _shareResult, icon: const Icon(Icons.share), label: const Text('شارك نتيجتك')),
                   ),
                 ],
               ),
