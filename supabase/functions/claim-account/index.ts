@@ -39,6 +39,10 @@ Deno.serve(async (req) => {
   if (!EMAIL.test(email) || email.length > 254) return reply(400, { error: 'اكتب بريدًا إلكترونيًّا صحيحًا' });
   if (password.length < 8 || password.length > 72) return reply(400, { error: 'كلمة المرور من 8 أحرف على الأقل' });
 
+  const { data: taken, error: takenError } = await admin.rpc('email_taken', { p_email: email });
+  if (takenError) return reply(500, { error: 'تعذّر حفظ الحساب، حاول مرة أخرى' });
+  if (taken) return reply(409, { error: 'هذا البريد مسجّل في حساب آخر؛ استخدم «لدي حساب» للدخول به' });
+
   const { error } = await admin.auth.admin.updateUserById(user.id, { email, password, email_confirm: true });
   if (error) {
     const taken = error.code === 'email_exists' || /already/i.test(error.message);
