@@ -457,9 +457,9 @@ class _RoundScreenState extends State<RoundScreen> {
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
-            onPressed: () => launchUrl(Uri.parse('https://quran.com/${q.surah}/${q.ayah}'), mode: LaunchMode.externalApplication),
+            onPressed: () => launchUrl(surahAppAyahUrl(q.surah!, q.ayah!), mode: LaunchMode.externalApplication),
             icon: const Icon(Icons.menu_book_outlined, size: 20),
-            label: Text('اقرأ الآية في المصحف (${surahName(q.surah)}: ${q.ayah})'),
+            label: Text('اقرأ الآية في مصحف سورة (${surahName(q.surah)}: ${q.ayah})'),
           ),
         ),
       ],

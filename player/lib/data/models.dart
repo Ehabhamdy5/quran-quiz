@@ -480,3 +480,6 @@ const surahNames = <String>[
 ];
 
 String? surahName(int? n) => n == null || n < 1 || n > surahNames.length ? null : surahNames[n - 1];
+
+/// رابط الآية في مصحف تطبيق «سورة» على الويب (من منتجات مركز تفسير).
+Uri surahAppAyahUrl(int surah, int ayah) => Uri.https('web.surahapp.com', '/ar/quran/', {'surah': '$surah', 'aya': '$ayah'});
