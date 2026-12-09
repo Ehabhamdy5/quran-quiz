@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/game_api.dart';
 import '../data/models.dart';
+import 'account_sheet.dart';
 import 'brand.dart';
 import 'extras.dart';
 import 'home_screen.dart';
@@ -62,6 +63,12 @@ class _StartScreenState extends State<StartScreen> {
     }
   }
 
+  Future<void> _signIn() async {
+    if (await showAccountSheet(context, widget.api, signIn: true) != 'signedIn' || !mounted) return;
+    setState(() => _loading = true);
+    await _boot();
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -104,7 +111,7 @@ class _StartScreenState extends State<StartScreen> {
                               children: const [
                                 _Fact(icon: Icons.quiz_outlined, text: '10 أسئلة'),
                                 _Fact(icon: Icons.timer_outlined, text: '20 ثانية للسؤال'),
-                                _Fact(icon: Icons.category_outlined, text: '6 تصنيفات'),
+                                _Fact(icon: Icons.category_outlined, text: '8 تصنيفات'),
                               ],
                             ),
                             const SizedBox(height: 24),
@@ -121,6 +128,12 @@ class _StartScreenState extends State<StartScreen> {
                             if (_error != null) Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
                             const SizedBox(height: 12),
                             FilledButton(onPressed: _saving ? null : _register, child: const Text('ابدأ')),
+                            const SizedBox(height: 4),
+                            TextButton.icon(
+                              onPressed: _saving ? null : _signIn,
+                              icon: const Icon(Icons.login),
+                              label: const Text('لدي حساب محفوظ؟ ادخل به'),
+                            ),
                             const SizedBox(height: 16),
                             Text('مراجعة علمية: الفريق العلمي لمركز تفسير', style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
                           ],

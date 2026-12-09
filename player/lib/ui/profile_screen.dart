@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/game_api.dart';
 import '../data/models.dart';
+import 'account_sheet.dart';
 import 'avatars.dart';
 import 'brand.dart';
 import 'extras.dart';
@@ -54,6 +55,8 @@ class _Body extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
+        AccountCard(api: api),
+        const SizedBox(height: 8),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(18),
