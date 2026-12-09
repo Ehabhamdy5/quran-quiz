@@ -9,6 +9,7 @@ import 'challenge_screen.dart';
 import 'extras.dart';
 import 'leaderboard_screen.dart';
 import 'notebook_screen.dart';
+import 'ornaments.dart';
 import 'profile_screen.dart';
 import 'round_screen.dart';
 import 'settings_screen.dart';
@@ -28,15 +29,16 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late Player _player = widget.player;
   int? _best;
-  int? _last;
   bool _showHowTo = false;
   DailyStatus? _daily;
+  Map<int, CategoryStat>? _stats;
 
   @override
   void initState() {
     super.initState();
     _loadLocal();
     _loadDaily();
+    _loadStats();
     LocalStore.changes.addListener(_loadLocal);
     LocalStore.changes.addListener(_loadDaily);
     final challenge = widget.challengeId;
@@ -63,11 +65,21 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  Future<void> _loadStats() async {
+    try {
+      final list = await widget.api.categoryStats();
+      if (mounted) setState(() => _stats = {for (final c in list) c.id: c});
+    } catch (_) {
+      // بلا إحصاء تظهر التصنيفات دون أعداد.
+    }
+  }
+
   Future<void> _refresh() async {
     final p = await widget.api.currentPlayer();
     if (p != null && mounted) setState(() => _player = p);
     await _loadLocal();
     await _loadDaily();
+    await _loadStats();
   }
 
   Future<void> _playDaily() async {
@@ -94,7 +106,7 @@ class _HomeScreenState extends State<HomeScreen> {
       if (!mounted) return;
       setState(() {
         _best = store.bestOverall;
-        _last = store.lastScore;
+
         _showHowTo = !store.seenHowTo;
       });
     } catch (_) {
@@ -159,19 +171,37 @@ class _HomeScreenState extends State<HomeScreen> {
                   name: _player.name,
                   level: levelNames[_player.level] ?? _player.level,
                   best: _best,
-                  last: _last,
                   streak: _daily?.dayStreak ?? 0,
+                  seconds: _player.timeLimit,
                   onPlay: () => _play(null),
                   avatar: PlayerAvatar(
                     name: _player.name,
                     avatar: _player.avatar,
                     photoUrl: _player.photoPath == null ? null : widget.api.photoUrl(_player.photoPath!),
-                    size: 56,
+                    size: 52,
                   ),
                   onAvatarTap: () => _open(SettingsScreen(api: widget.api, player: _player)),
                 ),
-                if (_daily != null) ...[const SizedBox(height: 12), _DailyCard(status: _daily!, onPlay: _playDaily)],
-                if (_showHowTo) ...[const SizedBox(height: 12), _HowTo(onClose: _dismissHowTo)],
+                if (_showHowTo) ...[const SizedBox(height: 10), _HowTo(onClose: _dismissHowTo, seconds: _player.timeLimit)],
+                const SizedBox(height: 16),
+                Text('اختر تصنيفًا', style: theme.textTheme.titleMedium),
+                const SizedBox(height: 10),
+                GridView(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  // ارتفاع ثابت يتسع مع تكبير الخط في إعدادات الجهاز.
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    mainAxisExtent: 112 + 52 * MediaQuery.textScalerOf(context).scale(1),
+                  ),
+                  children: [
+                    for (final c in categoryNames.entries)
+                      _CategoryCard(id: c.key, name: c.value, stat: _stats?[c.key], onTap: () => _play(c.key)),
+                  ],
+                ),
+                if (_daily != null) ...[const SizedBox(height: 16), _DailyCard(status: _daily!, onPlay: _playDaily)],
                 const SizedBox(height: 12),
                 Row(
                   children: [
@@ -190,24 +220,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         onTap: () => _open(NotebookScreen(api: widget.api)),
                       ),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                Text('أو اختر تصنيفًا', style: theme.textTheme.titleMedium),
-                const SizedBox(height: 10),
-                GridView(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  // ارتفاع ثابت يتسع مع تكبير الخط في إعدادات الجهاز.
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: columns,
-                    mainAxisSpacing: 12,
-                    crossAxisSpacing: 12,
-                    mainAxisExtent: 96 + 48 * MediaQuery.textScalerOf(context).scale(1),
-                  ),
-                  children: [
-                    for (final c in categoryNames.entries)
-                      _CategoryCard(name: c.value, icon: categoryIcons[c.key] ?? Icons.quiz, onTap: () => _play(c.key)),
                   ],
                 ),
                 const SizedBox(height: 16),
@@ -234,213 +246,271 @@ class _Hero extends StatelessWidget {
     required this.name,
     required this.level,
     required this.best,
-    required this.last,
     required this.onPlay,
     required this.avatar,
     required this.onAvatarTap,
     this.streak = 0,
+    this.seconds = 20,
   });
   final Widget avatar;
   final VoidCallback onAvatarTap;
   final String name;
   final String level;
   final int? best;
-  final int? last;
   final int streak;
+  final int seconds;
   final VoidCallback onPlay;
 
   @override
   Widget build(BuildContext context) {
     const white = TextStyle(color: Colors.white);
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [BrandColors.olive, BrandColors.oliveDark],
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
+    final season = seasonOf(DateTime.now());
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [BrandColors.olive, BrandColors.oliveDark],
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
+          ),
         ),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('أهلًا $name', style: white.copyWith(fontSize: 22, fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 2),
-                    Text('مستواك: $level', style: white.copyWith(fontSize: 15)),
-                    if (streak >= 1)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.local_fire_department, color: BrandColors.goldBright, size: 20),
-                            const SizedBox(width: 4),
-                            Flexible(
-                              child: Text(
-                                streak == 1 ? 'بدأت سلسلة أيامك' : '$streak أيام متتالية',
-                                style: white.copyWith(fontSize: 14, fontWeight: FontWeight.w700),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ],
+        child: CustomPaint(
+          painter: _HeroPattern(),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (season != null) ...[
+                  Row(
+                    children: [
+                      Icon(Icons.nightlight_round, color: BrandColors.goldBright, size: 18),
+                      const SizedBox(width: 6),
+                      Text(season.title, style: white.copyWith(fontSize: 14, fontWeight: FontWeight.w700)),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          season.line,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontFamily: quranFrameFont, fontSize: 16, color: BrandColors.goldBright),
                         ),
                       ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                Row(
+                  children: [
+                    Semantics(
+                      button: true,
+                      label: 'تغيير صورتي',
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+                        onTap: onAvatarTap,
+                        child: Container(
+                          padding: const EdgeInsets.all(2),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: BrandColors.goldBright, width: 2),
+                          ),
+                          child: avatar,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'أهلًا $name',
+                            style: white.copyWith(fontSize: 21, fontWeight: FontWeight.w700),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Wrap(
+                            spacing: 10,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text('مستواك: $level', style: white.copyWith(fontSize: 14)),
+                              if (streak >= 1)
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.local_fire_department, color: BrandColors.goldBright, size: 17),
+                                    Text(
+                                      streak == 1 ? 'بدأت سلسلتك' : '$streak أيام',
+                                      style: white.copyWith(fontSize: 13.5, fontWeight: FontWeight.w700),
+                                    ),
+                                  ],
+                                ),
+                              if (best != null) Text('أفضل نتيجة: $best', style: white.copyWith(fontSize: 13.5)),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
-              ),
-              Semantics(
-                button: true,
-                label: 'تغيير صورتي',
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: onAvatarTap,
-                  child: Container(
-                    padding: const EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: BrandColors.goldBright, width: 2),
-                    ),
-                    child: avatar,
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: BrandColors.goldBright,
+                    foregroundColor: BrandColors.oliveDark,
+                    padding: const EdgeInsets.symmetric(vertical: 13),
                   ),
+                  onPressed: onPlay,
+                  icon: const Icon(Icons.play_arrow_rounded, size: 26),
+                  label: const Text('جولة منوّعة', style: TextStyle(fontSize: 18)),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'عشرة أسئلة منوّعة · $seconds ثانية للسؤال · بلا خصم على الخطأ',
+                  style: white.copyWith(fontSize: 13),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// نجوم ثمانية باهتة في خلفية البطاقة الرئيسية.
+class _HeroPattern extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = Colors.white.withValues(alpha: 0.07);
+    for (final (dx, dy, r) in [(0.08, 0.2, 46.0), (0.02, 0.85, 30.0), (0.25, 0.98, 18.0), (0.93, 1.05, 40.0)]) {
+      drawStar(canvas, Offset(size.width * dx, size.height * dy), r, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_HeroPattern old) => false;
+}
+
+/// «كيف تلعب؟» سطر واحد يظهر أول مرة فقط.
+class _HowTo extends StatelessWidget {
+  const _HowTo({required this.onClose, this.seconds = 20});
+  final VoidCallback onClose;
+  final int seconds;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 4, 6),
+    decoration: BoxDecoration(
+      color: BrandColors.goldTint,
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: BrandColors.gold.withValues(alpha: 0.4)),
+    ),
+    child: Row(
+      children: [
+        Icon(Icons.tips_and_updates_outlined, color: BrandColors.gold),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            'كيف تلعب؟ أجب خلال $seconds ثانية، وكلما أسرعت وتتابعت إجاباتك زادت نقاطك، وبعد كل سؤال فائدة ومصدرها.',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: BrandColors.deepGreen),
+          ),
+        ),
+        IconButton(tooltip: 'إخفاء', onPressed: onClose, icon: const Icon(Icons.close, size: 20)),
+      ],
+    ),
+  );
+}
+
+class _CategoryCard extends StatelessWidget {
+  const _CategoryCard({required this.id, required this.name, required this.stat, required this.onTap});
+  final int id;
+  final String name;
+  final CategoryStat? stat;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = stat;
+    final soon = st != null && st.available == 0;
+    final accent = categoryAccent(id);
+    final theme = Theme.of(context);
+    return Semantics(
+      button: !soon,
+      enabled: !soon,
+      label: soon ? '$name، قريبًا' : (st == null ? name : '$name، ${st.available} سؤال، أتقنت ${st.mastered}'),
+      excludeSemantics: true,
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: soon ? null : onTap,
+          child: Stack(
+            children: [
+              PositionedDirectional(
+                top: -18,
+                end: -18,
+                child: CustomPaint(
+                  size: const Size(70, 70),
+                  painter: _CornerStar(accent.withValues(alpha: soon ? 0.05 : 0.1)),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CategoryMedallion(categoryId: id, size: 54, muted: soon),
+                    const SizedBox(height: 8),
+                    Text(
+                      name,
+                      textAlign: TextAlign.center,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: soon ? BrandColors.muted : null),
+                    ),
+                    const SizedBox(height: 4),
+                    if (soon)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                        decoration: BoxDecoration(color: BrandColors.goldTint, borderRadius: BorderRadius.circular(10)),
+                        child: Text(
+                          'قريبًا',
+                          style: theme.textTheme.labelSmall?.copyWith(color: BrandColors.gold, fontWeight: FontWeight.w700),
+                        ),
+                      )
+                    else if (st != null) ...[
+                      Text('أتقنت ${st.mastered} من ${st.available}', style: theme.textTheme.labelSmall),
+                      const SizedBox(height: 4),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(3),
+                        child: LinearProgressIndicator(
+                          value: st.available == 0 ? 0 : (st.mastered / st.available).clamp(0, 1),
+                          minHeight: 5,
+                          color: accent,
+                          backgroundColor: BrandColors.border,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ],
           ),
-          if (best != null) ...[
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                _Stat(label: 'أفضل نتيجة', value: '$best'),
-                const SizedBox(width: 10),
-                if (last != null) _Stat(label: 'آخر جولة', value: '$last'),
-              ],
-            ),
-          ],
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: BrandColors.goldBright,
-              foregroundColor: BrandColors.oliveDark,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-            ),
-            onPressed: onPlay,
-            icon: const Icon(Icons.play_arrow_rounded, size: 28),
-            label: const Text('جولة منوّعة', style: TextStyle(fontSize: 19)),
-          ),
-          const SizedBox(height: 8),
-          Text('عشرة أسئلة، لكل سؤال عشرون ثانية، ولا خصم على الخطأ.', style: white.copyWith(fontSize: 14), textAlign: TextAlign.center),
-        ],
-      ),
-    );
-  }
-}
-
-class _Stat extends StatelessWidget {
-  const _Stat({required this.label, required this.value});
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) => Expanded(
-    child: Container(
-      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-      decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(12)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: const TextStyle(color: Colors.white, fontSize: 13)),
-          Text(
-            value,
-            style: TextStyle(color: BrandColors.goldBright, fontSize: 22, fontWeight: FontWeight.w700),
-          ),
-        ],
-      ),
-    ),
-  );
-}
-
-class _HowTo extends StatelessWidget {
-  const _HowTo({required this.onClose});
-  final VoidCallback onClose;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    Widget step(IconData icon, String text) => Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 18,
-            backgroundColor: BrandColors.correctTint,
-            child: Icon(icon, color: BrandColors.olive, size: 20),
-          ),
-          const SizedBox(width: 12),
-          Expanded(child: Text(text, style: theme.textTheme.bodyMedium)),
-        ],
-      ),
-    );
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 8, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(child: Text('كيف تلعب؟', style: theme.textTheme.titleMedium)),
-                IconButton(tooltip: 'إخفاء', onPressed: onClose, icon: const Icon(Icons.close)),
-              ],
-            ),
-            step(Icons.touch_app, 'اختر الإجابة قبل نهاية العشرين ثانية.'),
-            step(Icons.bolt, 'كلما أسرعت زادت نقاطك، والإجابات المتتابعة تزيدها أكثر.'),
-            step(Icons.lightbulb_outline, 'بعد كل سؤال فائدة ومصدرها، ولا خصم على الخطأ.'),
-          ],
         ),
       ),
     );
   }
 }
 
-class _CategoryCard extends StatelessWidget {
-  const _CategoryCard({required this.name, required this.icon, required this.onTap});
-  final String name;
-  final IconData icon;
-  final VoidCallback onTap;
+class _CornerStar extends CustomPainter {
+  _CornerStar(this.color);
+  final Color color;
 
   @override
-  Widget build(BuildContext context) => Card(
-    clipBehavior: Clip.antiAlias,
-    child: InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            CircleAvatar(
-              radius: 24,
-              backgroundColor: BrandColors.correctTint,
-              child: Icon(icon, color: BrandColors.olive, size: 26),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              name,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
+  void paint(Canvas canvas, Size size) => drawStar(canvas, size.center(Offset.zero), size.width / 2, Paint()..color = color);
+
+  @override
+  bool shouldRepaint(_CornerStar old) => old.color != color;
 }
 
 /// تذكير بموعد تجدد لوحة الأسبوع (كل جمعة).

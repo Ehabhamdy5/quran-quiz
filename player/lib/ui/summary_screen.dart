@@ -8,6 +8,7 @@ import '../data/local_store.dart';
 import '../data/models.dart';
 import 'brand.dart';
 import 'extras.dart';
+import 'ornaments.dart';
 import 'round_screen.dart';
 import 'share_sheet.dart';
 
@@ -31,7 +32,7 @@ class SummaryScreen extends StatefulWidget {
 class _SummaryScreenState extends State<SummaryScreen> {
   int? _previousBest;
   bool _recorded = false;
-  final _cardKey = GlobalKey();
+  final _storyKey = GlobalKey();
 
   @override
   void initState() {
@@ -77,15 +78,40 @@ class _SummaryScreenState extends State<SummaryScreen> {
     return '$shareUrl?challenge=${s.roundId}';
   }
 
-  Future<void> _shareResult() => showShareSheet(
-    context,
-    title: 'شارك نتيجتك',
-    text: _shareText,
-    image: () async {
-      final png = await captureBoundary(_cardKey);
+  Future<void> _shareResult() => showShareSheet(context, title: 'شارك نتيجتك', text: _shareText, image: _storyImage);
+
+  /// بطاقة بمقاس الستوري (1080×1920): تُرسم خارج الشاشة لحظة المشاركة ثم تُلتقط.
+  Future<Uint8List?> _storyImage() async {
+    final overlay = Overlay.of(context);
+    final s = widget.summary;
+    final best = widget.review.where((r) => r.benefit.trim().isNotEmpty).toList();
+    final entry = OverlayEntry(
+      builder: (_) => Positioned(
+        left: 0,
+        top: 0,
+        child: Transform.translate(
+          offset: const Offset(-6000, 0),
+          child: RepaintBoundary(
+            key: _storyKey,
+            child: StoryCard(
+              summary: s,
+              category: s.kind == 'daily' ? 'تحدي اليوم' : categoryNames[widget.categoryId],
+              benefit: best.isEmpty ? null : (best.firstWhere((r) => r.isCorrect, orElse: () => best.first)).benefit,
+            ),
+          ),
+        ),
+      ),
+    );
+    overlay.insert(entry);
+    try {
+      await WidgetsBinding.instance.endOfFrame;
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      final png = await captureBoundary(_storyKey, pixelRatio: 3);
       return png == null ? null : Uint8List.fromList(png);
-    },
-  );
+    } finally {
+      entry.remove();
+    }
+  }
 
   Future<void> _challengeFriend() {
     final s = widget.summary;
@@ -112,6 +138,13 @@ class _SummaryScreenState extends State<SummaryScreen> {
     final theme = Theme.of(context);
     final s = widget.summary;
     final ratio = s.total == 0 ? 0.0 : s.correct / s.total;
+    final tier = medalFor(s.correct, s.total);
+    final byCategory = <int, (int, int)>{};
+    for (final r in widget.review) {
+      if (r.categoryId == null) continue;
+      final (ok, all) = byCategory[r.categoryId!] ?? (0, 0);
+      byCategory[r.categoryId!] = (ok + (r.isCorrect ? 1 : 0), all + 1);
+    }
     final mistakes = widget.review.where((r) => !r.isCorrect).toList();
     final isRecord = s.kind == 'normal' && _recorded && (_previousBest == null || s.score > _previousBest!) && s.score > 0;
     final title = switch (s.kind) {
@@ -127,55 +160,50 @@ class _SummaryScreenState extends State<SummaryScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
-              RepaintBoundary(
-                key: _cardKey,
-                child: Card(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-                    child: Column(
-                      children: [
-                        _ScoreRing(ratio: ratio, score: s.score),
-                        const SizedBox(height: 12),
-                        Text(_rating(ratio), style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
-                        const SizedBox(height: 4),
-                        Text('${s.correct} إجابات صحيحة من ${s.total}', style: theme.textTheme.titleMedium),
-                        if (s.kind == 'daily')
-                          Text('نقاط تحدي اليوم مضاعفة', style: theme.textTheme.bodySmall)
-                        else if (widget.categoryId != null)
-                          Text('تصنيف: ${categoryNames[widget.categoryId]}', style: theme.textTheme.bodySmall),
-                        const SizedBox(height: 12),
-                        Wrap(
-                          alignment: WrapAlignment.center,
-                          spacing: 8,
-                          runSpacing: 8,
+              Stack(
+                children: [
+                  SizedBox(
+                    width: double.infinity,
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+                        child: Column(
                           children: [
-                            if (isRecord && _previousBest != null)
-                              _Pill(icon: Icons.emoji_events, text: 'رقم قياسي جديد! السابق: $_previousBest')
-                            else if (s.kind == 'normal' && _previousBest != null)
-                              _Pill(icon: Icons.history, text: 'أفضل نتيجة لك: $_previousBest', muted: true),
-                            if (s.dayStreak >= 2) _Pill(icon: Icons.local_fire_department, text: '${s.dayStreak} أيام متتالية'),
-                          ],
-                        ),
-                        const SizedBox(height: 14),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const BrandMark(size: 22),
-                            const SizedBox(width: 8),
-                            Flexible(
-                              child: Text(
-                                'اختبر معلوماتك القرآنية · مركز تفسير',
-                                style: theme.textTheme.labelMedium,
-                                overflow: TextOverflow.ellipsis,
-                              ),
+                            if (tier == MedalTier.none)
+                              _ScoreRing(ratio: ratio, score: s.score)
+                            else
+                              _MedalScore(tier: tier, score: s.score),
+                            const SizedBox(height: 12),
+                            Text(_rating(s.correct, s.total), style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
+                            const SizedBox(height: 4),
+                            Text('${s.correct} إجابات صحيحة من ${s.total}', style: theme.textTheme.titleMedium),
+                            if (s.kind == 'daily')
+                              Text('نقاط تحدي اليوم مضاعفة', style: theme.textTheme.bodySmall)
+                            else if (widget.categoryId != null)
+                              Text('تصنيف: ${categoryNames[widget.categoryId]}', style: theme.textTheme.bodySmall),
+                            const SizedBox(height: 12),
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: [
+                                if (tier != MedalTier.none) _Pill(icon: Icons.military_tech, text: _medalName(tier)),
+                                if (isRecord && _previousBest != null)
+                                  _Pill(icon: Icons.emoji_events, text: 'رقم قياسي جديد! السابق: $_previousBest')
+                                else if (s.kind == 'normal' && _previousBest != null)
+                                  _Pill(icon: Icons.history, text: 'أفضل نتيجة لك: $_previousBest', muted: true),
+                                if (s.dayStreak >= 2) _Pill(icon: Icons.local_fire_department, text: '${s.dayStreak} أيام متتالية'),
+                              ],
                             ),
                           ],
                         ),
-                      ],
+                      ),
                     ),
                   ),
-                ),
+                  if (tier == MedalTier.gold) const Positioned.fill(child: ConfettiBurst()),
+                ],
               ),
+              if (byCategory.length >= 2) ...[const SizedBox(height: 12), _CategoryBreakdown(rows: byCategory)],
               if (s.opponent != null) ...[const SizedBox(height: 12), _ChallengeResult(me: s, opponent: s.opponent!)],
               if (s.newBadges.isNotEmpty) ...[const SizedBox(height: 12), _NewBadges(ids: s.newBadges)],
               if (s.promotedTo != null) ...[
@@ -198,19 +226,11 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 ),
               ],
               const SizedBox(height: 16),
-              Row(
-                children: [
-                  if (widget.api != null) ...[
-                    Expanded(
-                      child: FilledButton.icon(onPressed: _replay, icon: const Icon(Icons.replay), label: const Text('جولة أخرى')),
-                    ),
-                    const SizedBox(width: 12),
-                  ],
-                  Expanded(
-                    child: OutlinedButton.icon(onPressed: _shareResult, icon: const Icon(Icons.share), label: const Text('شارك نتيجتك')),
-                  ),
-                ],
-              ),
+              if (widget.api != null) ...[
+                FilledButton.icon(onPressed: _replay, icon: const Icon(Icons.replay), label: const Text('جولة أخرى')),
+                const SizedBox(height: 10),
+              ],
+              OutlinedButton.icon(onPressed: _shareResult, icon: const Icon(Icons.share), label: const Text('شارك نتيجتك')),
               if (_challengeLink != null) ...[
                 const SizedBox(height: 10),
                 OutlinedButton.icon(
@@ -331,12 +351,239 @@ class _NewBadges extends StatelessWidget {
   );
 }
 
-String _rating(double ratio) {
-  if (ratio >= 1) return 'ممتاز! أحسنت كل الإحسان';
-  if (ratio >= 0.8) return 'رائع، بارك الله فيك';
-  if (ratio >= 0.6) return 'جيد جدًّا، واصل';
-  if (ratio >= 0.4) return 'بداية طيبة، والمراجعة تزيدك';
-  return 'كل جولة تزيدك علمًا، حاول مرة أخرى';
+/// رسالة بحسب الدقة، تتنوع داخل كل درجة حتى لا تتكرر الجملة نفسها كل مرة.
+String _rating(int correct, int total) {
+  final ratio = total == 0 ? 0.0 : correct / total;
+  final pick = correct + total;
+  List<String> pool;
+  if (ratio >= 1) {
+    pool = ['ممتاز! أحسنت كل الإحسان', 'جولة كاملة، ما شاء الله تبارك الله', 'علامة كاملة، زادك الله علمًا وفهمًا'];
+  } else if (ratio >= 0.8) {
+    pool = ['رائع، بارك الله فيك', 'أداء متقن، ما شاء الله', 'قريب من الكمال، واصل'];
+  } else if (ratio >= 0.6) {
+    pool = ['جيد جدًّا، واصل', 'أحسنت، والتالية أجمل بإذن الله', 'تقدّم طيب، راجع ما فاتك'];
+  } else if (ratio >= 0.4) {
+    pool = ['بداية طيبة، والمراجعة تزيدك', 'نصف الطريق، والفوائد أدناه تكمله', 'جيد، وفي دفترك فوائد تنتظرك'];
+  } else if (correct > 0) {
+    pool = ['كل جولة تزيدك علمًا، حاول مرة أخرى', 'خطوة أولى، والفوائد أدناه مكسب', 'لا بأس، راجع الفوائد وأعد المحاولة'];
+  } else {
+    pool = ['لم تُصب هذه المرة، لكن الفوائد كلها لك', 'البداية أصعب ما في الطريق، أعد المحاولة'];
+  }
+  return pool[pick % pool.length];
+}
+
+String _medalName(MedalTier t) => switch (t) {
+  MedalTier.gold => 'ميدالية ذهبية',
+  MedalTier.silver => 'ميدالية فضية',
+  MedalTier.bronze => 'ميدالية برونزية',
+  MedalTier.none => '',
+};
+
+/// الميدالية والنقاط في وسطها تعدّ من الصفر.
+class _MedalScore extends StatelessWidget {
+  const _MedalScore({required this.tier, required this.score});
+  final MedalTier tier;
+  final int score;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'نتيجتك $score نقطة، ${_medalName(tier)}',
+    excludeSemantics: true,
+    child: TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 1100),
+      curve: Curves.easeOutBack,
+      builder: (context, t, _) => Transform.scale(
+        scale: 0.7 + 0.3 * t.clamp(0, 1.1),
+        child: Medal(
+          tier: tier,
+          size: 150,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${(score * t.clamp(0, 1)).round()}',
+                style: TextStyle(fontFamily: brandFontFamily, fontSize: 38, fontWeight: FontWeight.w800, color: Colors.white, height: 1.1),
+              ),
+              Text(
+                'نقطة',
+                style: TextStyle(fontFamily: brandFontFamily, fontSize: 13, color: Colors.white),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// أداء الجولة المختلطة حسب التصنيف.
+class _CategoryBreakdown extends StatelessWidget {
+  const _CategoryBreakdown({required this.rows});
+  final Map<int, (int, int)> rows;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final sorted = rows.entries.toList()..sort((a, b) => (a.value.$1 / a.value.$2).compareTo(b.value.$1 / b.value.$2));
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('أداؤك حسب التصنيف', style: theme.textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text('الأضعف أولًا، لتعرف أين تبدأ المراجعة.', style: theme.textTheme.bodySmall),
+            for (final e in sorted)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Row(
+                  children: [
+                    CategoryMedallion(categoryId: e.key, size: 28),
+                    const SizedBox(width: 8),
+                    SizedBox(
+                      width: 104,
+                      child: Text(categoryNames[e.key] ?? '', style: theme.textTheme.bodyMedium, overflow: TextOverflow.ellipsis),
+                    ),
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          value: e.value.$1 / e.value.$2,
+                          minHeight: 8,
+                          color: categoryAccent(e.key),
+                          backgroundColor: BrandColors.border,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text('${e.value.$1}/${e.value.$2}', style: theme.textTheme.labelMedium),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// بطاقة المشاركة بمقاس الستوري: 360×640 منطقيًّا، تُلتقط ×3.
+class StoryCard extends StatelessWidget {
+  const StoryCard({super.key, required this.summary, this.category, this.benefit});
+  final RoundSummary summary;
+  final String? category;
+  final String? benefit;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = summary;
+    final tier = medalFor(s.correct, s.total);
+    const white = TextStyle(color: Colors.white);
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Material(
+        type: MaterialType.transparency,
+        child: Container(
+          width: 360,
+          height: 640,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFF6E8240), Color(0xFF3F4B26)],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
+          ),
+          child: CustomPaint(
+            painter: _StoryPattern(),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(28, 40, 28, 32),
+              child: Column(
+                children: [
+                  const BrandMark(size: 54, color: Colors.white),
+                  const SizedBox(height: 10),
+                  Text(
+                    'اختبر معلوماتك القرآنية',
+                    style: white.copyWith(fontFamily: brandFontFamily, fontSize: 22, fontWeight: FontWeight.w800),
+                  ),
+                  Text('مركز تفسير للدراسات القرآنية', style: white.copyWith(fontFamily: brandFontFamily, fontSize: 13)),
+                  const Spacer(),
+                  Medal(
+                    tier: tier == MedalTier.none ? MedalTier.bronze : tier,
+                    size: 150,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '${s.score}',
+                          style: white.copyWith(fontFamily: brandFontFamily, fontSize: 40, fontWeight: FontWeight.w800, height: 1.1),
+                        ),
+                        Text('نقطة', style: white.copyWith(fontFamily: brandFontFamily, fontSize: 13)),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    '${s.correct} من ${s.total} إجابات صحيحة',
+                    style: white.copyWith(fontFamily: brandFontFamily, fontSize: 20, fontWeight: FontWeight.w700),
+                  ),
+                  if (category != null)
+                    Text(
+                      category!,
+                      style: TextStyle(fontFamily: brandFontFamily, fontSize: 15, color: const Color(0xFFF3DC7A)),
+                    ),
+                  const Spacer(),
+                  if (benefit != null)
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: const Color(0xFFC9A227).withValues(alpha: 0.7)),
+                      ),
+                      child: Column(
+                        children: [
+                          Text(
+                            'فائدة من جولتي',
+                            style: TextStyle(fontFamily: brandFontFamily, fontSize: 13, color: const Color(0xFFF3DC7A)),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            benefit!,
+                            textAlign: TextAlign.center,
+                            maxLines: 4,
+                            overflow: TextOverflow.ellipsis,
+                            style: white.copyWith(fontFamily: brandFontFamily, fontSize: 15, height: 1.6),
+                          ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 18),
+                  Text('جرّبها: ehabhamdy5.github.io/quran-quiz', style: white.copyWith(fontFamily: brandFontFamily, fontSize: 12.5)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StoryPattern extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = Colors.white.withValues(alpha: 0.05);
+    for (var y = 0.0; y < size.height + 60; y += 60) {
+      for (var x = 0.0; x < size.width + 60; x += 60) {
+        drawStar(canvas, Offset(x + ((y / 60).round().isOdd ? 30 : 0), y), 14, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_StoryPattern old) => false;
 }
 
 /// حلقة نسبة الإجابات الصحيحة، والنقاط في وسطها تعدّ من الصفر.

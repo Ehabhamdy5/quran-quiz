@@ -108,5 +108,15 @@ class SupabaseGameApi implements GameApi {
   Future<Player> clearPhoto() async => Player.fromJson(await _rpc('clear_player_photo', {}));
 
   @override
+  Future<List<CategoryStat>> categoryStats() => _call(() async {
+    final rows = await client.rpc('category_stats') as List;
+    return rows.map((r) => CategoryStat.fromJson((r as Map).cast<String, dynamic>())).toList();
+  });
+
+  @override
+  Future<void> saveBenefit(String questionId, {bool saved = true}) =>
+      _call(() => client.rpc('save_benefit', params: {'p_question': questionId, 'p_saved': saved}));
+
+  @override
   String photoUrl(String path) => client.storage.from('avatars').getPublicUrl(path);
 }

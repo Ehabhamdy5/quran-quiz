@@ -96,6 +96,9 @@ class ShownQuestion {
     required this.timeLimit,
     required this.timerDelay,
     required this.score,
+    this.categoryId,
+    this.surah,
+    this.ayah,
   });
   final int position;
   final int questionCount;
@@ -107,6 +110,9 @@ class ShownQuestion {
   final int timeLimit;
   final int timerDelay;
   final int score;
+  final int? categoryId;
+  final int? surah;
+  final int? ayah;
 
   factory ShownQuestion.fromJson(Map<String, dynamic> j) => ShownQuestion(
     position: (j['position'] as num).toInt(),
@@ -119,6 +125,9 @@ class ShownQuestion {
     timeLimit: (j['time_limit'] as num).toInt(),
     timerDelay: (j['timer_delay'] as num? ?? 0).toInt(),
     score: (j['score'] as num? ?? 0).toInt(),
+    categoryId: (j['category_id'] as num?)?.toInt(),
+    surah: (j['surah'] as num?)?.toInt(),
+    ayah: (j['ayah'] as num?)?.toInt(),
   );
 }
 
@@ -303,6 +312,8 @@ class PlayerProfile {
     required this.badges,
     this.avatar,
     this.photoPath,
+    this.correctByCategory = const {},
+    this.masterNeeded = 30,
   });
   final String name;
   final String level;
@@ -321,6 +332,10 @@ class PlayerProfile {
   final double? avgSeconds;
   final List<EarnedBadge> badges;
 
+  /// الإجابات الصحيحة في كل تصنيف (لتقدّم شارات الإتقان).
+  final Map<int, int> correctByCategory;
+  final int masterNeeded;
+
   double get accuracy => answered == 0 ? 0 : correct / answered;
 
   factory PlayerProfile.fromJson(Map<String, dynamic> j) => PlayerProfile(
@@ -337,6 +352,10 @@ class PlayerProfile {
     answered: (j['answered'] as num? ?? 0).toInt(),
     correct: (j['correct'] as num? ?? 0).toInt(),
     avgSeconds: (j['avg_seconds'] as num?)?.toDouble(),
+    correctByCategory: {
+      for (final e in ((j['correct_by_category'] as Map?) ?? const {}).entries) int.parse('${e.key}'): (e.value as num).toInt(),
+    },
+    masterNeeded: (j['master_needed'] as num? ?? 30).toInt(),
     badges: [
       for (final b in (j['badges'] as List? ?? const []))
         EarnedBadge((b as Map)['badge'] as String, DateTime.tryParse(b['earned_at'] as String? ?? '')),
@@ -427,3 +446,37 @@ const badgeInfo = <String, (String, String)>{
   'master_7': ('متقن «من القائل؟»', 'ثلاثون إجابة صحيحة في «من القائل؟»'),
   'master_8': ('متقن غريب القرآن', 'ثلاثون إجابة صحيحة في غريب القرآن'),
 };
+
+/// تصنيف في الرئيسية: عدد أسئلته المنشورة، وما أتقنه اللاعب منها.
+class CategoryStat {
+  const CategoryStat({required this.id, required this.name, required this.available, required this.mastered});
+  final int id;
+  final String name;
+  final int available;
+  final int mastered;
+
+  factory CategoryStat.fromJson(Map<String, dynamic> j) => CategoryStat(
+    id: (j['id'] as num).toInt(),
+    name: j['name'] as String,
+    available: (j['available'] as num? ?? 0).toInt(),
+    mastered: (j['mastered'] as num? ?? 0).toInt(),
+  );
+}
+
+/// أسماء السور لعرض موضع الآية.
+const surahNames = <String>[
+  'الفاتحة', 'البقرة', 'آل عمران', 'النساء', 'المائدة', 'الأنعام', 'الأعراف', 'الأنفال', 'التوبة', 'يونس', //
+  'هود', 'يوسف', 'الرعد', 'إبراهيم', 'الحجر', 'النحل', 'الإسراء', 'الكهف', 'مريم', 'طه', //
+  'الأنبياء', 'الحج', 'المؤمنون', 'النور', 'الفرقان', 'الشعراء', 'النمل', 'القصص', 'العنكبوت', 'الروم', //
+  'لقمان', 'السجدة', 'الأحزاب', 'سبأ', 'فاطر', 'يس', 'الصافات', 'ص', 'الزمر', 'غافر', //
+  'فصلت', 'الشورى', 'الزخرف', 'الدخان', 'الجاثية', 'الأحقاف', 'محمد', 'الفتح', 'الحجرات', 'ق', //
+  'الذاريات', 'الطور', 'النجم', 'القمر', 'الرحمن', 'الواقعة', 'الحديد', 'المجادلة', 'الحشر', 'الممتحنة', //
+  'الصف', 'الجمعة', 'المنافقون', 'التغابن', 'الطلاق', 'التحريم', 'الملك', 'القلم', 'الحاقة', 'المعارج', //
+  'نوح', 'الجن', 'المزمل', 'المدثر', 'القيامة', 'الإنسان', 'المرسلات', 'النبأ', 'النازعات', 'عبس', //
+  'التكوير', 'الانفطار', 'المطففين', 'الانشقاق', 'البروج', 'الطارق', 'الأعلى', 'الغاشية', 'الفجر', 'البلد', //
+  'الشمس', 'الليل', 'الضحى', 'الشرح', 'التين', 'العلق', 'القدر', 'البينة', 'الزلزلة', 'العاديات', //
+  'القارعة', 'التكاثر', 'العصر', 'الهمزة', 'الفيل', 'قريش', 'الماعون', 'الكوثر', 'الكافرون', 'النصر', //
+  'المسد', 'الإخلاص', 'الفلق', 'الناس',
+];
+
+String? surahName(int? n) => n == null || n < 1 || n > surahNames.length ? null : surahNames[n - 1];

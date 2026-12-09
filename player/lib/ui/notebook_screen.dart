@@ -57,7 +57,10 @@ class _NotebookScreenState extends State<NotebookScreen> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
-                  Text('${all.length} فائدة من أسئلة لم تُصبها. راجعها، ثم أعد المحاولة في جولة جديدة.', style: theme.textTheme.bodyMedium),
+                  Text(
+                    '${all.length} فائدة: ما فاتك من أسئلة، وما أضفته بنفسك. راجعها، ثم أعد المحاولة في جولة جديدة.',
+                    style: theme.textTheme.bodyMedium,
+                  ),
                   if (categories.length > 1) ...[
                     const SizedBox(height: 10),
                     SizedBox(

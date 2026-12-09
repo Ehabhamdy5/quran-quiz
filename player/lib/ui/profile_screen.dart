@@ -5,6 +5,7 @@ import '../data/models.dart';
 import 'avatars.dart';
 import 'brand.dart';
 import 'extras.dart';
+import 'ornaments.dart';
 
 /// ملفي: المستوى والتقدّم نحو التالي، وأرقام شخصية، وسلسلة الأيام، والشارات.
 class ProfileScreen extends StatefulWidget {
@@ -101,10 +102,7 @@ class _Body extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    'تترقّى بعد ${p.promoteNeeded} جولات متتالية بدقة 80% فأكثر. أنجزت ${p.promoteProgress} منها.',
-                    style: theme.textTheme.bodySmall,
-                  ),
+                  Text(_promoteHint(p.promoteNeeded - p.promoteProgress!, nextLevel), style: theme.textTheme.bodySmall),
                 ] else
                   Text('بلغت أعلى مستوى، بارك الله فيك.', style: theme.textTheme.bodyMedium),
               ],
@@ -130,28 +128,73 @@ class _Body extends StatelessWidget {
               value: '${(p.accuracy * 100).round()}%',
               note: '${p.correct} من ${p.answered}',
             ),
-            _Stat(
-              icon: Icons.bolt,
-              label: 'متوسط زمن الإجابة',
-              value: p.avgSeconds == null ? '—' : '${p.avgSeconds!.toStringAsFixed(1)} ث',
-            ),
+            _Stat(icon: Icons.bolt, label: 'زمن الإجابة', value: p.avgSeconds == null ? '—' : '${p.avgSeconds!.toStringAsFixed(1)} ث'),
           ],
         ),
         const SizedBox(height: 20),
         Text('الشارات (${earned.length} من ${badgeInfo.length})', style: theme.textTheme.titleMedium),
         const SizedBox(height: 10),
-        // المكتسبة أولًا.
-        for (final e in [
-          ...badgeInfo.entries.where((e) => earned.contains(e.key)),
-          ...badgeInfo.entries.where((e) => !earned.contains(e.key)),
-        ])
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: _BadgeRow(id: e.key, name: e.value.$1, description: e.value.$2, earned: earned.contains(e.key)),
-          ),
+        // المكتسبة أولًا، ثم الأقرب إلى الإنجاز.
+        LayoutBuilder(
+          builder: (context, box) {
+            final columns = box.maxWidth >= 520 ? 4 : 3;
+            final ids = badgeInfo.keys.toList()
+              ..sort((a, b) {
+                final ea = earned.contains(a), eb = earned.contains(b);
+                if (ea != eb) return ea ? -1 : 1;
+                return (_progress(b, p)?.ratio ?? 0).compareTo(_progress(a, p)?.ratio ?? 0);
+              });
+            return GridView(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                mainAxisExtent: 134 + 60 * MediaQuery.textScalerOf(context).scale(1),
+              ),
+              children: [for (final id in ids) _BadgeTile(id: id, earned: earned.contains(id), progress: _progress(id, p))],
+            );
+          },
+        ),
       ],
     );
   }
+}
+
+/// ما بقي للترقية بعبارة عربية سليمة.
+String _promoteHint(int left, String next) {
+  final rounds = switch (left) {
+    1 => 'جولة واحدة',
+    2 => 'جولتان',
+    _ when left <= 10 => '$left جولات',
+    _ => '$left جولة',
+  };
+  return 'بقي لك $rounds متتالية بدقة 80% فأكثر للترقية إلى «$next».';
+}
+
+/// تقدّم شارة لم تُنل بعد، إن كان لها عدّاد.
+({int done, int goal, String unit, double ratio})? _progress(String id, PlayerProfile p) {
+  (int, int, String)? raw = switch (id) {
+    'first_round' => (p.rounds, 1, 'جولة'),
+    'rounds_10' => (p.rounds, 10, 'جولات'),
+    'rounds_50' => (p.rounds, 50, 'جولة'),
+    'streak_3' => (p.bestDayStreak, 3, 'أيام'),
+    'streak_7' => (p.bestDayStreak, 7, 'أيام'),
+    'streak_30' => (p.bestDayStreak, 30, 'يومًا'),
+    _ when id.startsWith('master_') => (p.correctByCategory[int.tryParse(id.substring(7))] ?? 0, p.masterNeeded, 'إجابة'),
+    _ => null,
+  };
+  if (raw == null) return null;
+  final (done, goal, unit) = raw;
+  final d = done.clamp(0, goal);
+  return (done: d, goal: goal, unit: unit, ratio: goal == 0 ? 0 : d / goal);
+}
+
+MedalTier _tierOf(String id) {
+  if (id == 'streak_30' || id == 'rounds_50' || id == 'perfect_round') return MedalTier.gold;
+  if (id.startsWith('master_') || id == 'streak_7' || id == 'rounds_10') return MedalTier.silver;
+  return MedalTier.bronze;
 }
 
 class _Stat extends StatelessWidget {
@@ -190,44 +233,73 @@ class _Stat extends StatelessWidget {
   );
 }
 
-class _BadgeRow extends StatelessWidget {
-  const _BadgeRow({required this.id, required this.name, required this.description, required this.earned});
+/// شارة مرسومة كميدالية؛ المقفلة رمادية وتحتها تقدّمها.
+class _BadgeTile extends StatelessWidget {
+  const _BadgeTile({required this.id, required this.earned, required this.progress});
   final String id;
-  final String name;
-  final String description;
   final bool earned;
+  final ({int done, int goal, String unit, double ratio})? progress;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: '$name، $description، ${earned ? 'حصلت عليها' : 'لم تحصل عليها بعد'}',
-    excludeSemantics: true,
-    child: Opacity(
-      opacity: earned ? 1 : 0.55,
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              CircleAvatar(
-                radius: 22,
-                backgroundColor: earned ? BrandColors.goldBright : BrandColors.border,
-                child: Icon(earned ? badgeIcon(id) : Icons.lock_outline, color: earned ? BrandColors.oliveDark : BrandColors.muted),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                    Text(description, style: TextStyle(fontSize: 13, color: BrandColors.muted)),
-                  ],
+  Widget build(BuildContext context) {
+    final (name, description) = badgeInfo[id] ?? (id, '');
+    final pr = progress;
+    final theme = Theme.of(context);
+    return Semantics(
+      label: '$name، $description، ${earned ? 'حصلت عليها' : (pr == null ? 'لم تحصل عليها بعد' : '${pr.done} من ${pr.goal} ${pr.unit}')}',
+      excludeSemantics: true,
+      child: Tooltip(
+        message: description,
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(6, 8, 6, 8),
+            child: Column(
+              children: [
+                Medal(tier: _tierOf(id), size: 54, icon: badgeIcon(id), locked: !earned),
+                const SizedBox(height: 6),
+                Text(
+                  name,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 13, height: 1.3, fontWeight: FontWeight.w700, color: earned ? null : BrandColors.muted),
                 ),
-              ),
-              if (earned) const Icon(Icons.check_circle, color: BrandColors.correct),
-            ],
+                const Spacer(),
+                if (earned) ...[
+                  Text(
+                    description,
+                    style: theme.textTheme.labelSmall,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 2),
+                  const Icon(Icons.check_circle, color: BrandColors.correct, size: 18),
+                ] else if (pr != null) ...[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(3),
+                    child: LinearProgressIndicator(
+                      value: pr.ratio,
+                      minHeight: 5,
+                      color: BrandColors.gold,
+                      backgroundColor: BrandColors.border,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text('${pr.done} من ${pr.goal} ${pr.unit}', style: theme.textTheme.labelSmall, textAlign: TextAlign.center),
+                ] else
+                  Text(
+                    description,
+                    style: theme.textTheme.labelSmall,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+              ],
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

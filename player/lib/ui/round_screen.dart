@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/game_api.dart';
 import '../data/models.dart';
 import 'brand.dart';
 import 'extras.dart';
 import 'media_view.dart';
+import 'ornaments.dart';
 import 'question_view.dart';
 import 'report_dialog.dart';
 import 'summary_screen.dart';
@@ -39,6 +41,8 @@ class _RoundScreenState extends State<RoundScreen> {
   int _position = 1;
   double _remaining = 0;
   double _delay = 0;
+  int _streak = 0;
+  final _saved = <String>{};
   Timer? _timer;
   final _review = <ReviewItem>[];
 
@@ -121,6 +125,7 @@ class _RoundScreenState extends State<RoundScreen> {
           correctText: r.correctText(q.type),
           benefit: r.benefit,
           sourceText: r.sourceText,
+          categoryId: q.categoryId,
         ),
       );
       if (r.isCorrect) {
@@ -130,7 +135,10 @@ class _RoundScreenState extends State<RoundScreen> {
         HapticFeedback.mediumImpact();
         Sfx.wrong();
       }
-      setState(() => _result = r);
+      setState(() {
+        _result = r;
+        _streak = r.streak;
+      });
     });
     if (mounted) setState(() => _sending = false);
   }
@@ -201,24 +209,60 @@ class _RoundScreenState extends State<RoundScreen> {
                 : '${widget.kind == 'normal' || MediaQuery.sizeOf(context).width < 420 ? '' : '$_roundTitle · '}السؤال ${q.position} من ${q.questionCount}',
           ),
           actions: [
-            if (q != null) _ScoreBadge(score: _result?.score ?? q.score, streak: _result?.streak ?? 0),
+            if (q != null)
+              Stack(
+                clipBehavior: Clip.none,
+                alignment: Alignment.center,
+                children: [
+                  _ScoreBadge(score: _result?.score ?? q.score, streak: _streak),
+                  if (_result != null && _result!.isCorrect && _result!.points > 0)
+                    PositionedDirectional(
+                      top: 30,
+                      end: 0,
+                      child: FloatingPoints(key: ValueKey('pts-${q.questionId}'), points: _result!.points),
+                    ),
+                ],
+              ),
             const SizedBox(width: 12),
           ],
         ),
-        bottomNavigationBar: _result == null || _error != null ? null : _actions(q!, _result!),
+        bottomNavigationBar: q == null || _error != null ? null : _footer(q, _result),
         body: SafeArea(
           child: _error != null
               ? _ErrorView(message: _error!)
               : q == null
               ? const _LoadingRound()
-              : Readable(
-                  child: ListView(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                    children: [
-                      _SegmentedProgress(total: q.questionCount, current: q.position, history: _review),
-                      const SizedBox(height: 16),
-                      ..._body(q),
-                    ],
+              : PatternBackground(
+                  child: Readable(
+                    // قبل الإجابة يتوسط السؤال المساحة بدل أن يترك نصفها السفلي فارغًا؛ وبعدها يُقرأ من الأعلى.
+                    child: _result == null && q.media == null
+                        ? Builder(
+                            builder: (context) {
+                              final parts = _body(q);
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Padding(padding: const EdgeInsets.fromLTRB(16, 8, 16, 0), child: parts.first),
+                                  Expanded(
+                                    child: LayoutBuilder(
+                                      builder: (context, box) => SingleChildScrollView(
+                                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                                        child: ConstrainedBox(
+                                          constraints: BoxConstraints(minHeight: (box.maxHeight - 32).clamp(0, double.infinity)),
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                                            children: parts.sublist(1),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
+                          )
+                        : ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: _body(q)),
                   ),
                 ),
         ),
@@ -226,20 +270,53 @@ class _RoundScreenState extends State<RoundScreen> {
     );
   }
 
+  String _chipLabel(ShownQuestion q) => categoryNames[q.categoryId ?? widget.categoryId] ?? _roundTitle;
+
   List<Widget> _body(ShownQuestion q) {
     final theme = Theme.of(context);
     final r = _result;
     final correct = r == null ? null : (r.correctAnswer is num ? (r.correctAnswer as num).toInt() : r.correctAnswer);
+    final split = splitAyah(q.prompt);
     return [
-      if (r == null) _TimerBar(delay: _delay, remaining: _remaining, total: q.timeLimit.toDouble()),
-      if (r != null) _Verdict(result: r),
-      const SizedBox(height: 12),
-      Card(
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: QuranText(q.prompt, style: r == null ? theme.textTheme.titleLarge : theme.textTheme.titleMedium),
-        ),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(
+            child: CategoryChip(label: _chipLabel(q), categoryId: q.categoryId ?? widget.categoryId),
+          ),
+          const SizedBox(width: 12),
+          if (r == null)
+            _delay > 0
+                ? Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.play_circle_outline, color: BrandColors.muted),
+                      const SizedBox(width: 6),
+                      Text('شاهد اللقطة أولًا', style: theme.textTheme.bodySmall),
+                    ],
+                  )
+                : TimerRing(remaining: _remaining, total: q.timeLimit.toDouble()),
+        ],
       ),
+      const SizedBox(height: 14),
+      if (r != null) ...[
+        SlideIn(
+          key: ValueKey('v-${q.questionId}'),
+          child: _Verdict(result: r),
+        ),
+        const SizedBox(height: 14),
+      ],
+      if (split.ayah != null) ...[
+        AyahFrame(ayah: split.ayah!, surah: q.surah, ayahNumber: q.ayah, compact: r != null),
+        const SizedBox(height: 16),
+        QuranText(split.question, style: r == null ? theme.textTheme.titleLarge : theme.textTheme.titleMedium),
+      ] else
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: QuranText(split.question, style: r == null ? theme.textTheme.titleLarge : theme.textTheme.titleMedium),
+          ),
+        ),
       const SizedBox(height: 16),
       if (q.media != null && r == null) ...[MediaView(q.media!, key: ValueKey('q-${q.questionId}')), const SizedBox(height: 16)],
       AnswerInput(
@@ -268,8 +345,8 @@ class _RoundScreenState extends State<RoundScreen> {
     ];
   }
 
-  /// زرّا الانتقال والإبلاغ ثابتان أسفل الشاشة بعد الإجابة، فلا يحتاج اللاعب إلى التمرير.
-  Widget _actions(ShownQuestion q, AnswerResult r) => Material(
+  /// أسفل الشاشة دائمًا: تقدّم الجولة والتتابع، ثم زرّا الانتقال والإبلاغ بعد الإجابة.
+  Widget _footer(ShownQuestion q, AnswerResult? r) => Material(
     color: BrandColors.cream,
     elevation: 8,
     child: SafeArea(
@@ -278,32 +355,68 @@ class _RoundScreenState extends State<RoundScreen> {
         shrinkHeight: true,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-          child: Row(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: _next,
-                  icon: Icon(r.isLast ? Icons.emoji_events : Icons.arrow_forward),
-                  label: Text(r.isLast ? 'عرض النتيجة' : 'السؤال التالي'),
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: _SegmentedProgress(total: q.questionCount, current: q.position, history: _review),
+                  ),
+                  if (_streak >= 1) ...[const SizedBox(width: 12), _StreakPill(streak: _streak)],
+                ],
               ),
-              const SizedBox(width: 8),
-              IconButton.outlined(
-                tooltip: 'إبلاغ عن خطأ في هذا السؤال',
-                onPressed: () => showReportDialog(context, widget.api, q.questionId),
-                icon: const Icon(Icons.flag_outlined),
-                style: IconButton.styleFrom(
-                  minimumSize: const Size(minTouch + 4, minTouch + 4),
-                  side: BorderSide(color: BrandColors.border),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              if (r == null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  q.type == 'ordering' ? 'رتّب ثم أكّد قبل انتهاء الوقت' : 'اختر إجابتك قبل انتهاء الوقت',
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
-              ),
+              ] else ...[
+                const SizedBox(height: 10),
+                _actions(q, r),
+              ],
             ],
           ),
         ),
       ),
     ),
   );
+
+  Widget _actions(ShownQuestion q, AnswerResult r) => Row(
+    children: [
+      Expanded(
+        child: FilledButton.icon(
+          onPressed: _next,
+          icon: Icon(r.isLast ? Icons.emoji_events : Icons.arrow_forward),
+          label: Text(r.isLast ? 'عرض النتيجة' : 'السؤال التالي'),
+        ),
+      ),
+      const SizedBox(width: 8),
+      IconButton.outlined(
+        tooltip: 'إبلاغ عن خطأ في هذا السؤال',
+        onPressed: () => showReportDialog(context, widget.api, q.questionId),
+        icon: const Icon(Icons.flag_outlined),
+        style: IconButton.styleFrom(
+          minimumSize: const Size(minTouch + 4, minTouch + 4),
+          side: BorderSide(color: BrandColors.border),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        ),
+      ),
+    ],
+  );
+
+  Future<void> _toggleSave(String questionId) async {
+    final saving = !_saved.contains(questionId);
+    setState(() => saving ? _saved.add(questionId) : _saved.remove(questionId));
+    try {
+      await widget.api.saveBenefit(questionId, saved: saving);
+    } on GameException catch (e) {
+      if (!mounted) return;
+      setState(() => saving ? _saved.remove(questionId) : _saved.add(questionId));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+    }
+  }
 
   List<Widget> _revealPart(ShownQuestion q, AnswerResult r) {
     final theme = Theme.of(context);
@@ -313,7 +426,18 @@ class _RoundScreenState extends State<RoundScreen> {
         Text(r.correctText(q.type), style: theme.textTheme.bodyLarge),
         const SizedBox(height: 12),
       ],
-      _BenefitCard(benefit: r.benefit, source: r.sourceText),
+      _BenefitCard(benefit: r.benefit, source: r.sourceText, saved: _saved.contains(q.questionId), onSave: () => _toggleSave(q.questionId)),
+      if (q.surah != null && q.ayah != null) ...[
+        const SizedBox(height: 4),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            onPressed: () => launchUrl(Uri.parse('https://quran.com/${q.surah}/${q.ayah}'), mode: LaunchMode.externalApplication),
+            icon: const Icon(Icons.menu_book_outlined, size: 20),
+            label: Text('اقرأ الآية في المصحف (${surahName(q.surah)}: ${q.ayah})'),
+          ),
+        ),
+      ],
       if (r.media != null) ...[
         const SizedBox(height: 16),
         Text('شرح مرئي (يمكن تخطيه)', style: theme.textTheme.titleSmall),
@@ -334,6 +458,7 @@ class ReviewItem {
     required this.correctText,
     required this.benefit,
     required this.sourceText,
+    this.categoryId,
   });
   final String prompt;
   final bool isCorrect;
@@ -341,6 +466,7 @@ class ReviewItem {
   final String correctText;
   final String benefit;
   final String sourceText;
+  final int? categoryId;
 }
 
 class _ScoreBadge extends StatelessWidget {
@@ -418,56 +544,6 @@ class _SegmentedProgress extends StatelessWidget {
   );
 }
 
-/// عدّاد الوقت: يتحول برتقاليًّا عند عشر ثوانٍ وأحمر عند خمس.
-class _TimerBar extends StatelessWidget {
-  const _TimerBar({required this.delay, required this.remaining, required this.total});
-  final double delay;
-  final double remaining;
-  final double total;
-
-  @override
-  Widget build(BuildContext context) {
-    if (delay > 0) {
-      return Row(
-        children: [
-          Icon(Icons.play_circle_outline, color: BrandColors.muted),
-          const SizedBox(width: 8),
-          Text('شاهد اللقطة، ثم يبدأ العدّاد', style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: BrandColors.muted)),
-        ],
-      );
-    }
-    final seconds = remaining.ceil();
-    final color = seconds <= 5 ? BrandColors.wrong : (seconds <= 10 ? BrandColors.warning : BrandColors.olive);
-    return Semantics(
-      label: 'بقي $seconds ثانية',
-      excludeSemantics: true,
-      child: Row(
-        children: [
-          Icon(Icons.timer_outlined, color: color, size: 22),
-          const SizedBox(width: 8),
-          Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(6),
-              child: LinearProgressIndicator(
-                value: total == 0 ? 0 : remaining / total,
-                minHeight: 10,
-                color: color,
-                backgroundColor: BrandColors.border,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          AnimatedDefaultTextStyle(
-            duration: const Duration(milliseconds: 200),
-            style: TextStyle(fontFamily: brandFontFamily, fontSize: seconds <= 5 ? 20 : 17, fontWeight: FontWeight.w700, color: color),
-            child: Text('$seconds ثانية'),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _Verdict extends StatelessWidget {
   const _Verdict({required this.result});
   final AnswerResult result;
@@ -479,7 +555,7 @@ class _Verdict extends StatelessWidget {
     final title = ok ? 'إجابة صحيحة: ${r.points} نقطة' : (r.timedOut ? 'انتهى الوقت' : 'إجابة غير صحيحة');
     final note = ok
         ? (r.streak >= 3 ? 'تتابع ${r.streak} إجابات صحيحة' : _praise[r.points % _praise.length])
-        : 'لا خصم على الخطأ، والفائدة أدناه مكسب.';
+        : 'لا خصم على الخطأ، والفائدة مكسب.';
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(color: ok ? BrandColors.correct : BrandColors.wrong, borderRadius: BorderRadius.circular(16)),
@@ -508,15 +584,17 @@ class _Verdict extends StatelessWidget {
 const _praise = ['أحسنت، بارك الله فيك', 'إجابة موفّقة', 'ما شاء الله', 'زادك الله علمًا'];
 
 class _BenefitCard extends StatelessWidget {
-  const _BenefitCard({required this.benefit, required this.source});
+  const _BenefitCard({required this.benefit, required this.source, required this.saved, required this.onSave});
   final String benefit;
   final String source;
+  final bool saved;
+  final VoidCallback onSave;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 10, 10, 14),
       decoration: BoxDecoration(
         color: BrandColors.paper,
         borderRadius: BorderRadius.circular(16),
@@ -527,16 +605,99 @@ class _BenefitCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.lightbulb_outline, color: BrandColors.gold),
-              const SizedBox(width: 6),
+              CircleAvatar(
+                radius: 15,
+                backgroundColor: BrandColors.goldTint,
+                child: Icon(Icons.lightbulb, color: BrandColors.gold, size: 18),
+              ),
+              const SizedBox(width: 8),
               Text('فائدة', style: theme.textTheme.titleSmall),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: TextButton.icon(
+                      onPressed: onSave,
+                      style: TextButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        textStyle: TextStyle(fontFamily: brandFontFamily, fontSize: 13.5, fontWeight: FontWeight.w700),
+                      ),
+                      icon: Icon(saved ? Icons.bookmark : Icons.bookmark_add_outlined, size: 19),
+                      label: Text(saved ? 'في دفترك' : 'أضف إلى دفتري'),
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           QuranText(benefit, style: theme.textTheme.bodyLarge),
-          const SizedBox(height: 8),
-          Text('المصدر: $source', style: theme.textTheme.bodySmall),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: BrandColors.card,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: BrandColors.border),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.auto_stories_outlined, size: 16, color: BrandColors.muted),
+                const SizedBox(width: 6),
+                Expanded(child: Text('المصدر: $source', style: theme.textTheme.bodySmall)),
+              ],
+            ),
+          ),
         ],
+      ),
+    );
+  }
+}
+
+/// التتابع أسفل الشاشة: لهب ينبض حين يزيد.
+class _StreakPill extends StatelessWidget {
+  const _StreakPill({required this.streak});
+  final int streak;
+
+  @override
+  Widget build(BuildContext context) {
+    final hot = streak >= 2;
+    final pill = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: hot ? BrandColors.warning.withValues(alpha: 0.15) : BrandColors.border.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.local_fire_department, size: 18, color: hot ? BrandColors.warning : BrandColors.muted),
+          const SizedBox(width: 4),
+          Text(
+            'تتابع $streak',
+            style: TextStyle(
+              fontFamily: brandFontFamily,
+              fontWeight: FontWeight.w700,
+              fontSize: 13,
+              color: hot ? BrandColors.warning : BrandColors.muted,
+            ),
+          ),
+        ],
+      ),
+    );
+    return Semantics(
+      label: 'تتابع $streak إجابات صحيحة',
+      excludeSemantics: true,
+      child: TweenAnimationBuilder<double>(
+        key: ValueKey(streak),
+        tween: Tween(begin: hot ? 1.25 : 1, end: 1),
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOutBack,
+        builder: (_, s, c) => Transform.scale(scale: s, child: c),
+        child: pill,
       ),
     );
   }
