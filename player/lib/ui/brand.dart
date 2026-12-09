@@ -217,6 +217,7 @@ const categoryIcons = <int, IconData>{
   4: Icons.mosque,
   5: Icons.balance,
   6: Icons.history_edu,
+  7: Icons.record_voice_over,
 };
 
 /// شعار مبسّط: نجمة ثمانية في دائرة، يُرسم بلا ملفات صور.

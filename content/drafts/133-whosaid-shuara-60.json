@@ -1,0 +1,58 @@
+{
+  "request": {
+    "surah": 26,
+    "fromAyah": 60,
+    "toAyah": 64,
+    "categoryId": 7,
+    "difficulty": "beginner",
+    "count": 3
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "من القائلون: ﴿إنا لمدركون﴾ لما تراءى الجمعان؟",
+      "options": [
+        "قوم فرعون",
+        "السحرة",
+        "بنو إسرائيل بعد عبور البحر",
+        "أصحاب موسى"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "ظنّ أصحاب موسى أنهم هالكون لما رأوا فرعون وجنوده.",
+      "source": "mukhtasar_ar",
+      "surah": 26,
+      "ayah": 61,
+      "evidence": "قال أصحاب موسى: إن فرعون وقومه"
+    },
+    {
+      "type": "mcq",
+      "prompt": "من القائل: ﴿كلا إن معي ربي سيهدين﴾؟",
+      "options": [
+        "هارون عليه السلام",
+        "محمد ﷺ",
+        "موسى عليه السلام",
+        "مؤمن آل فرعون"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "الثقة بوعد الله تثبّت القلوب في أشد المواقف.",
+      "source": "saadi",
+      "surah": 26,
+      "ayah": 62,
+      "evidence": "فقال موسى مثبِّتاً لهم ومخبراً لهم بوعدِ ربِّه الصادق"
+    },
+    {
+      "type": "true_false",
+      "prompt": "قال أصحاب موسى: ﴿إنا لمدركون﴾ شاكين لموسى حزنين.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "الخوف طبيعة بشرية، ويثبّت الله أولياءه بالإيمان.",
+      "source": "saadi",
+      "surah": 26,
+      "ayah": 61,
+      "evidence": "شَاكِينَ لموسى وحزنين"
+    }
+  ]
+}

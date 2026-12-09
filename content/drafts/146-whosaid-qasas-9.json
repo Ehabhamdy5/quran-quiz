@@ -1,0 +1,41 @@
+{
+  "request": {
+    "surah": 28,
+    "fromAyah": 9,
+    "toAyah": 9,
+    "categoryId": 7,
+    "difficulty": "beginner",
+    "count": 2
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "من القائلة: ﴿قرة عين لي ولك لا تقتلوه﴾؟",
+      "options": [
+        "أم موسى",
+        "امرأة فرعون",
+        "أخت موسى",
+        "إحدى ابنتي صاحب مدين"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "حنّن الله قلب امرأة فرعون على موسى فكان سبب نجاته.",
+      "source": "mukhtasar_ar",
+      "surah": 28,
+      "ayah": 9,
+      "evidence": "ولما أراد فرعون قتله قالت له امرأته"
+    },
+    {
+      "type": "true_false",
+      "prompt": "اسم امرأة فرعون التي قالت: ﴿قرة عين لي ولك﴾ آسية بنت مزاحم، وهي مؤمنة فاضلة.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "من بيت الطغيان خرجت امرأة مؤمنة جليلة.",
+      "source": "saadi",
+      "surah": 28,
+      "ayah": 9,
+      "evidence": "امرأة فرعون الفاضلة الجليلة المؤمنة آسية بنت مزاحم"
+    }
+  ]
+}

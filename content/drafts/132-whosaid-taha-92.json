@@ -1,0 +1,92 @@
+{
+  "request": {
+    "surah": 20,
+    "fromAyah": 92,
+    "toAyah": 96,
+    "categoryId": 7,
+    "difficulty": "intermediate",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "من القائل: ﴿يا هارون ما منعك إذ رأيتهم ضلوا﴾؟",
+      "options": [
+        "السامري",
+        "فرعون",
+        "موسى عليه السلام",
+        "يوشع بن نون"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "غضب موسى لله لما عبد قومه العجل.",
+      "source": "saadi",
+      "surah": 20,
+      "ayah": 92,
+      "evidence": "فأقبل موسى على أخيه لائماً له"
+    },
+    {
+      "type": "mcq",
+      "prompt": "من القائل: ﴿يا ابن أم لا تأخذ بلحيتي ولا برأسي﴾؟",
+      "options": [
+        "يوسف عليه السلام",
+        "هارون عليه السلام",
+        "السامري",
+        "بنيامين"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "خاطب هارون أخاه بـ«يا ابن أم» ترقيقًا لقلبه، مع أنه شقيقه.",
+      "source": "saadi",
+      "surah": 20,
+      "ayah": 94,
+      "evidence": "فقال هارون: {يا ابن أمَّ}: ترقيقٌ له، وإلاَّ فهو شقيقه"
+    },
+    {
+      "type": "true_false",
+      "prompt": "اعتذر هارون عن بقائه مع قومه بأنه خشي إن تركهم أن يتفرّقوا.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "قد يُقدَّم حفظ الجماعة من التفرق في بعض المواقف لدرء مفسدة أكبر.",
+      "source": "mukhtasar_ar",
+      "surah": 20,
+      "ayah": 94,
+      "evidence": "فقد خفت إن تركتهم وحدهم أن يتفرّقوا"
+    },
+    {
+      "type": "mcq",
+      "prompt": "من القائل: ﴿فما خطبك يا سامري﴾؟",
+      "options": [
+        "هارون عليه السلام",
+        "فرعون",
+        "موسى عليه السلام",
+        "جبريل عليه السلام"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "سأل موسى السامري عن شأنه وما دفعه إلى صنعه.",
+      "source": "mukhtasar_ar",
+      "surah": 20,
+      "ayah": 95,
+      "evidence": "قال موسى عليه السلام للسامري"
+    },
+    {
+      "type": "mcq",
+      "prompt": "من القائل: ﴿بصرت بما لم يبصروا به فقبضت قبضة من أثر الرسول﴾؟",
+      "options": [
+        "هارون عليه السلام",
+        "قارون",
+        "السامري",
+        "هامان"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "اعترف السامري أن نفسه حسّنت له ما صنع.",
+      "source": "mukhtasar_ar",
+      "surah": 20,
+      "ayah": 96,
+      "evidence": "قال السامري لموسى عليه السلام"
+    }
+  ]
+}
