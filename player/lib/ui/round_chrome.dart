@@ -147,6 +147,9 @@ class _BackdropPainter extends CustomPainter {
 }
 
 /// الشريط العلوي: عدد الأسئلة والتتابع، والشعار في الوسط، والنقاط وصورة اللاعب.
+/// شاشات الجوال القصيرة: تصغير طفيف للرأس والإطار والخيارات والعدّاد ليظهر السؤال وخياراته الأربعة كاملة.
+bool compactRound(BuildContext context) => MediaQuery.sizeOf(context).height < 900;
+
 class RoundHeader extends StatelessWidget {
   const RoundHeader({
     super.key,
@@ -172,7 +175,7 @@ class RoundHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final white = TextStyle(fontFamily: brandFontFamily, color: Colors.white);
     return SizedBox(
-      height: 92,
+      height: compactRound(context) ? 78 : 92,
       child: Stack(
         clipBehavior: Clip.none,
         alignment: Alignment.center,
@@ -496,9 +499,9 @@ class QuestionFrame extends StatelessWidget {
         child: CustomPaint(
           painter: _FramePainter(green: BrandColors.olive, dark: BrandColors.oliveDark, gold: BrandColors.gold, panel: BrandColors.card),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 150),
+            constraints: BoxConstraints(minHeight: compactRound(context) ? 104 : 150),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(40, 34, 40, 32),
+              padding: compactRound(context) ? const EdgeInsets.fromLTRB(32, 26, 32, 34) : const EdgeInsets.fromLTRB(40, 34, 40, 32),
               child: Center(child: child),
             ),
           ),
@@ -681,9 +684,9 @@ class _OrnateOptionState extends State<OrnateOption> {
     final text = TextStyle(
       fontFamily: brandFontFamily,
       color: Colors.white,
-      fontSize: widget.tall ? 19 : 17,
+      fontSize: widget.tall ? 19 : (compactRound(context) ? 16 : 17),
       fontWeight: FontWeight.w700,
-      height: 1.45,
+      height: compactRound(context) ? 1.3 : 1.45,
     );
     return Semantics(
       button: true,
@@ -705,9 +708,9 @@ class _OrnateOptionState extends State<OrnateOption> {
             child: CustomPaint(
               painter: _OptionPainter(top: top, bottom: bottom, edge: edge),
               child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: widget.tall ? 92 : 58),
+                constraints: BoxConstraints(minHeight: widget.tall ? 92 : (compactRound(context) ? 50 : 58)),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 11),
+                  padding: EdgeInsets.symmetric(horizontal: 30, vertical: compactRound(context) ? 7 : 11),
                   child: widget.tall
                       ? Column(
                           mainAxisAlignment: MainAxisAlignment.center,
@@ -843,7 +846,7 @@ class TimerPanel extends StatelessWidget {
       label: waiting ? 'شاهد اللقطة، ثم يبدأ العدّاد' : 'بقي $seconds ثانية',
       excludeSemantics: true,
       child: SizedBox(
-        height: 92,
+        height: compactRound(context) ? 78 : 92,
         child: Stack(
           alignment: Alignment.center,
           children: [

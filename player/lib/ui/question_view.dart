@@ -142,7 +142,7 @@ class _AnswerInputState extends State<AnswerInput> {
                   state: _ornate(i),
                   onTap: canAnswer ? () => answer(i) : null,
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: compactRound(context) ? 8 : 12),
               ],
           ],
         );
