@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:pointer_interceptor/pointer_interceptor.dart';
+
 import '../data/game_api.dart';
 import '../data/models.dart';
 import 'avatars.dart';
@@ -182,17 +184,19 @@ class _RoundScreenState extends State<RoundScreen> {
   Future<bool> _confirmExit() async {
     final leave = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('الخروج من الجولة؟'),
-        content: const Text('ستُفقد نتيجة هذه الجولة ولن تُحسب في لوحة المتصدرين.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('متابعة اللعب')),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            style: TextButton.styleFrom(foregroundColor: BrandColors.wrong),
-            child: const Text('خروج'),
-          ),
-        ],
+      builder: (context) => PointerInterceptor(
+        child: AlertDialog(
+          title: const Text('الخروج من الجولة؟'),
+          content: const Text('ستُفقد نتيجة هذه الجولة ولن تُحسب في لوحة المتصدرين.'),
+          actions: [
+            TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('متابعة اللعب')),
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              style: TextButton.styleFrom(foregroundColor: BrandColors.wrong),
+              child: const Text('خروج'),
+            ),
+          ],
+        ),
       ),
     );
     return leave ?? false;
