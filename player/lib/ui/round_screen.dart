@@ -442,7 +442,7 @@ class _RoundScreenState extends State<RoundScreen> {
         const SizedBox(height: 16),
         Text('شرح مرئي (يمكن تخطيه)', style: theme.textTheme.titleSmall),
         const SizedBox(height: 8),
-        MediaView(r.media!, key: ValueKey('a-${q.questionId}')),
+        MediaView(r.media!, key: ValueKey('a-${q.questionId}'), autoPlay: false),
       ],
       const SizedBox(height: 8),
     ];
