@@ -2,10 +2,10 @@
   "request": {
     "surah": 86,
     "fromAyah": 11,
-    "toAyah": 17,
+    "toAyah": 14,
     "categoryId": 2,
     "difficulty": "beginner",
-    "count": 5
+    "count": 4
   },
   "questions": [
     {
@@ -75,23 +75,6 @@
       "surah": 86,
       "ayah": 14,
       "evidence": "وليس باللعب والباطل"
-    },
-    {
-      "type": "mcq",
-      "prompt": "ما معنى «رويدا» في قوله تعالى: ﴿فمهل الكافرين أمهلهم رويدا﴾؟",
-      "options": [
-        "طويلًا",
-        "فورًا",
-        "قليلًا",
-        "سرًّا"
-      ],
-      "correct_option": 2,
-      "correct_bool": null,
-      "benefit": "لا تستعجل عذابهم فسيعلمون عاقبة أمرهم.",
-      "source": "mukhtasar_ar",
-      "surah": 86,
-      "ayah": 17,
-      "evidence": "أمهلهم قليلًا"
     }
   ]
 }
