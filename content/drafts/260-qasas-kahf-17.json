@@ -1,0 +1,92 @@
+{
+  "request": {
+    "surah": 18,
+    "fromAyah": 17,
+    "toAyah": 21,
+    "categoryId": 3,
+    "difficulty": "intermediate",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿وترى الشمس إذا طلعت تزاور عن كهفهم ذات اليمين﴾. ما معنى «تزاور»؟",
+      "options": [
+        "تشرق عليه",
+        "تغيب",
+        "تميل",
+        "تحترق"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "كانت الشمس لا تصيبهم فهم في ظل دائم.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 17,
+      "evidence": "تميل عن كهفهم جهة يمين الداخل فيه"
+    },
+    {
+      "type": "true_false",
+      "prompt": "قال تعالى: ﴿وتحسبهم أيقاظا وهم رقود﴾. كان من يراهم يظنهم مستيقظين لانفتاح أعينهم.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "من عجائب حفظ الله لهم أن أعينهم مفتوحة وهم نيام.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 18,
+      "evidence": "مستيقظين لانفتاح أعينهم"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿ونقلبهم ذات اليمين وذات الشمال﴾. ما الحكمة من تقليبهم بحسب المختصر؟",
+      "options": [
+        "حتى لا تأكل الأرض أجسامهم",
+        "ليستيقظوا",
+        "ليراهم الناس",
+        "لتصيبهم الشمس"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "رعاية الله لأوليائه في أدق التفاصيل.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 18,
+      "evidence": "حتى لا تأكل الأرض أجسامهم"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿وكلبهم باسط ذراعيه بالوصيد﴾. ما «الوصيد»؟",
+      "options": [
+        "آخر الكهف",
+        "سقف الكهف",
+        "المدينة",
+        "مدخل الكهف"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "حتى الكلب صحب الصالحين فذُكر في القرآن.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 18,
+      "evidence": "بمدخل الكهف"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿فابعثوا أحدكم بورقكم هذه إلى المدينة﴾. ما «الورِق»؟",
+      "options": [
+        "الأوراق المكتوبة",
+        "الطعام",
+        "النقود الفضية",
+        "الثياب"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "أرسلوا أحدهم يشتري طعامًا ويتلطف حتى لا يُعرف مكانهم.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 19,
+      "evidence": "بنقودكم الفضية"
+    }
+  ]
+}

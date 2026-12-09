@@ -1,0 +1,75 @@
+{
+  "request": {
+    "surah": 36,
+    "fromAyah": 13,
+    "toAyah": 17,
+    "categoryId": 3,
+    "difficulty": "beginner",
+    "count": 4
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿إذ أرسلنا إليهم اثنين فكذبوهما فعززنا بثالث﴾. كم رسولًا أُرسل إلى أهل القرية في النهاية؟",
+      "options": [
+        "اثنان",
+        "أربعة",
+        "واحد",
+        "ثلاثة"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "قوّى الله الرسولين بثالث.",
+      "source": "mukhtasar_ar",
+      "surah": 36,
+      "ayah": 14,
+      "evidence": "فقال الرسل الثلاثة لأهل القرية"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿فعززنا بثالث﴾. ما معنى «عززنا»؟",
+      "options": [
+        "عاقبنا",
+        "قوّينا",
+        "أبعدنا",
+        "أخّرنا"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "الله يؤيد رسله.",
+      "source": "mukhtasar_ar",
+      "surah": 36,
+      "ayah": 14,
+      "evidence": "فقويناهما بإرسال رسول ثالث معهما"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿قالوا ما أنتم إلا بشر مثلنا﴾. بماذا احتج أهل القرية على تكذيب الرسل؟",
+      "options": [
+        "أنهم فقراء",
+        "أنهم بشر مثلهم لا مزية لهم",
+        "أنهم غرباء",
+        "أنهم صغار السن"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "حجة متكررة عند من ردّ دعوة الرسل.",
+      "source": "mukhtasar_ar",
+      "surah": 36,
+      "ayah": 15,
+      "evidence": "لستم إلا بشرًا مثلنا، فلا مزية لكم علينا"
+    },
+    {
+      "type": "true_false",
+      "prompt": "قال تعالى: ﴿وما علينا إلا البلاغ المبين﴾. قرر الرسل أنهم لا يملكون هداية الناس وإنما عليهم التبليغ.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "الداعية مكلف بالبلاغ لا بالنتائج.",
+      "source": "mukhtasar_ar",
+      "surah": 36,
+      "ayah": 17,
+      "evidence": "ولا نملك هدايتكم"
+    }
+  ]
+}

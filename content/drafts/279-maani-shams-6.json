@@ -1,0 +1,92 @@
+{
+  "request": {
+    "surah": 91,
+    "fromAyah": 6,
+    "toAyah": 10,
+    "categoryId": 2,
+    "difficulty": "intermediate",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «طحاها» في قوله تعالى: ﴿والأرض وما طحاها﴾؟",
+      "options": [
+        "رفعها",
+        "بسطها",
+        "زلزلها",
+        "سقاها"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "بسط الله الأرض ليسكن الناس عليها.",
+      "source": "mukhtasar_ar",
+      "surah": 91,
+      "ayah": 6,
+      "evidence": "وأقسم ببسطها؛ ليسكن الناس عليها"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «فألهمها» في قوله تعالى: ﴿فألهمها فجورها وتقواها﴾؟",
+      "options": [
+        "فأعطاها",
+        "فأنساها",
+        "فأفهمها",
+        "فأمرها"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "عرّف الله النفس الشر لتجتنبه والخير لتأتيه.",
+      "source": "mukhtasar_ar",
+      "surah": 91,
+      "ayah": 8,
+      "evidence": "فأفهمها من غير تعليم"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «زكاها» في قوله تعالى: ﴿قد أفلح من زكاها﴾؟",
+      "options": [
+        "أعطى زكاة ماله فقط",
+        "مدحها",
+        "طهّرها بالفضائل وخلّاها من الرذائل",
+        "أتعبها"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "الفلاح في تزكية النفس.",
+      "source": "mukhtasar_ar",
+      "surah": 91,
+      "ayah": 9,
+      "evidence": "طهّر نفسه بتحليتها بالفضائل، وتخليتها عن الرذائل"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «دساها» في قوله تعالى: ﴿وقد خاب من دساها﴾؟",
+      "options": [
+        "رفعها",
+        "نماها",
+        "أخفاها في المعاصي والآثام",
+        "أراحها"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "الخيبة لمن دسّ نفسه في المعاصي.",
+      "source": "mukhtasar_ar",
+      "surah": 91,
+      "ayah": 10,
+      "evidence": "دَسَّ نفسه مخفيًا إياها في المعاصي والآثام"
+    },
+    {
+      "type": "true_false",
+      "prompt": "معنى «خاب» في قوله تعالى: ﴿وقد خاب من دساها﴾: خسر.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "قابل القرآن بين الفلاح والخيبة.",
+      "source": "mukhtasar_ar",
+      "surah": 91,
+      "ayah": 10,
+      "evidence": "وقد خسر من دَسَّ نفسه"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "request": {
+    "surah": 6,
+    "fromAyah": 75,
+    "toAyah": 79,
+    "categoryId": 4,
+    "difficulty": "intermediate",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿وكذلك نري إبراهيم ملكوت السماوات والأرض﴾. لماذا أرى الله إبراهيمَ ملكوت السماوات والأرض؟",
+      "options": [
+        "ليملكها",
+        "ليسافر فيها",
+        "ليعرف عدد النجوم",
+        "ليستدل به على وحدانية الله ويكون من الموقنين"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "النظر في الكون طريق اليقين.",
+      "source": "mukhtasar_ar",
+      "surah": 6,
+      "ayah": 75,
+      "evidence": "ليستدل بذلك الملك الواسع على وحدانية الله"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿فلما جن عليه الليل رأى كوكبا﴾. ما معنى «جنّ عليه الليل»؟",
+      "options": [
+        "انتهى",
+        "أظلم",
+        "برد",
+        "طال"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "حاجّ إبراهيم قومه بالكواكب التي يعبدونها.",
+      "source": "mukhtasar_ar",
+      "surah": 6,
+      "ayah": 76,
+      "evidence": "فحين أظلم عليه الليل"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿فلما أفل قال لا أحب الآفلين﴾. ما معنى «أفل»؟",
+      "options": [
+        "طلع",
+        "سطع",
+        "غاب",
+        "تحرك"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "الإله الحق حاضر لا يغيب.",
+      "source": "mukhtasar_ar",
+      "surah": 6,
+      "ayah": 76,
+      "evidence": "فلما غاب الكوكب"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿فلما رأى القمر بازغا﴾. ما معنى «بازغا»؟",
+      "options": [
+        "غائبًا",
+        "مكتملًا",
+        "طالعًا",
+        "منخسفًا"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "تدرّج إبراهيم في الحجة من الكوكب إلى القمر إلى الشمس.",
+      "source": "mukhtasar_ar",
+      "surah": 6,
+      "ayah": 77,
+      "evidence": "وحين رأى القمر طالعًا"
+    },
+    {
+      "type": "true_false",
+      "prompt": "قال تعالى: ﴿إني وجهت وجهي للذي فطر السماوات والأرض حنيفا﴾. معنى «حنيفا»: مائلًا عن الشرك إلى التوحيد الخالص.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "ختم إبراهيم حجته بالبراءة من الشرك.",
+      "source": "mukhtasar_ar",
+      "surah": 6,
+      "ayah": 79,
+      "evidence": "مائلًا عن الشرك إلى التوحيد الخالص"
+    }
+  ]
+}

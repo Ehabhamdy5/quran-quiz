@@ -1,0 +1,92 @@
+{
+  "request": {
+    "surah": 2,
+    "fromAyah": 258,
+    "toAyah": 260,
+    "categoryId": 4,
+    "difficulty": "intermediate",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿ألم تر إلى الذي حاج إبراهيم في ربه أن آتاه الله الملك﴾. ما الذي جرّأ الطاغية على مجادلة إبراهيم؟",
+      "options": [
+        "كثرة علمه",
+        "أنه كان نبيًا",
+        "ضعف إبراهيم",
+        "أن الله آتاه الملك فطغى"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "النعمة قد تُطغي من لم يشكرها.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 258,
+      "evidence": "لأن الله آتاه المُلك فطغى"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿قال أنا أحيي وأميت﴾. كيف زعم الطاغية أنه يحيي ويميت؟",
+      "options": [
+        "يداوي المرضى",
+        "يقتل من يشاء ويعفو عمن يشاء",
+        "يزرع الأرض",
+        "يُنجب الأولاد"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "مغالطة كشفها إبراهيم بحجة أعظم.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 258,
+      "evidence": "بأن أقتل من أشاء وأعفو عمن أشاء"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿فبهت الذي كفر﴾. ما معنى «بُهت»؟",
+      "options": [
+        "غضب",
+        "فرح",
+        "آمن",
+        "تحيّر وانقطع"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "قوة الحجة تقطع المعاند.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 258,
+      "evidence": "تحيّر وانقطع"
+    },
+    {
+      "type": "true_false",
+      "prompt": "قال تعالى: ﴿قال أولم تؤمن قال بلى ولكن ليطمئن قلبي﴾. سأل إبراهيم عن إحياء الموتى لشكّه في قدرة الله.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": false,
+      "benefit": "سأل زيادةً في طمأنينة القلب لا عن شك.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 260,
+      "evidence": "بلى قد آمنت، ولكن زيادة في طمأنينة قلبي"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿فخذ أربعة من الطير فصرهن إليك﴾. ما معنى «فصرهن إليك»؟",
+      "options": [
+        "فاضممهن إليك",
+        "فاذبحهن",
+        "فأطلقهن",
+        "فأطعمهن"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "رأى إبراهيم إحياء الطير عيانًا.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 260,
+      "evidence": "فاضممهنَّ إليك وقطِّعْهن"
+    }
+  ]
+}

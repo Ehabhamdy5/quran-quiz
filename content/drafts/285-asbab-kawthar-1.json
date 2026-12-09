@@ -1,0 +1,58 @@
+{
+  "request": {
+    "surah": 108,
+    "fromAyah": 1,
+    "toAyah": 1,
+    "categoryId": 6,
+    "difficulty": "beginner",
+    "count": 3
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "نزلت سورة الكوثر في العاص بن وائل. بماذا كان يصف النبي ﷺ؟",
+      "options": [
+        "الساحر",
+        "الشاعر",
+        "الأبتر",
+        "المجنون"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "رد الله عليه: إن شانئك هو الأبتر.",
+      "source": "wahidi_asbab",
+      "surah": 108,
+      "ayah": 1,
+      "evidence": "قال : ذاك الأبتر"
+    },
+    {
+      "type": "mcq",
+      "prompt": "في سبب نزول ﴿إنا أعطيناك الكوثر﴾، لماذا وصف العاص بن وائل النبيَّ ﷺ بالأبتر؟",
+      "options": [
+        "لأنه هاجر",
+        "لأنه فقير",
+        "لوفاة ابنه عبد الله، وكانوا يسمّون من ليس له ابن أبتر",
+        "لأنه لم يتزوج"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "ذكر النبي ﷺ باقٍ مرفوع، والمنقطع شانئه.",
+      "source": "wahidi_asbab",
+      "surah": 108,
+      "ayah": 1,
+      "evidence": "وكانوا يسمون من ليس له ابن أبتر"
+    },
+    {
+      "type": "true_false",
+      "prompt": "بحسب رواية عطاء عن ابن عباس، المقصود بالشانئ في قوله تعالى «إن شانئك هو الأبتر» هو العاص بن وائل.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "الأبتر من خير الدنيا والآخرة هو مبغض النبي ﷺ.",
+      "source": "wahidi_asbab",
+      "surah": 108,
+      "ayah": 1,
+      "evidence": "يعني العاص"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "request": {
+    "surah": 26,
+    "fromAyah": 123,
+    "toAyah": 127,
+    "categoryId": 4,
+    "difficulty": "beginner",
+    "count": 4
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿كذبت عاد المرسلين﴾. من الرسول الذي كذبته عاد؟",
+      "options": [
+        "هود",
+        "صالح",
+        "شعيب",
+        "لوط"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "تكذيب رسول واحد تكذيب لجميع الرسل.",
+      "source": "mukhtasar_ar",
+      "surah": 26,
+      "ayah": 123,
+      "evidence": "حين كذبوا رسولهم هودًا عليه السلام"
+    },
+    {
+      "type": "true_false",
+      "prompt": "قال تعالى: ﴿إني لكم رسول أمين﴾. معنى أمانة هود أنه لا يزيد على ما أمره الله بتبليغه ولا ينقصه.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "الأمانة صفة لازمة للرسل.",
+      "source": "mukhtasar_ar",
+      "surah": 26,
+      "ayah": 125,
+      "evidence": "أمين لا أزيد على ما أمرني الله بتبليغه ولا أنقصه"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿وما أسألكم عليه من أجر﴾. ممّن ينتظر هود أجره؟",
+      "options": [
+        "من قومه",
+        "من الملك",
+        "من الله رب العالمين",
+        "لا ينتظر أجرًا من أحد أبدًا"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "الدعوة لوجه الله لا لأجر الناس.",
+      "source": "mukhtasar_ar",
+      "surah": 26,
+      "ayah": 127,
+      "evidence": "ليس ثوابي إلا على الله رب المخلوقات"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿إذ قال لهم أخوهم هود ألا تتقون﴾. بماذا تكون التقوى التي دعاهم إليها؟",
+      "options": [
+        "بكثرة المال",
+        "بالهجرة",
+        "بترك عبادة غيره خوفًا منه",
+        "ببناء المصانع"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "أول الدعوة التوحيد.",
+      "source": "mukhtasar_ar",
+      "surah": 26,
+      "ayah": 124,
+      "evidence": "ألا تتقون الله بترك عبادة غيره خوفًا منه"
+    }
+  ]
+}
