@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 16,
+    "fromAyah": 48,
+    "toAyah": 48,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «يتفيأ» في قوله تعالى: ﴿يتفيأ ظلاله عن اليمين والشمائل﴾؟",
+      "options": [
+        "تميل ظلاله",
+        "تختفي ظلاله",
+        "تطول ظلاله",
+        "تُثمر"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "حتى الظلال خاضعة لله ساجدة له.",
+      "source": "mukhtasar_ar",
+      "surah": 16,
+      "ayah": 48,
+      "evidence": "تميل ظلالها يمينًا وشمالًا",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=glsakFH08fc",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿يتفيأ ظلاله﴾ — برنامج غريب القرآن، الحلقة 97"
+      }
+    }
+  ]
+}

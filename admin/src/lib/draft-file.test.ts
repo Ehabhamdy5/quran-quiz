@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseDraftFile } from './draft-file';
+import { answerVideosOf, parseDraftFile } from './draft-file';
 
 const valid = {
   request: { surah: 112, fromAyah: 1, toAyah: 2, categoryId: 2, difficulty: 'beginner', count: 1 },
@@ -29,5 +29,23 @@ describe('parseDraftFile', () => {
   it('explains what is wrong with a malformed file', () => {
     expect(() => parseDraftFile({ ...valid, request: { ...valid.request, toAyah: 9 } })).toThrow('اختر من آية إلى خمس آيات');
     expect(() => parseDraftFile({ request: valid.request, questions: [{ prompt: 'ناقص' }] })).toThrow('صيغة الأسئلة غير صحيحة');
+  });
+});
+
+describe('answerVideosOf', () => {
+  it('reads an optional answer video per question, keyed by prompt', () => {
+    const v = answerVideosOf({
+      questions: [
+        { prompt: ' سؤال ', video: { url: 'https://www.youtube.com/watch?v=b7MEB7iOSfI', alt: 'الحلقة 1' } },
+        { prompt: 'بلا فيديو' },
+      ],
+    });
+    expect(v.size).toBe(1);
+    expect(v.get('سؤال')).toEqual({ url: 'https://www.youtube.com/watch?v=b7MEB7iOSfI', alt: 'الحلقة 1' });
+  });
+
+  it('rejects a bad link or a missing description', () => {
+    expect(() => answerVideosOf({ questions: [{ prompt: 'س', video: { url: 'https://example.com/x', alt: 'و' } }] })).toThrow();
+    expect(() => answerVideosOf({ questions: [{ prompt: 'س', video: { url: 'https://youtu.be/b7MEB7iOSfI', alt: ' ' } }] })).toThrow();
   });
 });

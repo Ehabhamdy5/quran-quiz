@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 84,
+    "fromAyah": 23,
+    "toAyah": 23,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «يوعون» في قوله تعالى: ﴿والله أعلم بما يوعون﴾؟",
+      "options": [
+        "ما يسمعونه",
+        "ما يأكلونه",
+        "ما يقولونه علانية",
+        "ما تحويه صدورهم"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "لا يخفى على الله ما في الصدور.",
+      "source": "mukhtasar_ar",
+      "surah": 84,
+      "ayah": 23,
+      "evidence": "والله أعلم بما تحويه صدورهم",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=WlN1iQwGE1s",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿والله أعلم بما يوعون﴾ — برنامج غريب القرآن، الحلقة 43"
+      }
+    }
+  ]
+}

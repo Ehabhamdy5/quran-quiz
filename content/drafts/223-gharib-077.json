@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 3,
+    "fromAyah": 140,
+    "toAyah": 140,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «قرح» في قوله تعالى: ﴿إن يمسسكم قرح فقد مس القوم قرح مثله﴾؟",
+      "options": [
+        "جراح وقتل",
+        "هزيمة وأسر",
+        "فقر وجوع",
+        "حزن وهمّ"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "إن أصاب المؤمنين جراح فقد أصاب عدوهم مثله، وهم يرجون من الله ما لا يرجون.",
+      "source": "mukhtasar_ar",
+      "surah": 3,
+      "ayah": 140,
+      "evidence": "جِرَاح وقَتْل يوم أُحد",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=kyxBJ0Vbldk",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿إن يمسسكم قرح﴾ — برنامج غريب القرآن، الحلقة 77"
+      }
+    }
+  ]
+}

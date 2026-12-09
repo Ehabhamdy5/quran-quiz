@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 66,
+    "fromAyah": 10,
+    "toAyah": 10,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما نوع الخيانة في قوله تعالى عن امرأتي نوح ولوط: ﴿فخانتاهما﴾؟",
+      "options": [
+        "خيانة في المال",
+        "خيانة في العِرض",
+        "الصد عن سبيل الله ومناصرة أهل الكفر",
+        "إفشاء سر البيت فقط"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "خيانتهما كانت في الدين، ولم تنفعهما قرابتهما من النبيين.",
+      "source": "mukhtasar_ar",
+      "surah": 66,
+      "ayah": 10,
+      "evidence": "بما كانتا عليه من الصد عن سبيل الله",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=hC9xDO7eNWM",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿فخانتاهما﴾ — برنامج غريب القرآن، الحلقة 32"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 47,
+    "fromAyah": 15,
+    "toAyah": 15,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «آسن» في قوله تعالى: ﴿فيها أنهار من ماء غير آسن﴾؟",
+      "options": [
+        "جارٍ",
+        "متغير الريح أو الطعم",
+        "بارد",
+        "مالح"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "ماء الجنة لا يتغير بطول المكث، بخلاف ماء الدنيا.",
+      "source": "mukhtasar_ar",
+      "surah": 47,
+      "ayah": 15,
+      "evidence": "غير متغير ريحًا ولا طعمًا",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=ti37ozApp2E",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿غير آسن﴾ — برنامج غريب القرآن، الحلقة 68"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 25,
+    "fromAyah": 13,
+    "toAyah": 13,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «ثبورا» في قوله تعالى: ﴿دعوا هنالك ثبورا﴾؟",
+      "options": [
+        "النجاة",
+        "الماء",
+        "الهلاك",
+        "الرحمة"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "يتمنى أهل النار الهلاك من شدة العذاب.",
+      "source": "mukhtasar_ar",
+      "surah": 25,
+      "ayah": 13,
+      "evidence": "دعوا على أنفسهم بالهلاك",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=96YiyyZEEh0",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿ثبورا﴾ — برنامج غريب القرآن، الحلقة 92"
+      }
+    }
+  ]
+}

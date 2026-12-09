@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 28,
+    "fromAyah": 23,
+    "toAyah": 23,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «تذودان» في قوله تعالى: ﴿ووجد من دونهم امرأتين تذودان﴾؟",
+      "options": [
+        "تسقيان الناس",
+        "تحبسان غنمهما عن الماء",
+        "تبكيان",
+        "تطلبان العون"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "حياء المرأتين جعلهما تنتظران انصراف الرعاة.",
+      "source": "mukhtasar_ar",
+      "surah": 28,
+      "ayah": 23,
+      "evidence": "امرأتين تحبسان أغنامهما عن الماء",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=Fv5kQi6RTWU",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿امرأتين تذودان﴾ — برنامج غريب القرآن، الحلقة 39"
+      }
+    }
+  ]
+}

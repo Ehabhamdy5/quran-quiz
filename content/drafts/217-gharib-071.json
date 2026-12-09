@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 22,
+    "fromAyah": 29,
+    "toAyah": 29,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما المقصود بـ«التفث» في قوله تعالى: ﴿ثم ليقضوا تفثهم﴾؟",
+      "options": [
+        "إزالة الوسخ والأذى الذي لحقهم في الإحرام",
+        "ذبح الهدي",
+        "رمي الجمرات",
+        "الطواف بالبيت"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "يتحلل الحاج بقص الشعر والأظفار وإزالة الوسخ بعد قضاء نسكه.",
+      "source": "saadi",
+      "surah": 22,
+      "ayah": 29,
+      "evidence": "ويزيلوا الوسخ والأذى الذي لَحِقَهم في حال الإحرام",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=ZowWtkbbCLc",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿ليقضوا تفثهم﴾ — برنامج غريب القرآن، الحلقة 71"
+      }
+    }
+  ]
+}

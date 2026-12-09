@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 9,
+    "fromAyah": 16,
+    "toAyah": 16,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «وليجة» في قوله تعالى: ﴿ولم يتخذوا من دون الله ولا رسوله ولا المؤمنين وليجة﴾؟",
+      "options": [
+        "طريقًا للهرب",
+        "حصنًا يدخلونه",
+        "بطانة من الكفار يوالونهم",
+        "مالًا يدّخرونه"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "المؤمن الصادق لا يتخذ أعداء الله أولياء وبطانة.",
+      "source": "mukhtasar_ar",
+      "surah": 9,
+      "ayah": 16,
+      "evidence": "بطانة من الكفار يوالونهم",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=kVm9VOcVK9c",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وليجة﴾ — برنامج غريب القرآن، الحلقة 63"
+      }
+    }
+  ]
+}

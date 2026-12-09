@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 7,
+    "fromAyah": 160,
+    "toAyah": 160,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «فانبجست» في قوله تعالى: ﴿فانبجست منه اثنتا عشرة عينا﴾؟",
+      "options": [
+        "فجفّت",
+        "فانشقّت نصفين",
+        "فتساقطت",
+        "فانفجرت"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "أجاب الله استسقاء موسى بآية عظيمة.",
+      "source": "mukhtasar_ar",
+      "surah": 7,
+      "ayah": 160,
+      "evidence": "فانفجرت منه اثنتا عشرة عينًا",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=QQmrgLO2MOk",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿فانبجست﴾ — برنامج غريب القرآن، الحلقة 70"
+      }
+    }
+  ]
+}

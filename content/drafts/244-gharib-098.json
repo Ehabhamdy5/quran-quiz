@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 20,
+    "fromAyah": 106,
+    "toAyah": 106,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿قاعا صفصفا﴾؟",
+      "options": [
+        "وديانًا عميقة",
+        "تلالًا متتابعة",
+        "أرضًا مستوية",
+        "بحرًا واسعًا"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "تُنسف الجبال يوم القيامة فتصير الأرض مستوية.",
+      "source": "saadi",
+      "surah": 20,
+      "ayah": 106,
+      "evidence": "{قاعاً صفصفاً}: مستوياً",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=WdYM1WrEkco",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿قاعا صفصفا﴾ — برنامج غريب القرآن، الحلقة 98"
+      }
+    }
+  ]
+}

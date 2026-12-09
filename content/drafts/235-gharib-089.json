@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 8,
+    "fromAyah": 35,
+    "toAyah": 35,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿مكاء وتصدية﴾ في وصف صلاة المشركين عند البيت؟",
+      "options": [
+        "ركوع وسجود",
+        "بكاء ودعاء",
+        "طواف وسعي",
+        "صفير وتصفيق"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "العبادة توقيفية، وليست لهوًا ولا صفيرًا.",
+      "source": "mukhtasar_ar",
+      "surah": 8,
+      "ayah": 35,
+      "evidence": "إلا صَفِيرًا وتَصْفِيقًا",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=FhdyGhyZxwY",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿مكاء وتصدية﴾ — برنامج غريب القرآن، الحلقة 89"
+      }
+    }
+  ]
+}

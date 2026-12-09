@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 21,
+    "fromAyah": 87,
+    "toAyah": 87,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿نقدر عليه﴾ في قوله تعالى عن يونس: ﴿فظن أن لن نقدر عليه﴾؟",
+      "options": [
+        "نستطيع أخذه",
+        "نعلم مكانه",
+        "نغفر له",
+        "نُضيّق عليه"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "القدر هنا بمعنى التضييق، لا بمعنى القدرة.",
+      "source": "mukhtasar_ar",
+      "surah": 21,
+      "ayah": 87,
+      "evidence": "فظن أننا لن نُضَيِّق عليه",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=WvDpMVuPxOc",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿فظن أن لن نقدر عليه﴾ — برنامج غريب القرآن، الحلقة 7"
+      }
+    }
+  ]
+}

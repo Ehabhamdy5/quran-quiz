@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 16,
+    "fromAyah": 14,
+    "toAyah": 14,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «مواخر» في قوله تعالى: ﴿وترى الفلك مواخر فيه﴾؟",
+      "options": [
+        "راسية في الميناء",
+        "تشق البحر بمقدّمها",
+        "غارقة",
+        "صغيرة"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "تسخير البحر والسفن من نعم الله التي تستوجب الشكر.",
+      "source": "saadi",
+      "surah": 16,
+      "ayah": 14,
+      "evidence": "أي: تَمْخَرُ البحر العجاجَ الهائلَ بمقَدَّمها",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=zuaqQ19m91A",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وترى الفلك مواخر فيه﴾ — برنامج غريب القرآن، الحلقة 76"
+      }
+    }
+  ]
+}

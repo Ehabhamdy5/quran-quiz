@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 69,
+    "fromAyah": 12,
+    "toAyah": 12,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿وتعيها أذن واعية﴾؟",
+      "options": [
+        "تسمعها أذن غافلة",
+        "تنساها الآذان",
+        "تحفظها أذن حافظة لما تسمع",
+        "تكرهها الأذن"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "الأذن الواعية تحفظ المواعظ وتنتفع بها.",
+      "source": "mukhtasar_ar",
+      "surah": 69,
+      "ayah": 12,
+      "evidence": "وتحفظها أذن حافظة لما تسمع",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=SzvQmNMLW4Q",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وتعيها أذن واعية﴾ — برنامج غريب القرآن، الحلقة 100"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 38,
+    "fromAyah": 3,
+    "toAyah": 3,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿ولات حين مناص﴾؟",
+      "options": [
+        "وجاء وقت النجاة",
+        "وليس الوقت وقت خلاص",
+        "ولا يعلمون الوقت",
+        "ولم يحن وقت العذاب"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "الاستغاثة لا تنفع بعد نزول العذاب.",
+      "source": "mukhtasar_ar",
+      "surah": 38,
+      "ayah": 3,
+      "evidence": "وليس الوقت وقت خلاص",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=0lE1l0OYKBM",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿ولات حين مناص﴾ — برنامج غريب القرآن، الحلقة 48"
+      }
+    }
+  ]
+}

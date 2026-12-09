@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 53,
+    "fromAyah": 34,
+    "toAyah": 34,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «أكدى» في قوله تعالى: ﴿وأعطى قليلا وأكدى﴾؟",
+      "options": [
+        "منع وقطع العطاء",
+        "أكثر العطاء",
+        "تصدق سرًّا",
+        "استدان"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "البخل يمنع صاحبه من الاستمرار على المعروف.",
+      "source": "mukhtasar_ar",
+      "surah": 53,
+      "ayah": 34,
+      "evidence": "قليلًا من المال ثم منع",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=HSgYkX1LgIM",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وأعطى قليلا وأكدى﴾ — برنامج غريب القرآن، الحلقة 24"
+      }
+    }
+  ]
+}

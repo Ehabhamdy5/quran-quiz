@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 37,
+    "fromAyah": 9,
+    "toAyah": 9,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «واصب» في قوله تعالى: ﴿ولهم عذاب واصب﴾؟",
+      "options": [
+        "خفيف",
+        "قريب",
+        "دائم",
+        "مؤجل"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "عذاب الشياطين المتمردين دائم لا ينقطع.",
+      "source": "saadi",
+      "surah": 37,
+      "ayah": 9,
+      "evidence": "أي: دائمٌ معدٌّ لهم",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=FW57rLKhfEI",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿ولهم عذاب واصب﴾ — برنامج غريب القرآن، الحلقة 75"
+      }
+    }
+  ]
+}

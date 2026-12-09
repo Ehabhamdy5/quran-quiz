@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 11,
+    "fromAyah": 41,
+    "toAyah": 41,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿بسم الله مجراها ومرساها﴾؟",
+      "options": [
+        "باسم الله يكون جري السفينة ورسوّها",
+        "باسم الله صُنعت السفينة",
+        "باسم الله نحمل الأزواج",
+        "باسم الله نغرق الكافرين"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "من هدي الأنبياء ذكر اسم الله عند الركوب والسير.",
+      "source": "mukhtasar_ar",
+      "surah": 11,
+      "ayah": 41,
+      "evidence": "باسم الله يكون جري السفينة",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=enNduVCQjeo",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿بسم الله مجراها﴾ — برنامج غريب القرآن، الحلقة 38"
+      }
+    }
+  ]
+}

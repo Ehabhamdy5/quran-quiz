@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 34,
+    "fromAyah": 16,
+    "toAyah": 16,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "بُدّل قوم سبأ بجنتيهم جنتين فيهما ﴿وأثل وشيء من سدر قليل﴾. ما وصف شجر الأثل في المختصر؟",
+      "options": [
+        "شجر ثمره حلو",
+        "شجر غير مثمر",
+        "نخل باسق",
+        "كروم عنب"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "كفر النعمة سبب لزوالها وتبدّلها.",
+      "source": "mukhtasar_ar",
+      "surah": 34,
+      "ayah": 16,
+      "evidence": "وفيهما شجر الأثل غير المثمر",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=XT-eNYjVGig",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وأثل وشيء من سدر﴾ — برنامج غريب القرآن، الحلقة 67"
+      }
+    }
+  ]
+}

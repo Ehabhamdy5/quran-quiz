@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 18,
+    "fromAyah": 108,
+    "toAyah": 108,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «حولا» في قوله تعالى: ﴿لا يبغون عنها حولا﴾؟",
+      "options": [
+        "تحوّلًا",
+        "حيلة",
+        "قوة",
+        "حلولًا"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "نعيم الجنة كامل لا يطلب أهله عنه بديلًا.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 108,
+      "evidence": "لا يطلبون عنها تحوّلًا",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=d2UY7yo_CgA",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿لا يبغون عنها حولا﴾ — برنامج غريب القرآن، الحلقة 41"
+      }
+    }
+  ]
+}

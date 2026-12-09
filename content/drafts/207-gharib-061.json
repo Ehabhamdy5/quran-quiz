@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 59,
+    "fromAyah": 9,
+    "toAyah": 9,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «خصاصة» في قوله تعالى عن الأنصار: ﴿ويؤثرون على أنفسهم ولو كان بهم خصاصة﴾؟",
+      "options": [
+        "الخصومة",
+        "الخصوصية",
+        "المرض",
+        "الفقر والحاجة"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "الإيثار مع الحاجة أعلى درجات الكرم.",
+      "source": "mukhtasar_ar",
+      "surah": 59,
+      "ayah": 9,
+      "evidence": "ولو كانوا متصفين بالفقر والحاجة",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=lFySgeRmJQI",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿خصاصة﴾ — برنامج غريب القرآن، الحلقة 61"
+      }
+    }
+  ]
+}

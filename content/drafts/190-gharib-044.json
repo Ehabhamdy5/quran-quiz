@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 38,
+    "fromAyah": 16,
+    "toAyah": 16,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «قطنا» في قوله تعالى: ﴿ربنا عجل لنا قطنا﴾؟",
+      "options": [
+        "نصيبنا من العذاب",
+        "رزقنا",
+        "كتابنا",
+        "موتنا"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "استعجال العذاب من جهل المكذبين وعنادهم.",
+      "source": "mukhtasar_ar",
+      "surah": 38,
+      "ayah": 16,
+      "evidence": "عجل لنا نصيبنا من العذاب",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=9Z55NwEhLjU",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿ربنا عجل لنا قطنا﴾ — برنامج غريب القرآن، الحلقة 44"
+      }
+    }
+  ]
+}

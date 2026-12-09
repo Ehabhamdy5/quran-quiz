@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 91,
+    "fromAyah": 6,
+    "toAyah": 6,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «طحاها» في قوله تعالى: ﴿والأرض وما طحاها﴾؟",
+      "options": [
+        "زلزلها",
+        "أنبتها",
+        "مدّها ووسّعها",
+        "أحاطها بالجبال"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "بسط الله الأرض ليتمكن الخلق من الانتفاع بها.",
+      "source": "saadi",
+      "surah": 91,
+      "ayah": 6,
+      "evidence": "أي: مدَّها ووسَّعها",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=i28ePozDjmE",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿والأرض وما طحاها﴾ — برنامج غريب القرآن، الحلقة 94"
+      }
+    }
+  ]
+}

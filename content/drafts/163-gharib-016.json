@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 53,
+    "fromAyah": 61,
+    "toAyah": 61,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «سامدون» في قوله تعالى: ﴿وأنتم سامدون﴾؟",
+      "options": [
+        "ساجدون خاشعون",
+        "صامتون",
+        "غافلون لاهون",
+        "نائمون"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "الغفلة عن تدبر القرآن من قلة العقل والدين.",
+      "source": "saadi",
+      "surah": 53,
+      "ayah": 61,
+      "evidence": "أي: غافلون لاهون عنه وعن تدبُّره",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=gAjsRwUL20w",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وأنتم سامدون﴾ — برنامج غريب القرآن، الحلقة 16"
+      }
+    }
+  ]
+}

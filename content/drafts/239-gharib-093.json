@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 52,
+    "fromAyah": 13,
+    "toAyah": 13,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «يدعون» بتشديد العين في قوله تعالى: ﴿يوم يدعون إلى نار جهنم دعا﴾؟",
+      "options": [
+        "يُنادَون بأسمائهم",
+        "يَدعون ربهم",
+        "يُدفعون بشدة وعنف",
+        "يُدعَون إلى الحساب برفق"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "يساق المكذبون إلى النار سوقًا عنيفًا جزاء تكذيبهم.",
+      "source": "mukhtasar_ar",
+      "surah": 52,
+      "ayah": 13,
+      "evidence": "يوم يُدْفعون بشدّة وعنف إلى نار جهنم",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=WYnJVCJgDUo",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿يدعون إلى نار جهنم دعا﴾ — برنامج غريب القرآن، الحلقة 93"
+      }
+    }
+  ]
+}

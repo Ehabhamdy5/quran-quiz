@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 53,
+    "fromAyah": 6,
+    "toAyah": 6,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿ذو مرة﴾ في وصف جبريل عليه السلام؟",
+      "options": [
+        "ذو أجنحة كثيرة",
+        "ذو صوت عظيم",
+        "ذو قوة وخلق حسن",
+        "ذو علم واسع"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "وصف الله جبريل بالقوة والحسن، وهو أمين الوحي.",
+      "source": "saadi",
+      "surah": 53,
+      "ayah": 6,
+      "evidence": "قوَّةٍ وخلقٍ حسنٍ وجمال ظاهرٍ وباطنٍ",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=n-x2seY74yA",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿ذو مرة فاستوى﴾ — برنامج غريب القرآن، الحلقة 11"
+      }
+    }
+  ]
+}

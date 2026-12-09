@@ -13,6 +13,7 @@ export const CATEGORY_NAMES: Record<number, string> = {
   5: 'الأحكام',
   6: 'أسباب النزول',
   7: 'من القائل؟',
+  8: 'غريب القرآن',
 };
 
 export const MAX_AYAT = 5;

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 18,
+    "fromAyah": 86,
+    "toAyah": 86,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «حمئة» في قوله تعالى: ﴿وجدها تغرب في عين حمئة﴾؟",
+      "options": [
+        "صافية",
+        "مالحة",
+        "ذات طين أسود",
+        "باردة"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "رآها ذو القرنين في مرأى العين كأنها تغرب في عين ذات طين أسود.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 86,
+      "evidence": "عين حارة ذات طين أسود",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=xicXO2Dj1VI",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿عين حمئة﴾ — برنامج غريب القرآن، الحلقة 40"
+      }
+    }
+  ]
+}

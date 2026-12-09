@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 31,
+    "fromAyah": 32,
+    "toAyah": 32,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «ختار» في قوله تعالى: ﴿وما يجحد بآياتنا إلا كل ختار كفور﴾؟",
+      "options": [
+        "مختار",
+        "متكبر",
+        "بخيل",
+        "غدّار"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "من الغدر أن يعاهد العبد ربه في الشدة ثم ينقض عهده في الرخاء.",
+      "source": "saadi",
+      "surah": 31,
+      "ayah": 32,
+      "evidence": "أي: غدَّار، ومن غدرِهِ أنَّه عاهد ربَّه",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=pb1uhYMc2pk",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿ختار كفور﴾ — برنامج غريب القرآن، الحلقة 88"
+      }
+    }
+  ]
+}

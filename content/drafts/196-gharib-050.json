@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 51,
+    "fromAyah": 2,
+    "toAyah": 2,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما المقصود بـ﴿فالحاملات وقرا﴾؟",
+      "options": [
+        "السحب التي تحمل الماء الغزير",
+        "السفن المحمّلة بالبضائع",
+        "الإبل المحمّلة",
+        "النساء الحوامل"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "السحاب المسخّر بالماء من آيات الله ونعمه.",
+      "source": "saadi",
+      "surah": 51,
+      "ayah": 2,
+      "evidence": "هي السحاب، تحمل الماء الكثير",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=dfgXSzCMTME",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿فالحاملات وقرا﴾ — برنامج غريب القرآن، الحلقة 50"
+      }
+    }
+  ]
+}

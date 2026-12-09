@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 114,
+    "fromAyah": 4,
+    "toAyah": 4,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «الخناس» في قوله تعالى: ﴿من شر الوسواس الخناس﴾؟",
+      "options": [
+        "الذي يتأخر عن الإنسان إذا ذكر الله",
+        "الذي لا يُرى",
+        "الذي يأتي بالليل",
+        "الذي يكثر الكلام"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "ذكر الله يطرد الشيطان، والغفلة تفتح له الباب.",
+      "source": "mukhtasar_ar",
+      "surah": 114,
+      "ayah": 4,
+      "evidence": "ويتأخر عنه إذا ذكره",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=TwB8_ONDULM",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿الوسواس الخناس﴾ — برنامج غريب القرآن، الحلقة 6"
+      }
+    }
+  ]
+}

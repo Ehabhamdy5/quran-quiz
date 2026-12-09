@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 28,
+    "fromAyah": 71,
+    "toAyah": 71,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «سرمدا» في قوله تعالى: ﴿إن جعل الله عليكم الليل سرمدا﴾؟",
+      "options": [
+        "مظلمًا",
+        "طويلًا بعض الشيء",
+        "دائمًا مستمرًّا",
+        "باردًا"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "تعاقب الليل والنهار نعمة من الله ودليل على وحدانيته.",
+      "source": "mukhtasar_ar",
+      "surah": 28,
+      "ayah": 71,
+      "evidence": "الليل دائمًا مستمرًّا",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=xEMNc9iwo0w",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿الليل سرمدا﴾ — برنامج غريب القرآن، الحلقة 79"
+      }
+    }
+  ]
+}

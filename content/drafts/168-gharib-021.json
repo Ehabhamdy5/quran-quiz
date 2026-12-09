@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 75,
+    "fromAyah": 15,
+    "toAyah": 15,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «معاذيره» في قوله تعالى: ﴿ولو ألقى معاذيره﴾؟",
+      "options": [
+        "أمواله",
+        "أعماله",
+        "أصحابه",
+        "أعذاره"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "لا تنفع الأعذار يوم القيامة؛ فالجوارح تشهد.",
+      "source": "mukhtasar_ar",
+      "surah": 75,
+      "ayah": 15,
+      "evidence": "ولو جاء بأعذار يجادل بها عن نفسه",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=NouQ2RZkEug",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿ولو ألقى معاذيره﴾ — برنامج غريب القرآن، الحلقة 21"
+      }
+    }
+  ]
+}

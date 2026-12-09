@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 8,
+    "fromAyah": 57,
+    "toAyah": 57,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿فشرد بهم من خلفهم﴾؟",
+      "options": [
+        "اطردهم من بلادهم",
+        "نكّل بهم تنكيلًا يرهب من وراءهم",
+        "فرّق جمعهم وارحمهم",
+        "احبسهم"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "الشدة على ناقضي العهد ردع لغيرهم.",
+      "source": "mukhtasar_ar",
+      "surah": 8,
+      "ayah": 57,
+      "evidence": "فنكِّل بهم أشد تَنْكِيل حتى يسمع بذلك غيرهم",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=Z-0wylIGO-Y",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿فشرد بهم من خلفهم﴾ — برنامج غريب القرآن، الحلقة 74"
+      }
+    }
+  ]
+}

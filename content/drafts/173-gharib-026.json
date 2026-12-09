@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 100,
+    "fromAyah": 1,
+    "toAyah": 1,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما المقصود بـ﴿والعاديات ضبحا﴾؟",
+      "options": [
+        "الخيل تجري حتى يُسمع لأنفاسها صوت",
+        "الإبل تسير في الصحراء",
+        "الرياح الشديدة",
+        "السفن الجارية"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "أقسم الله بالخيل لما فيها من آياته ونعمه.",
+      "source": "mukhtasar_ar",
+      "surah": 100,
+      "ayah": 1,
+      "evidence": "أقسم الله بالخيل التي تجري حتى يُسْمَع لنَفَسِها صوتٌ",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=frs8zwJ_6G8",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿والعاديات ضبحا﴾ — برنامج غريب القرآن، الحلقة 26"
+      }
+    }
+  ]
+}

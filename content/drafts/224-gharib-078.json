@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 10,
+    "fromAyah": 61,
+    "toAyah": 61,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «يعزب» في قوله تعالى: ﴿وما يعزب عن ربك من مثقال ذرة﴾؟",
+      "options": [
+        "يصعد",
+        "ينزل",
+        "يتغير",
+        "يغيب"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "علم الله محيط بكل صغيرة وكبيرة، فليراقبه العبد.",
+      "source": "mukhtasar_ar",
+      "surah": 10,
+      "ayah": 61,
+      "evidence": "وما يغيب عن علم ربك وزن ذرة",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=02iZa0vqNG4",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وما يعزب عن ربك﴾ — برنامج غريب القرآن، الحلقة 78"
+      }
+    }
+  ]
+}

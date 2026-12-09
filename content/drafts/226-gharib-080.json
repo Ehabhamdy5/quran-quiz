@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 5,
+    "fromAyah": 3,
+    "toAyah": 3,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما المقصود بـ﴿وأن تستقسموا بالأزلام﴾؟",
+      "options": [
+        "قسمة اللحم بين الناس",
+        "طلب معرفة الغيب بأقداح مكتوب فيها: افعل، لا تفعل",
+        "القسم بالأصنام",
+        "الذبح على النصب"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "حرّم الإسلام التعلق بأسباب موهومة لمعرفة الغيب، وشرع الاستخارة.",
+      "source": "mukhtasar_ar",
+      "surah": 5,
+      "ayah": 3,
+      "evidence": "أن تطلبوا ما قسم لكم من الغيب بالأقداح",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=UQx82FW7Kmo",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وأن تستقسموا بالأزلام﴾ — برنامج غريب القرآن، الحلقة 80"
+      }
+    }
+  ]
+}

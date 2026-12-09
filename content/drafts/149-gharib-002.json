@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 112,
+    "fromAyah": 2,
+    "toAyah": 2,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «الصمد» في قوله تعالى: ﴿الله الصمد﴾؟",
+      "options": [
+        "الذي لا ينام",
+        "الذي لا شريك له في الملك",
+        "القريب من عباده",
+        "المقصود في جميع الحوائج"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "الخلائق كلها مفتقرة إلى الله، تقصده في حوائجها.",
+      "source": "saadi",
+      "surah": 112,
+      "ayah": 2,
+      "evidence": "المقصود في جميع الحوائج",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=nMezLNQzD_4",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿الله الصمد﴾ — برنامج غريب القرآن، الحلقة 2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 69,
+    "fromAyah": 10,
+    "toAyah": 10,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «رابية» في قوله تعالى: ﴿فأخذهم أخذة رابية﴾؟",
+      "options": [
+        "زائدة شديدة",
+        "خفيفة",
+        "مفاجئة",
+        "بطيئة"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "أخذ الله المكذبين أخذة زائدة على ما يتم به هلاكهم.",
+      "source": "mukhtasar_ar",
+      "surah": 69,
+      "ayah": 10,
+      "evidence": "فأخذهم الله أَخْذَة زائدة على ما يتمّ به هلاكهم",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=A-tBmzQ79sU",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿أخذة رابية﴾ — برنامج غريب القرآن، الحلقة 95"
+      }
+    }
+  ]
+}
