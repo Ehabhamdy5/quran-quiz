@@ -119,4 +119,38 @@ class SupabaseGameApi implements GameApi {
 
   @override
   String photoUrl(String path) => client.storage.from('avatars').getPublicUrl(path);
+
+  @override
+  String? get accountEmail {
+    final e = client.auth.currentUser?.email;
+    return e == null || e.isEmpty ? null : e;
+  }
+
+  @override
+  Future<void> saveAccount(String email, String password) async {
+    final invalid = validateAccount(email, password);
+    if (invalid != null) throw GameException(invalid);
+    try {
+      await client.functions.invoke('claim-account', body: {'email': email.trim(), 'password': password});
+    } on FunctionException catch (e) {
+      final d = e.details;
+      throw GameException(d is Map && d['error'] is String ? d['error'] as String : 'تعذّر حفظ الحساب، تحقق من الاتصال وحاول مرة أخرى');
+    }
+    await _call(() => client.auth.refreshSession());
+  }
+
+  @override
+  Future<void> signInWithEmail(String email, String password) async {
+    final invalid = validateAccount(email, password);
+    if (invalid != null) throw GameException(invalid);
+    try {
+      await client.auth.signInWithPassword(email: email.trim(), password: password);
+    } on AuthException catch (e) {
+      final wrong = e.code == 'invalid_credentials' || e.statusCode == '400';
+      throw GameException(wrong ? 'البريد أو كلمة المرور غير صحيحة' : e.message);
+    }
+  }
+
+  @override
+  Future<void> signOut() => _call(() => client.auth.signOut());
 }

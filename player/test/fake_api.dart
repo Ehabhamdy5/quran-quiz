@@ -46,6 +46,34 @@ class FakeGameApi implements GameApi {
         ayah: ayah,
       );
 
+  String? email;
+  final accounts = <String, String>{};
+
+  @override
+  String? get accountEmail => email;
+
+  @override
+  Future<void> saveAccount(String e, String password) async {
+    final invalid = validateAccount(e, password);
+    if (invalid != null) throw GameException(invalid);
+    if (accounts.containsKey(e)) throw GameException('هذا البريد مسجّل في حساب آخر؛ استخدم «لدي حساب» للدخول به');
+    accounts[e] = password;
+    email = e;
+  }
+
+  @override
+  Future<void> signInWithEmail(String e, String password) async {
+    if (accounts[e] != password) throw GameException('البريد أو كلمة المرور غير صحيحة');
+    email = e;
+    player = const Player(name: 'لاعب محفوظ', level: 'intermediate');
+  }
+
+  @override
+  Future<void> signOut() async {
+    email = null;
+    player = null;
+  }
+
   @override
   Future<void> ensureSession() async {}
 

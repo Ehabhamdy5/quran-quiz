@@ -41,4 +41,24 @@ abstract class GameApi {
 
   /// رابط عرض صورة مرفوعة.
   String photoUrl(String path);
+
+  /// بريد الحساب الدائم، أو null ما دام اللاعب بحساب مجهول على هذا الجهاز فقط.
+  String? get accountEmail;
+
+  /// يحفظ مسيرة اللاعب الحالية في حساب دائم ببريد وكلمة مرور (المعرّف نفسه، فلا يضيع شيء).
+  Future<void> saveAccount(String email, String password);
+
+  /// يدخل بحساب محفوظ من جهاز آخر.
+  Future<void> signInWithEmail(String email, String password);
+
+  /// يخرج من الحساب المحفوظ؛ يبدأ الجهاز بعدها بحساب مجهول جديد.
+  Future<void> signOut();
+}
+
+/// تحقق مبدئي على الجهاز قبل الإرسال؛ يعيد رسالة الخطأ أو null.
+String? validateAccount(String email, String password) {
+  final e = email.trim();
+  if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]{2,}$').hasMatch(e)) return 'اكتب بريدًا إلكترونيًّا صحيحًا';
+  if (password.length < 8) return 'كلمة المرور من 8 أحرف على الأقل';
+  return null;
 }
