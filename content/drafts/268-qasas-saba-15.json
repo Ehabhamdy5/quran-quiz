@@ -1,0 +1,92 @@
+{
+  "request": {
+    "surah": 34,
+    "fromAyah": 15,
+    "toAyah": 19,
+    "categoryId": 3,
+    "difficulty": "intermediate",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿لقد كان لسبإ في مسكنهم آية جنتان عن يمين وشمال﴾. ما «سبأ»؟",
+      "options": [
+        "قبيلة",
+        "نبي",
+        "ملكة",
+        "جبل"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "أعطاهم الله جنتين وبلدة طيبة.",
+      "source": "mukhtasar_ar",
+      "surah": 34,
+      "ayah": 15,
+      "evidence": "لقد كان لقبيلة سبأ في مسكنهم"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿فأرسلنا عليهم سيل العرم﴾. ما الذي فعله سيل العرم بحسب المختصر؟",
+      "options": [
+        "سقى أرضهم فأخصبت",
+        "أغرق سفنهم",
+        "خرّب سدهم وأغرق مزارعهم",
+        "هدم قصر ملكهم فقط"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "كفر النعمة يبدلها نقمة.",
+      "source": "mukhtasar_ar",
+      "surah": 34,
+      "ayah": 16,
+      "evidence": "خرّب سدهم وأغرق مزارعهم"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿جنتين ذواتي أكل خمط﴾. ما «الخمط»؟",
+      "options": [
+        "العنب",
+        "الثمر المر",
+        "الشجر الكبير",
+        "العسل"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "بدّلت جنتاهم المثمرتان بثمر مرّ.",
+      "source": "mukhtasar_ar",
+      "surah": 34,
+      "ayah": 16,
+      "evidence": "بُسْتَانَين مُثْمرين بالثمر المر"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿فقالوا ربنا باعد بين أسفارنا﴾. لماذا طلبوا ذلك؟",
+      "options": [
+        "لأن القرى كانت مخيفة",
+        "للتجارة البعيدة",
+        "بطرًا للنعمة ليذوقوا تعب الأسفار",
+        "هربًا من عدو"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "البطر يجرّ زوال النعمة.",
+      "source": "mukhtasar_ar",
+      "surah": 34,
+      "ayah": 19,
+      "evidence": "حتى نذوق تعب الأسفار"
+    },
+    {
+      "type": "true_false",
+      "prompt": "قال تعالى: ﴿فجعلناهم أحاديث ومزقناهم كل ممزق﴾. صار أهل سبأ حديثًا يتحدث به من بعدهم.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "في قصتهم عبرة لكل صبار شكور.",
+      "source": "mukhtasar_ar",
+      "surah": 34,
+      "ayah": 19,
+      "evidence": "فصيّرناهم أحاديث يتحدث بها مَن بَعدَهم"
+    }
+  ]
+}

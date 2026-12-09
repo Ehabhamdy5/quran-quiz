@@ -1,0 +1,92 @@
+{
+  "request": {
+    "surah": 2,
+    "fromAyah": 259,
+    "toAyah": 259,
+    "categoryId": 3,
+    "difficulty": "advanced",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿أو كالذي مر على قرية وهي خاوية على عروشها﴾. ما معنى «خاوية على عروشها»؟",
+      "options": [
+        "سقطت سقوفها وتهدمت جدرانها",
+        "عامرة بأهلها",
+        "مليئة بالثمار",
+        "محاطة بالأسوار"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "قصة الرجل دليل حسّي على البعث.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 259,
+      "evidence": "سقطت سقوفها، وتهدمت جدرانها"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿فأماته الله مائة عام ثم بعثه﴾. كم ظن الرجل أنه لبث؟",
+      "options": [
+        "سنة",
+        "عشر سنين",
+        "يومًا أو بعض يوم",
+        "مائة عام"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "الإنسان لا يدرك مدة موته.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 259,
+      "evidence": "مكثت مدة يوم أو بعض يوم"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿فانظر إلى طعامك وشرابك لم يتسنه﴾. ما معنى «لم يتسنه»؟",
+      "options": [
+        "لم يُؤكل",
+        "لم يبرد",
+        "لم يتغير",
+        "لم ينقص"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "بقي الطعام مائة عام على حاله آية من الله.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 259,
+      "evidence": "فها هو ذا باقٍ على حاله لم يتغير"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿وانظر إلى العظام كيف ننشزها﴾. ما معنى «ننشزها»؟",
+      "options": [
+        "نكسرها",
+        "نرفعها ونضم بعضها إلى بعض",
+        "ندفنها",
+        "نحرقها"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "رأى إحياء حماره أمامه.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 259,
+      "evidence": "كيف نرفعها ونضم بعضها إلى بعض"
+    },
+    {
+      "type": "true_false",
+      "prompt": "قال تعالى: ﴿قال أعلم أن الله على كل شيء قدير﴾. اعترف الرجل بقدرة الله بعد أن تبين له الأمر.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "المعاينة تزيد اليقين.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 259,
+      "evidence": "فقال معترفًا بذلك: أعلم أن الله على كل شيء قدير"
+    }
+  ]
+}

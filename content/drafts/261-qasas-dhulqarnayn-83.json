@@ -1,0 +1,92 @@
+{
+  "request": {
+    "surah": 18,
+    "fromAyah": 83,
+    "toAyah": 87,
+    "categoryId": 3,
+    "difficulty": "intermediate",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿ويسألونك عن ذي القرنين﴾. من الذين سألوا النبي ﷺ عن ذي القرنين بحسب المختصر؟",
+      "options": [
+        "الصحابة",
+        "النصارى وحدهم",
+        "المشركون واليهود ممتحنين",
+        "أهل المدينة من الأنصار"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "قصّ الله الخبر جوابًا للسائلين ليكون عبرة.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 83,
+      "evidence": "المشركون واليهود مُمْتحِنين"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿وآتيناه من كل شيء سببا﴾. ما معنى «سببا» هنا؟",
+      "options": [
+        "حبلًا",
+        "جيشًا",
+        "طريقًا يتوصل به إلى مراده",
+        "كتابًا"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "الأخذ بالأسباب طريق الإنجاز.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 84,
+      "evidence": "طريقًا يتوصل به إلى مراده"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿فأتبع سببا﴾. إلى أي جهة اتجه ذو القرنين أولًا بحسب المختصر؟",
+      "options": [
+        "غربًا",
+        "شرقًا",
+        "شمالًا",
+        "جنوبًا"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "بدأ رحلته نحو المغرب.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 85,
+      "evidence": "فاتجه غربًا"
+    },
+    {
+      "type": "mcq",
+      "prompt": "قال تعالى: ﴿وجدها تغرب في عين حمئة﴾. ما معنى «حمئة»؟",
+      "options": [
+        "حارة ذات طين أسود",
+        "صافية",
+        "مالحة",
+        "باردة"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "رآها في مرأى العين كأنها تغرب في عين.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 86,
+      "evidence": "حارة ذات طين أسود"
+    },
+    {
+      "type": "true_false",
+      "prompt": "قال تعالى: ﴿قال أما من ظلم فسوف نعذبه﴾. قرر ذو القرنين معاقبة من أصر على الشرك بعد دعوته.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "عدل ذي القرنين: عقاب الظالم وإحسان المحسن.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 87,
+      "evidence": "أما من أشرك بالله وأصرّ على ذلك بعد دعوتنا له"
+    }
+  ]
+}

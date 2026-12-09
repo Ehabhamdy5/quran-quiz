@@ -1,0 +1,75 @@
+{
+  "request": {
+    "surah": 91,
+    "fromAyah": 1,
+    "toAyah": 5,
+    "categoryId": 2,
+    "difficulty": "beginner",
+    "count": 4
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «ضحاها» في قوله تعالى: ﴿والشمس وضحاها﴾؟",
+      "options": [
+        "وقت ارتفاعها بعد طلوعها",
+        "وقت غروبها",
+        "حرارتها",
+        "كسوفها"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "أقسم الله بالشمس ووقت ارتفاعها.",
+      "source": "mukhtasar_ar",
+      "surah": 91,
+      "ayah": 1,
+      "evidence": "وأقسم بوقت ارتفاعها بعد طلوعها من مشرقها"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «تلاها» في قوله تعالى: ﴿والقمر إذا تلاها﴾؟",
+      "options": [
+        "سبقها",
+        "حجبها",
+        "قرأها",
+        "تبعها"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "القمر يتبع الشمس في المنازل والنور.",
+      "source": "saadi",
+      "surah": 91,
+      "ayah": 2,
+      "evidence": "تبعها في المنازل والنور"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «جلاها» في قوله تعالى: ﴿والنهار إذا جلاها﴾؟",
+      "options": [
+        "أظلمها",
+        "أحرقها",
+        "أنهاها",
+        "كشف ما على وجه الأرض بضوئه"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "تعاقب الليل والنهار من آيات الله.",
+      "source": "mukhtasar_ar",
+      "surah": 91,
+      "ayah": 3,
+      "evidence": "إذا كشف ما على وجه الأرض بضوئه"
+    },
+    {
+      "type": "true_false",
+      "prompt": "معنى ﴿والليل إذا يغشاها﴾: إذا غطى وجه الأرض فصار مظلمًا.",
+      "options": [],
+      "correct_option": null,
+      "correct_bool": true,
+      "benefit": "الليل يغشى الأرض فيسكن الناس.",
+      "source": "mukhtasar_ar",
+      "surah": 91,
+      "ayah": 4,
+      "evidence": "وأقسم بالليل إذا يغشى وجه الأرض، فيصير مظلمًا"
+    }
+  ]
+}

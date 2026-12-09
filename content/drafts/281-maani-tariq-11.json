@@ -1,0 +1,97 @@
+{
+  "request": {
+    "surah": 86,
+    "fromAyah": 11,
+    "toAyah": 17,
+    "categoryId": 2,
+    "difficulty": "beginner",
+    "count": 5
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «ذات الرجع» في قوله تعالى: ﴿والسماء ذات الرجع﴾؟",
+      "options": [
+        "ذات المطر",
+        "ذات النجوم",
+        "ذات الأبواب",
+        "ذات السحاب الأبيض"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "سُمّي المطر رجعًا لأنه ينزل مرة بعد مرة.",
+      "source": "mukhtasar_ar",
+      "surah": 86,
+      "ayah": 11,
+      "evidence": "أقسم الله بالسماء ذات المطر"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «ذات الصدع» في قوله تعالى: ﴿والأرض ذات الصدع﴾؟",
+      "options": [
+        "التي تتشقق عن النبات",
+        "ذات الجبال",
+        "ذات الزلازل",
+        "ذات البحار"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "تنصدع الأرض للنبات بعد المطر.",
+      "source": "mukhtasar_ar",
+      "surah": 86,
+      "ayah": 12,
+      "evidence": "وأقسم بالأرض التي تتشقق عما فيها من النبات"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «لقول فصل» في قوله تعالى: ﴿إنه لقول فصل﴾؟",
+      "options": [
+        "مقسّم إلى فصول",
+        "يفصل بين الحق والباطل",
+        "قول مختصر",
+        "قول أخير"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "القرآن هو الفيصل بين الحق والباطل.",
+      "source": "mukhtasar_ar",
+      "surah": 86,
+      "ayah": 13,
+      "evidence": "لقول يفصل بين الحق والباطل"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «بالهزل» في قوله تعالى: ﴿وما هو بالهزل﴾؟",
+      "options": [
+        "اللعب والباطل",
+        "الضعف",
+        "الشعر",
+        "الحكايات القديمة"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "القرآن جدّ وحق.",
+      "source": "mukhtasar_ar",
+      "surah": 86,
+      "ayah": 14,
+      "evidence": "وليس باللعب والباطل"
+    },
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «رويدا» في قوله تعالى: ﴿فمهل الكافرين أمهلهم رويدا﴾؟",
+      "options": [
+        "طويلًا",
+        "فورًا",
+        "قليلًا",
+        "سرًّا"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "لا تستعجل عذابهم فسيعلمون عاقبة أمرهم.",
+      "source": "mukhtasar_ar",
+      "surah": 86,
+      "ayah": 17,
+      "evidence": "أمهلهم قليلًا"
+    }
+  ]
+}
