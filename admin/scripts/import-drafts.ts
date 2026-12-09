@@ -67,7 +67,11 @@ async function main() {
             console.log(`  موجود من قبل: ${row.prompt}${added ? ' (أُضيف الفيديو)' : ''}`);
             continue;
           }
-          const { data: saved, error } = await db.from('questions').insert({ ...row, author_id: authorId }).select('id').single();
+          const { data: saved, error } = await db
+            .from('questions')
+            .insert({ ...row, author_id: authorId })
+            .select('id')
+            .single();
           if (error) throw new Error(error.message);
           if (video) await attachVideo(db, saved.id, video);
           console.log(`  حُفظ: ${row.prompt}${video ? ' [فيديو]' : ''}`);
@@ -89,7 +93,7 @@ async function attachVideo(db: SupabaseClient, questionId: string, v: AnswerVide
   if (has && has.length > 0) return false;
   const { error } = await db
     .from('question_media')
-    .insert({ question_id: questionId, placement: 'answer', kind: 'video', url: v.url, alt_text: v.alt });
+    .insert({ question_id: questionId, placement: 'answer', kind: 'video', url: v.url, alt_text: v.alt, start_seconds: v.start ?? null });
   if (error) throw new Error(`تعذّر حفظ الفيديو: ${error.message}`);
   return true;
 }

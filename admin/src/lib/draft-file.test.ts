@@ -44,6 +44,14 @@ describe('answerVideosOf', () => {
     expect(v.get('سؤال')).toEqual({ url: 'https://www.youtube.com/watch?v=b7MEB7iOSfI', alt: 'الحلقة 1' });
   });
 
+  it('keeps an optional start second and rejects a bad one', () => {
+    const ok = answerVideosOf({ questions: [{ prompt: 'س', video: { url: 'https://youtu.be/b7MEB7iOSfI', alt: 'و', start: 10 } }] });
+    expect(ok.get('س')?.start).toBe(10);
+    expect(() =>
+      answerVideosOf({ questions: [{ prompt: 'س', video: { url: 'https://youtu.be/b7MEB7iOSfI', alt: 'و', start: -1 } }] }),
+    ).toThrow();
+  });
+
   it('rejects a bad link or a missing description', () => {
     expect(() => answerVideosOf({ questions: [{ prompt: 'س', video: { url: 'https://example.com/x', alt: 'و' } }] })).toThrow();
     expect(() => answerVideosOf({ questions: [{ prompt: 'س', video: { url: 'https://youtu.be/b7MEB7iOSfI', alt: ' ' } }] })).toThrow();
