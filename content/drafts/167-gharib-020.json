@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 55,
+    "fromAyah": 24,
+    "toAyah": 24,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «الأعلام» في قوله تعالى: ﴿وله الجوار المنشآت في البحر كالأعلام﴾؟",
+      "options": [
+        "الرايات",
+        "العلامات",
+        "النجوم",
+        "الجبال"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "السفن العظيمة كالجبال آية من آيات الله.",
+      "source": "saadi",
+      "surah": 55,
+      "ayah": 24,
+      "evidence": "كالأعلام، وهي الجبال العظيمة",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=N63ZKnHdEcw",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وله الجوار المنشآت في البحر كالأعلام﴾ — برنامج غريب القرآن، الحلقة 20"
+      }
+    }
+  ]
+}

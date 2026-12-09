@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 75,
+    "fromAyah": 24,
+    "toAyah": 24,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «باسرة» في قوله تعالى: ﴿ووجوه يومئذ باسرة﴾؟",
+      "options": [
+        "عابسة",
+        "مشرقة",
+        "مغبرّة",
+        "باكية"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "عبوس وجوه أهل الشقاء من خوفهم مما ينتظرهم.",
+      "source": "mukhtasar_ar",
+      "surah": 75,
+      "ayah": 24,
+      "evidence": "في ذلك اليوم عابسة",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=vREEv0mjxFI",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿ووجوه يومئذ باسرة﴾ — برنامج غريب القرآن، الحلقة 22"
+      }
+    }
+  ]
+}

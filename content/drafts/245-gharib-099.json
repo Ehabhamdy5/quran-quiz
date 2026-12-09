@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 91,
+    "fromAyah": 14,
+    "toAyah": 14,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «فدمدم» في قوله تعالى: ﴿فدمدم عليهم ربهم بذنبهم﴾؟",
+      "options": [
+        "رحمهم",
+        "أنذرهم",
+        "أمهلهم",
+        "أطبق عليهم العذاب ودمّر"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "رضا قوم ثمود بعقر الناقة جعلهم شركاء في الإثم.",
+      "source": "saadi",
+      "surah": 91,
+      "ayah": 14,
+      "evidence": "أي: دمَّر عليهم، وعمَّهم بعقابه",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=jgTXZvbYHcY",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿فدمدم عليهم ربهم﴾ — برنامج غريب القرآن، الحلقة 99"
+      }
+    }
+  ]
+}

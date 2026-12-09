@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 77,
+    "fromAyah": 33,
+    "toAyah": 33,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "شبّه الله شرر جهنم بقوله: ﴿كأنه جمالة صفر﴾. ما المقصود بالصفر هنا؟",
+      "options": [
+        "الصغيرة الحجم",
+        "الخالية الفارغة",
+        "السود التي تضرب إلى صفرة",
+        "الذهبية اللامعة"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "النار مظلمة سوداء كريهة المنظر، نسأل الله العافية منها.",
+      "source": "saadi",
+      "surah": 77,
+      "ayah": 33,
+      "evidence": "وهي السود التي تضرِب إلى لونٍ فيه صفرة",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=DkWA_kA0ilA",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿جمالت صفر﴾ — برنامج غريب القرآن، الحلقة 17"
+      }
+    }
+  ]
+}

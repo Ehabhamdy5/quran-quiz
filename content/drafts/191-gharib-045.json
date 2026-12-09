@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 22,
+    "fromAyah": 15,
+    "toAyah": 15,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «بسبب» في قوله تعالى: ﴿فليمدد بسبب إلى السماء﴾؟",
+      "options": [
+        "بحبل",
+        "بسُلّم",
+        "بعلة",
+        "بدعاء"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "الله ناصر نبيه، شاء المعاند أم أبى.",
+      "source": "mukhtasar_ar",
+      "surah": 22,
+      "ayah": 15,
+      "evidence": "فليمدد بحبل إلى سقف بيته",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=gf4o7CrmlXk",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿فليمدد بسبب إلى السماء﴾ — برنامج غريب القرآن، الحلقة 45"
+      }
+    }
+  ]
+}

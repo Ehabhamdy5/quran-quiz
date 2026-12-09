@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 78,
+    "fromAyah": 34,
+    "toAyah": 34,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «دهاقا» في قوله تعالى: ﴿وكأسا دهاقا﴾؟",
+      "options": [
+        "فارغة",
+        "صغيرة",
+        "من فضة",
+        "مملوءة"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "نعيم أهل الجنة كامل لا نقص فيه.",
+      "source": "saadi",
+      "surah": 78,
+      "ayah": 34,
+      "evidence": "أي: مملوءة من رحيقٍ",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=bnNG9D3hZSo",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وكأسا دهاقا﴾ — برنامج غريب القرآن، الحلقة 18"
+      }
+    }
+  ]
+}

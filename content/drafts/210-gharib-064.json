@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 3,
+    "fromAyah": 153,
+    "toAyah": 153,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿ولا تلوون على أحد﴾ في وصف المنهزمين يوم أحد؟",
+      "options": [
+        "لا تخافون أحدًا",
+        "لا تقتلون أحدًا",
+        "لا ينظر أحد منكم لأحد",
+        "لا تسألون أحدًا"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "عاتب الله المؤمنين على الفرار، ثم عفا عنهم.",
+      "source": "mukhtasar_ar",
+      "surah": 3,
+      "ayah": 153,
+      "evidence": "ولا ينظر أحد منكم لأحد",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=EJi-DjPS0pE",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿تصعدون ولا تلوون﴾ — برنامج غريب القرآن، الحلقة 64"
+      }
+    }
+  ]
+}

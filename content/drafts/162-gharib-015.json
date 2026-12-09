@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 76,
+    "fromAyah": 20,
+    "toAyah": 20,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «ثم» في قوله تعالى: ﴿وإذا رأيت ثم رأيت نعيما وملكا كبيرا﴾؟",
+      "options": [
+        "بعد ذلك",
+        "مرة أخرى",
+        "يوم القيامة",
+        "هناك؛ أي في الجنة"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "«ثَمّ» بفتح الثاء ظرف مكان بمعنى هناك، وليست حرف عطف.",
+      "source": "saadi",
+      "surah": 76,
+      "ayah": 20,
+      "evidence": "أي: رمقتَ ما أهل الجنة عليه",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=lMFS_5TsB6s",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وإذا رأيت ثم رأيت﴾ — برنامج غريب القرآن، الحلقة 15"
+      }
+    }
+  ]
+}

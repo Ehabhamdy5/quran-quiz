@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 54,
+    "fromAyah": 13,
+    "toAyah": 13,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «دسر» في قوله تعالى: ﴿وحملناه على ذات ألواح ودسر﴾؟",
+      "options": [
+        "المسامير",
+        "الحبال",
+        "الأشرعة",
+        "المجاديف"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "نجّى الله نوحًا بسفينة صنعها بأمره.",
+      "source": "saadi",
+      "surah": 54,
+      "ayah": 13,
+      "evidence": "أي: المسامير التي قد سُمِرَتْ بها ألواحُها",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=x7HbB1NHelw",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿ذات ألواح ودسر﴾ — برنامج غريب القرآن، الحلقة 13"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 4,
+    "fromAyah": 85,
+    "toAyah": 85,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "في قوله تعالى: ﴿ومن يشفع شفاعة سيئة يكن له كفل منها﴾، ما المقصود بـ«الكفل»؟",
+      "options": [
+        "ضمان المال",
+        "حظ من الإثم",
+        "أجر مضاعف",
+        "عقوبة في الدنيا فقط"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "من كان سببًا في خير ناله منه نصيب، ومن كان سببًا في شر ناله منه حظ.",
+      "source": "mukhtasar_ar",
+      "surah": 4,
+      "ayah": 85,
+      "evidence": "ومن يسعَ لجلب الشر للغير؛ يكن له حظ من الإثم",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=W8ox3fSdjNQ",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿نصيب وكفل﴾ — برنامج غريب القرآن، الحلقة 53"
+      }
+    }
+  ]
+}

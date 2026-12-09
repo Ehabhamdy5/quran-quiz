@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 37,
+    "fromAyah": 142,
+    "toAyah": 142,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «مليم» في قوله تعالى عن يونس: ﴿فالتقمه الحوت وهو مليم﴾؟",
+      "options": [
+        "مريض",
+        "نائم",
+        "آتٍ بما يُلام عليه",
+        "حزين"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "لام نفسه وتاب، فنجّاه الله.",
+      "source": "mukhtasar_ar",
+      "surah": 37,
+      "ayah": 142,
+      "evidence": "وهو آت بما يُلام عليه",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=MNimH1hJUew",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وهو مليم﴾ — برنامج غريب القرآن، الحلقة 33"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 111,
+    "fromAyah": 5,
+    "toAyah": 5,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «مسد» في قوله تعالى: ﴿في جيدها حبل من مسد﴾؟",
+      "options": [
+        "حديد",
+        "ليف",
+        "جلد",
+        "صوف"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "جزاء امرأة أبي لهب من جنس عملها.",
+      "source": "saadi",
+      "surah": 111,
+      "ayah": 5,
+      "evidence": "{من مسدٍ}؛ أي: من ليف",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=LbI1Zv8Uuv8",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿حبل من مسد﴾ — برنامج غريب القرآن، الحلقة 5"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 18,
+    "fromAyah": 8,
+    "toAyah": 8,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿صعيدا جرزا﴾؟",
+      "options": [
+        "أرضًا خضراء",
+        "ترابًا خاليًا من النبات",
+        "جبالًا عالية",
+        "ماءً غزيرًا"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "زينة الأرض زائلة، فلا يغتر بها العاقل.",
+      "source": "mukhtasar_ar",
+      "surah": 18,
+      "ayah": 8,
+      "evidence": "ترابًا خاليًا من النبات",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=wMKiP_mV4tk",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿صعيدا جرزا﴾ — برنامج غريب القرآن، الحلقة 85"
+      }
+    }
+  ]
+}

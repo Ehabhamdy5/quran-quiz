@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 11,
+    "fromAyah": 82,
+    "toAyah": 82,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿سجيل منضود﴾؟",
+      "options": [
+        "نار محرقة",
+        "ريح شديدة",
+        "صخر من جبل",
+        "طين متصلب مصفوف بعضه فوق بعض"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "عاقب الله قوم لوط بحجارة متتابعة، وقلب ديارهم.",
+      "source": "mukhtasar_ar",
+      "surah": 11,
+      "ayah": 82,
+      "evidence": "حجارة من طين متصلب مصفوف",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=sm9PNcXArag",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿سجيل منضود﴾ — برنامج غريب القرآن، الحلقة 42"
+      }
+    }
+  ]
+}

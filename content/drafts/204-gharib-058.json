@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 89,
+    "fromAyah": 7,
+    "toAyah": 7,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "من «إرم» في قوله تعالى: ﴿إرم ذات العماد﴾؟",
+      "options": [
+        "قبيلة عاد المنسوبة إلى جدها إرم",
+        "مدينة ثمود",
+        "قوم شعيب",
+        "قوم فرعون"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "لم تنفع عادًا قوتها وطولها لما كذبت هودًا.",
+      "source": "mukhtasar_ar",
+      "surah": 89,
+      "ayah": 7,
+      "evidence": "قبيلة عاد المنسوبة إلى جدها إرم",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=WlX6gJ-lh7A",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿إرم ذات العماد﴾ — برنامج غريب القرآن، الحلقة 58"
+      }
+    }
+  ]
+}

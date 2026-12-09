@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 9,
+    "fromAyah": 8,
+    "toAyah": 8,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «ذمة» في قوله تعالى: ﴿لا يرقبوا فيكم إلا ولا ذمة﴾؟",
+      "options": [
+        "العهد",
+        "المال",
+        "الجوار",
+        "الدين"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "لا يراعي هؤلاء المشركون فيكم قرابة ولا عهدًا إن ظفروا بكم.",
+      "source": "mukhtasar_ar",
+      "surah": 9,
+      "ayah": 8,
+      "evidence": "لا يراعوا فيكم الله ولا قرابة، ولا عهدًا",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=UPTcV9V98yc",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿إلا ولا ذمة﴾ — برنامج غريب القرآن، الحلقة 49"
+      }
+    }
+  ]
+}

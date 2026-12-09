@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 70,
+    "fromAyah": 36,
+    "toAyah": 36,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «مهطعين» في قوله تعالى: ﴿فمال الذين كفروا قبلك مهطعين﴾؟",
+      "options": [
+        "مسرعين",
+        "خاشعين",
+        "متفرقين",
+        "ساكتين"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "أسرعوا حول النبي ﷺ لا إلى الإيمان، بل إلى التكذيب.",
+      "source": "saadi",
+      "surah": 70,
+      "ayah": 36,
+      "evidence": "مُهْطِعينَ}؛ أي: مسرعين",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=YfhOzfWnp_M",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿مهطعين عزين﴾ — برنامج غريب القرآن، الحلقة 29"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 76,
+    "fromAyah": 2,
+    "toAyah": 2,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «أمشاج» في قوله تعالى: ﴿من نطفة أمشاج﴾؟",
+      "options": [
+        "قليلة ضعيفة",
+        "خليطة بين ماء الرجل وماء المرأة",
+        "متتابعة في أطوار",
+        "صافية نقية"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "تذكير الإنسان بأصل خلقه يدعوه إلى التواضع.",
+      "source": "mukhtasar_ar",
+      "surah": 76,
+      "ayah": 2,
+      "evidence": "من نطفة خليطة بين ماء الرجل وماء المرأة",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=aEczqy0hlCE",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿نطفة أمشاج﴾ — برنامج غريب القرآن، الحلقة 3"
+      }
+    }
+  ]
+}

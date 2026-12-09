@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 5,
+    "fromAyah": 3,
+    "toAyah": 3,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «مخمصة» في قوله تعالى: ﴿فمن اضطر في مخمصة غير متجانف لإثم﴾؟",
+      "options": [
+        "مجاعة",
+        "مرض",
+        "سفر",
+        "خوف"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "الضرورة تبيح المحظور بقدرها، من غير ميل إلى الإثم.",
+      "source": "mukhtasar_ar",
+      "surah": 5,
+      "ayah": 3,
+      "evidence": "فمن أُلْجِئَ بسبب مجاعة إلى الأكل من الميتة",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=sgHV4s9On0s",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿فمن اضطر في مخمصة﴾ — برنامج غريب القرآن، الحلقة 82"
+      }
+    }
+  ]
+}

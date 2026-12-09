@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 76,
+    "fromAyah": 28,
+    "toAyah": 28,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿وشددنا أسرهم﴾؟",
+      "options": [
+        "قيّدناهم بالأغلال",
+        "أحكمنا خِلقتهم وقوّينا مفاصلهم",
+        "أسرناهم في الحرب",
+        "جمعنا شملهم"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "الذي أحكم خلق الإنسان قادر على إعادته.",
+      "source": "saadi",
+      "surah": 76,
+      "ayah": 28,
+      "evidence": "أي: أحكمنا خِلْقَتَهم بالأعصاب والعروق",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=qbudh3WcFOM",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وشددنا أسرهم﴾ — برنامج غريب القرآن، الحلقة 30"
+      }
+    }
+  ]
+}

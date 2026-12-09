@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 19,
+    "fromAyah": 34,
+    "toAyah": 34,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «يمترون» في قوله تعالى: ﴿قول الحق الذي فيه يمترون﴾؟",
+      "options": [
+        "يؤمنون",
+        "يتعجبون",
+        "يتنازعون على الملك",
+        "يشكّون"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "الحق في عيسى ما أخبر الله به: عبد الله ورسوله.",
+      "source": "mukhtasar_ar",
+      "surah": 19,
+      "ayah": 34,
+      "evidence": "الذين يشكّون في أمره ويختلفون",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=6bb673TCcJ8",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿يمترون﴾ — برنامج غريب القرآن، الحلقة 87"
+      }
+    }
+  ]
+}

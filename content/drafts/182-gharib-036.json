@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 6,
+    "fromAyah": 70,
+    "toAyah": 70,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿أبسلوا بما كسبوا﴾؟",
+      "options": [
+        "نجوا بأعمالهم",
+        "أُسلموا إلى الهلاك بسبب ما كسبوا",
+        "فرحوا بما كسبوا",
+        "ندموا على ما فعلوا"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "المعاصي تُسلم صاحبها إلى الهلاك إن لم يتب.",
+      "source": "mukhtasar_ar",
+      "surah": 6,
+      "ayah": 70,
+      "evidence": "أولئك الذين أُسْلِمُوا إلى هلاك أنفسهم",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=NmXB98k_EI0",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿أبسلوا بما كسبوا﴾ — برنامج غريب القرآن، الحلقة 36"
+      }
+    }
+  ]
+}

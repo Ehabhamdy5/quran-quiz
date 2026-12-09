@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 58,
+    "fromAyah": 11,
+    "toAyah": 11,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿انشزوا فانشزوا﴾؟",
+      "options": [
+        "ارتفعوا من المجلس فارتفعوا",
+        "اجلسوا فاجلسوا",
+        "تفرقوا في الأرض",
+        "اسكتوا فاسكتوا"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "من أدب المجالس الامتثال إذا طُلب القيام لأهل الفضل.",
+      "source": "mukhtasar_ar",
+      "surah": 58,
+      "ayah": 11,
+      "evidence": "وإذا قيل لكم: ارتفعوا من بعض المجالس",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=nJm4iBvur80",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿انشزوا فانشزوا﴾ — برنامج غريب القرآن، الحلقة 57"
+      }
+    }
+  ]
+}

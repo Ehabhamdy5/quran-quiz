@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 106,
+    "fromAyah": 1,
+    "toAyah": 1,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «إيلاف» في قوله تعالى: ﴿لإيلاف قريش﴾؟",
+      "options": [
+        "تجارة قريش",
+        "حرب قريش",
+        "عادة قريش وإلفهم",
+        "كثرة قريش"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "أمر الله قريشًا أن يشكروا نعمة الأمن والرزق بعبادته.",
+      "source": "mukhtasar_ar",
+      "surah": 106,
+      "ayah": 1,
+      "evidence": "لأجل عادة قريش وإلْفِهم",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=JaZWLPw1K1Y",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿لإيلاف قريش﴾ — برنامج غريب القرآن، الحلقة 37"
+      }
+    }
+  ]
+}

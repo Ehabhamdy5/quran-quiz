@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 90,
+    "fromAyah": 10,
+    "toAyah": 10,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما المقصود بـ«النجدين» في قوله تعالى: ﴿وهديناه النجدين﴾؟",
+      "options": [
+        "الثديان",
+        "الجبلان",
+        "العينان",
+        "طريقا الخير والشر"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "بيّن الله للإنسان طريق الهدى وطريق الضلال، فهو مسؤول عن اختياره.",
+      "source": "saadi",
+      "surah": 90,
+      "ayah": 10,
+      "evidence": "أي: طريقي الخير والشرِّ",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=6AeVJtZD4YA",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وهديناه النجدين﴾ — برنامج غريب القرآن، الحلقة 19"
+      }
+    }
+  ]
+}

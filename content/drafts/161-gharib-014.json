@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 53,
+    "fromAyah": 48,
+    "toAyah": 48,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «أقنى» في قوله تعالى: ﴿وأنه هو أغنى وأقنى﴾؟",
+      "options": [
+        "أفقر من شاء",
+        "أرضى عباده",
+        "أعطى من المال ما يُقتنى ويُدّخر",
+        "أطعم وسقى"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "المال كله من الله، فهو المغني والمقني.",
+      "source": "mukhtasar_ar",
+      "surah": 53,
+      "ayah": 48,
+      "evidence": "ما يتخذه الناس قنية يقتنونه",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=mtjzT85w4DM",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿أغنى وأقنى﴾ — برنامج غريب القرآن، الحلقة 14"
+      }
+    }
+  ]
+}

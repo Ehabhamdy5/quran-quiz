@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 38,
+    "fromAyah": 44,
+    "toAyah": 44,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «ضغثا» في قوله تعالى لأيوب: ﴿وخذ بيدك ضغثا فاضرب به﴾؟",
+      "options": [
+        "عصا غليظة",
+        "سوط من جلد",
+        "حبل",
+        "حزمة شماريخ"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "جعل الله لأيوب مخرجًا يبرّ به قسمه رحمةً بزوجته.",
+      "source": "saadi",
+      "surah": 38,
+      "ayah": 44,
+      "evidence": "أي: حزمة شماريخ",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=feRa5J5YRZs",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وخذ بيدك ضغثا﴾ — برنامج غريب القرآن، الحلقة 47"
+      }
+    }
+  ]
+}

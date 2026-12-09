@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 94,
+    "fromAyah": 3,
+    "toAyah": 3,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿الذي أنقض ظهرك﴾؟",
+      "options": [
+        "قوّى ظهرك",
+        "حمى ظهرك",
+        "أراح ظهرك",
+        "أثقل ظهرك حتى كاد يكسره"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "وضع الله عن نبيه ﷺ ما أثقله، وشرح له صدره.",
+      "source": "mukhtasar_ar",
+      "surah": 94,
+      "ayah": 3,
+      "evidence": "الذي أتعبك حتى كاد أن يكسر ظهرك",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=yuWxtBMaWpE",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿الذي أنقض ظهرك﴾ — برنامج غريب القرآن، الحلقة 90"
+      }
+    }
+  ]
+}

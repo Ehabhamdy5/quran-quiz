@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 101,
+    "fromAyah": 5,
+    "toAyah": 5,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «العهن» في قوله تعالى: ﴿وتكون الجبال كالعهن المنفوش﴾؟",
+      "options": [
+        "القطن",
+        "الرمل",
+        "الصوف",
+        "الغبار"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "تصير الجبال يوم القيامة كالصوف المنفوش في خفتها.",
+      "source": "mukhtasar_ar",
+      "surah": 101,
+      "ayah": 5,
+      "evidence": "وتكون الجبال مثل الصوف المَنْدُوف",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=NRXfL3YIwHU",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿كالعهن المنفوش﴾ — برنامج غريب القرآن، الحلقة 25"
+      }
+    }
+  ]
+}

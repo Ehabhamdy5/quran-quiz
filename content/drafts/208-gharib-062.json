@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 4,
+    "fromAyah": 88,
+    "toAyah": 88,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «أركسهم» في قوله تعالى: ﴿والله أركسهم بما كسبوا﴾؟",
+      "options": [
+        "ردّهم إلى الكفر والضلال",
+        "أهلكهم",
+        "أخرجهم من ديارهم",
+        "هداهم"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "أعمال العبد السيئة سبب لانتكاسه.",
+      "source": "mukhtasar_ar",
+      "surah": 4,
+      "ayah": 88,
+      "evidence": "والله ردهم إلى الكفر والضلال بسبب أعمالهم",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=zqmVlZbwpU0",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿أركسهم﴾ — برنامج غريب القرآن، الحلقة 62"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 75,
+    "fromAyah": 25,
+    "toAyah": 25,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «فاقرة» في قوله تعالى: ﴿تظن أن يفعل بها فاقرة﴾؟",
+      "options": [
+        "فقر شديد",
+        "فرقة",
+        "مغفرة",
+        "عقوبة شديدة"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "من آثر العاجلة على الآخرة لقي العقوبة الشديدة.",
+      "source": "saadi",
+      "surah": 75,
+      "ayah": 25,
+      "evidence": "أي: عقوبةٌ شديدةٌ وعذابٌ أليمٌ",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=stXuE-tlCGI",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿تظن أن يفعل بها فاقرة﴾ — برنامج غريب القرآن، الحلقة 23"
+      }
+    }
+  ]
+}

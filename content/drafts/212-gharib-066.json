@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 8,
+    "fromAyah": 67,
+    "toAyah": 67,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿حتى يثخن في الأرض﴾؟",
+      "options": [
+        "حتى يملك الأرض",
+        "حتى يسافر في الأرض",
+        "حتى تهدأ الحرب",
+        "حتى يُكثر القتل في الكفار المقاتلين"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "إضعاف شوكة المعتدين مقدَّم على أخذ الفداء في أول الأمر.",
+      "source": "mukhtasar_ar",
+      "surah": 8,
+      "ayah": 67,
+      "evidence": "حتى يُكْثِر القتل فيهم",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=phdzGH2XcbU",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿يثخن في الأرض﴾ — برنامج غريب القرآن، الحلقة 66"
+      }
+    }
+  ]
+}

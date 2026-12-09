@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 69,
+    "fromAyah": 46,
+    "toAyah": 46,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما «الوتين» في قوله تعالى: ﴿ثم لقطعنا منه الوتين﴾؟",
+      "options": [
+        "عرق متصل بالقلب",
+        "حبل الوريد في العنق",
+        "عظم الظهر",
+        "اللسان"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "لو تقوّل النبي ﷺ على الله لعاجله بالهلاك، وهو منزّه عن ذلك.",
+      "source": "saadi",
+      "surah": 69,
+      "ayah": 46,
+      "evidence": "وهو عرقٌ متصلٌ بالقلب",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=mSglZMDA3gI",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿الوتين﴾ — برنامج غريب القرآن، الحلقة 73"
+      }
+    }
+  ]
+}

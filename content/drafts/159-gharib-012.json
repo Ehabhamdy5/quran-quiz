@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 56,
+    "fromAyah": 5,
+    "toAyah": 5,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿وبست الجبال بسا﴾؟",
+      "options": [
+        "ثبتت الجبال",
+        "سارت الجبال",
+        "فُتّتت الجبال تفتيتًا",
+        "ارتفعت الجبال"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "تتفتت الجبال الصلبة يوم القيامة، فكيف بغيرها؟",
+      "source": "mukhtasar_ar",
+      "surah": 56,
+      "ayah": 5,
+      "evidence": "وفُتِّتت الجبال تفتيتًا",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=OBcZwqeJCeA",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وبست الجبال بسا﴾ — برنامج غريب القرآن، الحلقة 12"
+      }
+    }
+  ]
+}

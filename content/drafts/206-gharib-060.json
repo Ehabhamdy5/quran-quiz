@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 7,
+    "fromAyah": 40,
+    "toAyah": 40,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿سم الخياط﴾؟",
+      "options": [
+        "خيط الثوب",
+        "سمّ قاتل",
+        "طريق ضيق",
+        "ثقب الإبرة"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "تعليق دخولهم الجنة على المستحيل دليل على أنهم لا يدخلونها أبدًا.",
+      "source": "mukhtasar_ar",
+      "surah": 7,
+      "ayah": 40,
+      "evidence": "في ثقب الإبرة",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=bNVTG7GoUMw",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿سم الخياط﴾ — برنامج غريب القرآن، الحلقة 60"
+      }
+    }
+  ]
+}

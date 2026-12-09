@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 70,
+    "fromAyah": 16,
+    "toAyah": 16,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما المقصود بـ«الشوى» في قوله تعالى: ﴿نزاعة للشوى﴾؟",
+      "options": [
+        "العظام",
+        "جلدة الرأس",
+        "القلوب",
+        "الأقدام"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "شدة حر النار تنزع جلدة الرأس.",
+      "source": "mukhtasar_ar",
+      "surah": 70,
+      "ayah": 16,
+      "evidence": "تفصل جلدة الرأس فصلًا شديدًا",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=tiJIu5x23Dw",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿نزاعة للشوى﴾ — برنامج غريب القرآن، الحلقة 10"
+      }
+    }
+  ]
+}

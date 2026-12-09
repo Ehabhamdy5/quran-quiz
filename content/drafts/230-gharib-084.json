@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 7,
+    "fromAyah": 22,
+    "toAyah": 22,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «يخصفان» في قوله تعالى: ﴿وطفقا يخصفان عليهما من ورق الجنة﴾؟",
+      "options": [
+        "يأكلان",
+        "يجمعان",
+        "يقطعان",
+        "يلزقان ويلصقان"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "ستر العورة من الفطرة التي فطر الله عليها الإنسان.",
+      "source": "mukhtasar_ar",
+      "surah": 7,
+      "ayah": 22,
+      "evidence": "فأخذا يُلْزِقان عليهما من ورق الجنة",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=Wa-suQN0MHs",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وطفقا يخصفان﴾ — برنامج غريب القرآن، الحلقة 84"
+      }
+    }
+  ]
+}

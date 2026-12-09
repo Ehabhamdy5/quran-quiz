@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 2,
+    "fromAyah": 187,
+    "toAyah": 187,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿تختانون أنفسكم﴾ في آية الصيام؟",
+      "options": [
+        "تُتعبون أنفسكم بالصيام",
+        "تختارون لأنفسكم",
+        "تخونون أنفسكم بفعل ما نُهيتم عنه",
+        "تحرمون أنفسكم من الطعام"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "من رحمة الله بالأمة أن خفف عنها وتاب عليها.",
+      "source": "mukhtasar_ar",
+      "surah": 2,
+      "ayah": 187,
+      "evidence": "كنتم تخونون أنفسكم بفعل ما نهاكم عنه",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=oItpJiton84",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿تختانون أنفسكم﴾ — برنامج غريب القرآن، الحلقة 55"
+      }
+    }
+  ]
+}

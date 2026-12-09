@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 16,
+    "fromAyah": 48,
+    "toAyah": 48,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «داخرون» في قوله تعالى: ﴿سجدا لله وهم داخرون﴾؟",
+      "options": [
+        "مسرعون",
+        "مستكبرون",
+        "ذليلون خاضعون",
+        "غافلون"
+      ],
+      "correct_option": 2,
+      "correct_bool": null,
+      "benefit": "كل المخلوقات خاضعة لله تحت قهره وتدبيره.",
+      "source": "saadi",
+      "surah": 16,
+      "ayah": 48,
+      "evidence": "أي: ذليلون تحت التسخير والتدبير والقهر",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=Yh9ekFRRaU8",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿سجدا لله وهم داخرون﴾ — برنامج غريب القرآن، الحلقة 81"
+      }
+    }
+  ]
+}

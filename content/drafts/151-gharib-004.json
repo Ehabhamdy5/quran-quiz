@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 113,
+    "fromAyah": 3,
+    "toAyah": 3,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما المقصود بـ﴿غاسق إذا وقب﴾؟",
+      "options": [
+        "الشمس إذا غربت",
+        "الليل حين يغشى الناس",
+        "القمر إذا خسف",
+        "البرق إذا لمع"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "يكثر في الليل انتشار المؤذيات، فشُرعت الاستعاذة من شره.",
+      "source": "saadi",
+      "surah": 113,
+      "ayah": 3,
+      "evidence": "من شرِّ ما يكون في الليل حين يغشى النّاسَ",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=FqqopePrNYE",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿غاسق إذا وقب﴾ — برنامج غريب القرآن، الحلقة 4"
+      }
+    }
+  ]
+}

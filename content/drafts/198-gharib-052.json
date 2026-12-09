@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 88,
+    "fromAyah": 5,
+    "toAyah": 5,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «آنية» في قوله تعالى: ﴿تسقى من عين آنية﴾؟",
+      "options": [
+        "صافية عذبة",
+        "شديدة الحرارة",
+        "قريبة",
+        "أوانٍ وأكواب"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "شراب أهل النار من عين بلغت غاية الحرارة.",
+      "source": "mukhtasar_ar",
+      "surah": 88,
+      "ayah": 5,
+      "evidence": "تُسْقى من عين شديدة حرارة الماء",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=fBbo0TV-8gg",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿تسقى من عين آنية﴾ — برنامج غريب القرآن، الحلقة 52"
+      }
+    }
+  ]
+}

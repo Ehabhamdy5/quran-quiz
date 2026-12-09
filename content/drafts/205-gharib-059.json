@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 24,
+    "fromAyah": 40,
+    "toAyah": 40,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «لجي» في قوله تعالى: ﴿أو كظلمات في بحر لجي﴾؟",
+      "options": [
+        "هادئ",
+        "عميق بعيد القعر",
+        "مالح",
+        "صغير"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "أعمال الكافر ظلمات بعضها فوق بعض.",
+      "source": "saadi",
+      "surah": 24,
+      "ayah": 40,
+      "evidence": "بعيدٍ قعرُهُ طويل مداهُ",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=yjYPtPsAI8M",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿بحر لجي﴾ — برنامج غريب القرآن، الحلقة 59"
+      }
+    }
+  ]
+}

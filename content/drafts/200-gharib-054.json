@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 9,
+    "fromAyah": 30,
+    "toAyah": 30,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «يضاهئون» في قوله تعالى: ﴿يضاهئون قول الذين كفروا من قبل﴾؟",
+      "options": [
+        "يخالفون",
+        "يكتمون",
+        "يكتبون",
+        "يشابهون"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "قول اليهود والنصارى في نسبة الولد إلى الله يشابه قول المشركين قبلهم.",
+      "source": "mukhtasar_ar",
+      "surah": 9,
+      "ayah": 30,
+      "evidence": "وهم يشابهون في هذا القول قول المشركين",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=QwU2MnFAx2U",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿يضاهئون﴾ — برنامج غريب القرآن، الحلقة 54"
+      }
+    }
+  ]
+}

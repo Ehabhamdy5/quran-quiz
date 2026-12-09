@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 6,
+    "fromAyah": 116,
+    "toAyah": 116,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى «يخرصون» في قوله تعالى: ﴿إن يتبعون إلا الظن وإن هم إلا يخرصون﴾؟",
+      "options": [
+        "يكذبون",
+        "يعلمون",
+        "يصدقون",
+        "يحرثون"
+      ],
+      "correct_option": 0,
+      "correct_bool": null,
+      "benefit": "الحق لا يُعرف بالكثرة، بل بالدليل.",
+      "source": "mukhtasar_ar",
+      "surah": 6,
+      "ayah": 116,
+      "evidence": "تقربهم إلى الله زُلْفَى، وهم يكذبون",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=_nGLjK_FGgU",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿يخرصون﴾ — برنامج غريب القرآن، الحلقة 91"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 34,
+    "fromAyah": 13,
+    "toAyah": 13,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ما معنى ﴿وجفان كالجواب﴾ فيما عملته الجن لسليمان؟",
+      "options": [
+        "سيوف لامعة",
+        "قصاع كبيرة مثل حياض الماء",
+        "بيوت عالية",
+        "سفن عظيمة"
+      ],
+      "correct_option": 1,
+      "correct_bool": null,
+      "benefit": "سخّر الله لسليمان الجن تعمل له ما يشاء، وأمر آل داود بالشكر.",
+      "source": "mukhtasar_ar",
+      "surah": 34,
+      "ayah": 13,
+      "evidence": "قصاع مثل حياض الماء الكبيرة",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=tzbWo9A-Cn4",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿وجفان كالجواب﴾ — برنامج غريب القرآن، الحلقة 34"
+      }
+    }
+  ]
+}

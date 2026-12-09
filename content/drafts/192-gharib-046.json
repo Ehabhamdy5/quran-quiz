@@ -1,0 +1,33 @@
+{
+  "request": {
+    "surah": 11,
+    "fromAyah": 78,
+    "toAyah": 78,
+    "categoryId": 8,
+    "difficulty": "beginner",
+    "count": 1
+  },
+  "questions": [
+    {
+      "type": "mcq",
+      "prompt": "ماذا أراد لوط بقوله: ﴿هؤلاء بناتي هن أطهر لكم﴾؟",
+      "options": [
+        "بناته من صلبه يعرضهن للفاحشة",
+        "ضيوفه من الملائكة",
+        "بنات الملك",
+        "نساء قومه، يتزوجونهن بدل الفاحشة"
+      ],
+      "correct_option": 3,
+      "correct_bool": null,
+      "benefit": "النبي كالأب لقومه، ونساء الأمة بمنزلة بناته.",
+      "source": "mukhtasar_ar",
+      "surah": 11,
+      "ayah": 78,
+      "evidence": "هؤلاء بناتي من جملة نسائكم فتزوجوهن",
+      "video": {
+        "url": "https://www.youtube.com/watch?v=2BFT5WaZ0WQ",
+        "alt": "د. عبدالرحمن بن معاضة الشهري يشرح ﴿هؤلاء بناتي هن أطهر لكم﴾ — برنامج غريب القرآن، الحلقة 46"
+      }
+    }
+  ]
+}
