@@ -13,7 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:quran_quiz/data/models.dart';
 import 'package:quran_quiz/ui/home_screen.dart';
 import 'package:quran_quiz/ui/leaderboard_screen.dart';
-import 'package:quran_quiz/ui/ornaments.dart';
+import 'package:quran_quiz/ui/round_chrome.dart';
 import 'package:quran_quiz/ui/round_screen.dart';
 
 import 'fake_api.dart';
@@ -121,11 +121,11 @@ void main() {
     await tester.pumpWidget(wrap(RoundScreen(api: api, categoryId: 1)));
     await tester.pump();
     await tester.pump();
-    expect(find.byType(TimerRing), findsOneWidget);
-    expect(find.text('20'), findsOneWidget);
+    expect(find.byType(TimerPanel), findsOneWidget);
+    expect(find.text('00:20'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 10));
-    expect(find.text('10'), findsOneWidget);
+    expect(find.text('00:10'), findsOneWidget);
     await tester.pump(const Duration(seconds: 11));
     await tester.pump();
     expect(api.answers, [null]);
@@ -171,7 +171,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(find.text('ما معنى «الصمد» في قوله تعالى؟'), findsOneWidget);
+    expect(find.text('ما معنى «الصمد» في قوله تعالى: ﴿الله الصمد﴾؟'), findsOneWidget);
     expect(find.text('الخالق'), findsOneWidget);
     expect(find.bySemanticsLabel('السيد الذي تصمد إليه الخلائق، الإجابة الصحيحة'), findsOneWidget);
     expect(find.bySemanticsLabel('الخالق، اختيارك غير صحيح'), findsOneWidget);
@@ -199,7 +199,7 @@ void main() {
     await tester.tap(find.text('متابعة اللعب'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('ما معنى «الصمد» في قوله تعالى؟'), findsOneWidget);
+    expect(find.text('ما معنى «الصمد» في قوله تعالى: ﴿الله الصمد﴾؟'), findsOneWidget);
 
     await tester.tap(find.byTooltip('خروج من الجولة'));
     await tester.pump();

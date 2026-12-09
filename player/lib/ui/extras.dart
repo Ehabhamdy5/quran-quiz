@@ -30,7 +30,7 @@ class QuranText extends StatelessWidget {
       spans.add(
         TextSpan(
           text: m.group(0),
-          style: TextStyle(fontFamily: quranFontFamily, fontSize: (base.fontSize ?? 16) * 1.15, height: 1.6, color: BrandColors.oliveDark),
+          style: TextStyle(fontFamily: 'AmiriQuran', fontSize: (base.fontSize ?? 16) * 1.12, height: 1.7, color: BrandColors.oliveDark),
         ),
       );
       last = m.end;

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'brand.dart';
+import 'round_chrome.dart';
 
 /// حالة خيار الإجابة.
 enum ChoiceState { idle, selected, correct, wrong, dimmed }
@@ -38,6 +39,14 @@ class AnswerInput extends StatefulWidget {
 class _AnswerInputState extends State<AnswerInput> {
   late final List<String> _order = [...?widget.options];
 
+  OrnateState _ornate(Object value) => switch (_stateOf(value)) {
+    ChoiceState.correct => OrnateState.correct,
+    ChoiceState.wrong => OrnateState.wrong,
+    ChoiceState.selected => OrnateState.selected,
+    ChoiceState.dimmed => OrnateState.dimmed,
+    ChoiceState.idle => OrnateState.idle,
+  };
+
   ChoiceState _stateOf(Object value) {
     if (widget.revealed) {
       if (value == widget.correctAnswer) return ChoiceState.correct;
@@ -60,23 +69,21 @@ class _AnswerInputState extends State<AnswerInput> {
         return Row(
           children: [
             Expanded(
-              child: ChoiceTile(
+              child: OrnateOption(
                 label: 'صواب',
-                centered: true,
                 tall: true,
-                leadingIcon: Icons.check_circle_outline,
-                state: _stateOf(true),
+                icon: Icons.check_circle_outline,
+                state: _ornate(true),
                 onTap: canAnswer ? () => answer(true) : null,
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: ChoiceTile(
+              child: OrnateOption(
                 label: 'خطأ',
-                centered: true,
                 tall: true,
-                leadingIcon: Icons.highlight_off,
-                state: _stateOf(false),
+                icon: Icons.highlight_off,
+                state: _ornate(false),
                 onTap: canAnswer ? () => answer(false) : null,
               ),
             ),
@@ -129,10 +136,10 @@ class _AnswerInputState extends State<AnswerInput> {
             // بعد الكشف تبقى الإجابة الصحيحة واختيار اللاعب فقط، لتظهر الفائدة دون تمرير.
             for (var i = 0; i < o.length; i++)
               if (!widget.revealed || _stateOf(i) != ChoiceState.dimmed) ...[
-                ChoiceTile(
+                OrnateOption(
                   label: o[i],
                   letter: _letters[i % _letters.length],
-                  state: _stateOf(i),
+                  state: _ornate(i),
                   onTap: canAnswer ? () => answer(i) : null,
                 ),
                 const SizedBox(height: 12),
