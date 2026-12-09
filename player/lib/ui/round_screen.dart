@@ -237,12 +237,30 @@ class _RoundScreenState extends State<RoundScreen> {
                       children: [
                         Padding(padding: const EdgeInsets.fromLTRB(10, 6, 10, 0), child: _header(q)),
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(40, 12, 40, 0),
+                          padding: EdgeInsets.fromLTRB(40, compactRound(context) ? 4 : 12, 40, 0),
                           child: StarProgress(total: q.questionCount, current: q.position),
                         ),
                         Expanded(
                           // قبل الإجابة يتوسط السؤال المساحة؛ وبعدها يُقرأ من الأعلى مع الفائدة.
-                          child: _result == null && q.media == null
+                          child: _result == null && q.media == null && q.type != 'ordering'
+                              // السؤال وخياراته كاملة على الشاشة دائمًا: إن طال النص صُغّرت الكتلة كلها قليلًا بدل أن يختفي خيار.
+                              ? LayoutBuilder(
+                                  builder: (context, box) => Padding(
+                                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: SizedBox(
+                                        width: (box.maxWidth - 32).clamp(0, double.infinity),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                                          children: _body(q),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              : _result == null && q.media == null
                               ? LayoutBuilder(
                                   builder: (context, box) => SingleChildScrollView(
                                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
@@ -318,8 +336,8 @@ class _RoundScreenState extends State<RoundScreen> {
               q.prompt,
               textAlign: TextAlign.center,
               style: (r == null ? theme.textTheme.titleLarge : theme.textTheme.titleMedium)?.copyWith(
-                fontSize: r == null ? 21 : 17,
-                height: 1.7,
+                fontSize: r == null ? (compactRound(context) ? 19 : 21) : 17,
+                height: compactRound(context) ? 1.55 : 1.7,
               ),
             ),
             if (where != null) ...[
@@ -329,7 +347,7 @@ class _RoundScreenState extends State<RoundScreen> {
           ],
         ),
       ),
-      const SizedBox(height: 18),
+      SizedBox(height: compactRound(context) ? 10 : 18),
       if (q.media != null && r == null) ...[MediaView(q.media!, key: ValueKey('q-${q.questionId}')), const SizedBox(height: 16)],
       AnswerInput(
         key: ValueKey(q.questionId),
