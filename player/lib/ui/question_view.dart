@@ -60,11 +60,25 @@ class _AnswerInputState extends State<AnswerInput> {
         return Row(
           children: [
             Expanded(
-              child: ChoiceTile(label: 'صواب', centered: true, state: _stateOf(true), onTap: canAnswer ? () => answer(true) : null),
+              child: ChoiceTile(
+                label: 'صواب',
+                centered: true,
+                tall: true,
+                leadingIcon: Icons.check_circle_outline,
+                state: _stateOf(true),
+                onTap: canAnswer ? () => answer(true) : null,
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: ChoiceTile(label: 'خطأ', centered: true, state: _stateOf(false), onTap: canAnswer ? () => answer(false) : null),
+              child: ChoiceTile(
+                label: 'خطأ',
+                centered: true,
+                tall: true,
+                leadingIcon: Icons.highlight_off,
+                state: _stateOf(false),
+                onTap: canAnswer ? () => answer(false) : null,
+              ),
             ),
           ],
         );
@@ -112,10 +126,17 @@ class _AnswerInputState extends State<AnswerInput> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (var i = 0; i < o.length; i++) ...[
-              ChoiceTile(label: o[i], letter: _letters[i % _letters.length], state: _stateOf(i), onTap: canAnswer ? () => answer(i) : null),
-              const SizedBox(height: 12),
-            ],
+            // بعد الكشف تبقى الإجابة الصحيحة واختيار اللاعب فقط، لتظهر الفائدة دون تمرير.
+            for (var i = 0; i < o.length; i++)
+              if (!widget.revealed || _stateOf(i) != ChoiceState.dimmed) ...[
+                ChoiceTile(
+                  label: o[i],
+                  letter: _letters[i % _letters.length],
+                  state: _stateOf(i),
+                  onTap: canAnswer ? () => answer(i) : null,
+                ),
+                const SizedBox(height: 12),
+              ],
           ],
         );
     }
@@ -126,8 +147,21 @@ const _letters = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
 
 /// خيار إجابة بحالات واضحة: عادي، مختار، صحيح، خاطئ، باهت.
 class ChoiceTile extends StatefulWidget {
-  const ChoiceTile({super.key, required this.label, required this.state, required this.onTap, this.letter, this.centered = false});
+  const ChoiceTile({
+    super.key,
+    required this.label,
+    required this.state,
+    required this.onTap,
+    this.letter,
+    this.centered = false,
+    this.tall = false,
+    this.leadingIcon,
+  });
   final String label;
+
+  /// زرّا صواب/خطأ أطول وبأيقونة، ليملآ الشاشة بوضوح.
+  final bool tall;
+  final IconData? leadingIcon;
   final String? letter;
 
   /// للخيارين القصيرين (صواب/خطأ): النص في الوسط.
@@ -190,7 +224,7 @@ class _ChoiceTileState extends State<ChoiceTile> {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),
               curve: Curves.easeOut,
-              constraints: const BoxConstraints(minHeight: minTouch + 8),
+              constraints: BoxConstraints(minHeight: widget.tall ? 96 : minTouch + 8),
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
                 color: fill,
@@ -198,39 +232,51 @@ class _ChoiceTileState extends State<ChoiceTile> {
                 border: Border.all(color: border, width: s == ChoiceState.idle && !_hover ? 1.2 : 1.8),
                 boxShadow: s == ChoiceState.idle ? const [BoxShadow(color: Color(0x0F3F4B26), blurRadius: 6, offset: Offset(0, 2))] : null,
               ),
-              child: Row(
-                children: [
-                  if (widget.letter != null) ...[
-                    Container(
-                      width: 30,
-                      height: 30,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: fg == Colors.white ? Colors.white.withValues(alpha: 0.22) : BrandColors.cream,
-                      ),
-                      child: Text(
-                        widget.letter!,
-                        style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 14),
-                      ),
+              child: widget.tall
+                  ? Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(icon ?? widget.leadingIcon, color: fg == Colors.white ? Colors.white : BrandColors.olive, size: 30),
+                        const SizedBox(height: 6),
+                        Text(
+                          widget.label,
+                          style: TextStyle(fontSize: 19, height: 1.3, color: fg, fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    )
+                  : Row(
+                      children: [
+                        if (widget.letter != null) ...[
+                          Container(
+                            width: 30,
+                            height: 30,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: fg == Colors.white ? Colors.white.withValues(alpha: 0.22) : BrandColors.cream,
+                            ),
+                            child: Text(
+                              widget.letter!,
+                              style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 14),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                        ],
+                        Expanded(
+                          child: Text(
+                            widget.label,
+                            textAlign: widget.centered ? TextAlign.center : TextAlign.start,
+                            style: TextStyle(
+                              fontSize: widget.centered ? 19 : 17,
+                              height: 1.5,
+                              color: fg,
+                              fontWeight: widget.centered ? FontWeight.w700 : FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                        if (icon != null) ...[const SizedBox(width: 8), Icon(icon, color: Colors.white)],
+                      ],
                     ),
-                    const SizedBox(width: 12),
-                  ],
-                  Expanded(
-                    child: Text(
-                      widget.label,
-                      textAlign: widget.centered ? TextAlign.center : TextAlign.start,
-                      style: TextStyle(
-                        fontSize: widget.centered ? 19 : 17,
-                        height: 1.5,
-                        color: fg,
-                        fontWeight: widget.centered ? FontWeight.w700 : FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                  if (icon != null) ...[const SizedBox(width: 8), Icon(icon, color: Colors.white)],
-                ],
-              ),
             ),
           ),
         ),

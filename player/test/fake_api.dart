@@ -14,23 +14,37 @@ class FakeGameApi implements GameApi {
   int correct = 0;
 
   static final defaultQuestions = [
-    _q(1, 'mcq', 'ما معنى الصمد؟', ['السيد الذي تصمد إليه الخلائق', 'الخالق', 'الرزاق', 'القريب']),
+    _q(
+      1,
+      'mcq',
+      'ما معنى «الصمد» في قوله تعالى: ﴿الله الصمد﴾؟',
+      ['السيد الذي تصمد إليه الخلائق', 'الخالق', 'الرزاق', 'القريب'],
+      surah: 112,
+      ayah: 2,
+    ),
     _q(2, 'true_false', 'نفت الآية أن يكون لله ولد أو والد.', null),
     _q(3, 'ordering', 'رتّب الأحداث', ['الأول', 'الثاني', 'الثالث']),
   ];
 
-  static ShownQuestion _q(int pos, String type, String prompt, List<String>? options) => ShownQuestion(
-    position: pos,
-    questionCount: 3,
-    questionId: 'q$pos',
-    type: type,
-    prompt: prompt,
-    options: options,
-    media: null,
-    timeLimit: 20,
-    timerDelay: 0,
-    score: 0,
-  );
+  static ShownQuestion _q(int pos, String type, String prompt, List<String>? options, {int? surah, int? ayah}) =>
+      q(pos, type, prompt, options, surah: surah, ayah: ayah);
+
+  static ShownQuestion q(int pos, String type, String prompt, List<String>? options, {int? surah, int? ayah, int count = 3}) =>
+      ShownQuestion(
+        position: pos,
+        questionCount: count,
+        questionId: 'q$pos',
+        type: type,
+        prompt: prompt,
+        options: options,
+        media: null,
+        timeLimit: 20,
+        timerDelay: 0,
+        score: 0,
+        categoryId: 8,
+        surah: surah,
+        ayah: ayah,
+      );
 
   @override
   Future<void> ensureSession() async {}
@@ -73,7 +87,7 @@ class FakeGameApi implements GameApi {
       benefit: 'فائدة السؤال $position',
       sourceBook: 'تفسير السعدي',
       sourcePage: 'تفسير الآية 112:$position',
-      isLast: position == questions.length,
+      isLast: position == q.questionCount || position == questions.length,
     );
   }
 
@@ -188,6 +202,18 @@ class FakeGameApi implements GameApi {
     photoPath = null;
     return player = _me;
   }
+
+  final saved = <String>{};
+
+  @override
+  Future<void> saveBenefit(String questionId, {bool saved = true}) async =>
+      saved ? this.saved.add(questionId) : this.saved.remove(questionId);
+
+  @override
+  Future<List<CategoryStat>> categoryStats() async => [
+    for (final e in categoryNames.entries)
+      CategoryStat(id: e.key, name: e.value, available: e.key == 6 ? 0 : 40 + e.key, mastered: e.key * 2),
+  ];
 
   @override
   String photoUrl(String path) => 'https://example.invalid/$path';

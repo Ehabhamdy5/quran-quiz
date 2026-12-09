@@ -33,6 +33,12 @@ abstract class GameApi {
   Future<Player> uploadPhoto(List<int> pngBytes);
   Future<Player> clearPhoto();
 
+  /// التصنيفات بعدد أسئلتها المنشورة وما أتقنه اللاعب.
+  Future<List<CategoryStat>> categoryStats();
+
+  /// يضيف فائدة سؤال إلى الدفتر أو يزيلها.
+  Future<void> saveBenefit(String questionId, {bool saved = true});
+
   /// رابط عرض صورة مرفوعة.
   String photoUrl(String path);
 }

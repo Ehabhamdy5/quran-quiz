@@ -33,6 +33,9 @@ export async function AppHeader() {
       {role === 'admin' && (
         <>
           <span className="text-gray-300">|</span>
+          <Link href="/players" className={linkCls}>
+            اللاعبون
+          </Link>
           <Link href="/settings/team" className={linkCls}>
             الفريق
           </Link>

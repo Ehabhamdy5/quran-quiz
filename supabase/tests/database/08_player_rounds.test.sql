@@ -65,7 +65,7 @@ select is(public.answer_question((select id from r1), 4::smallint, '0') ->> 'tim
 
 select is((select jsonb_build_object('score', f -> 'score', 'total', f -> 'total', 'correct', f -> 'correct', 'promoted_to', f -> 'promoted_to')
            from (select public.finish_round((select id from r1)) as f) x),
-  '{"score": 50, "total": 4, "correct": 3, "promoted_to": null}'::jsonb,
+  '{"score": 50, "total": 5, "correct": 3, "promoted_to": null}'::jsonb,
   'finishing reports score, correct and total');
 
 -- ترقية: جولتان سابقتان كاملتان، ثم جولة بدقة 100%.
