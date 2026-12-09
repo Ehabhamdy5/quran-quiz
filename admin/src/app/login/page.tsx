@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useActionState } from 'react';
 import { login } from './actions';
 
@@ -16,6 +17,9 @@ export default function LoginPage() {
           دخول
         </button>
       </form>
+      <Link href="/login/forgot" className="block text-center text-sm text-brand-deep hover:underline">
+        نسيت كلمة المرور؟
+      </Link>
     </main>
   );
 }

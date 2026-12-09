@@ -75,9 +75,32 @@ export async function resolveReport(questionId: string, reportId: string) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  await supabase
-    .from('question_reports')
-    .update({ resolved_at: new Date().toISOString(), resolved_by: user?.id })
-    .eq('id', reportId);
+  await supabase.from('question_reports').update({ resolved_at: new Date().toISOString(), resolved_by: user?.id }).eq('id', reportId);
   revalidatePath(`/questions/${questionId}`);
+}
+
+export type BulkState = { done: number; failures: { reason: string; count: number }[] } | null;
+
+const BULK_TARGETS = ['in_review', 'approved', 'needs_changes', 'published'] as const;
+
+// يمرّر كل سؤال على transition_question نفسها، فتبقى قواعد الأدوار ومنع اعتماد المؤلف لسؤاله كما هي.
+export async function bulkTransition(_prev: BulkState, fd: FormData): Promise<BulkState> {
+  const target = String(fd.get('target') ?? '');
+  const ids = [...new Set(fd.getAll('ids').map(String))].filter(Boolean);
+  if (!(BULK_TARGETS as readonly string[]).includes(target)) return { done: 0, failures: [{ reason: 'إجراء غير معروف', count: 1 }] };
+  if (ids.length === 0) return { done: 0, failures: [{ reason: 'لم تختر أي سؤال', count: 1 }] };
+  const notes = String(fd.get('notes') ?? '').trim();
+  if (target === 'needs_changes' && !notes)
+    return { done: 0, failures: [{ reason: 'اكتب ملاحظات المراجعة قبل الإعادة للتعديل', count: 1 }] };
+
+  const supabase = await createClient();
+  let done = 0;
+  const reasons = new Map<string, number>();
+  for (const id of ids) {
+    const { error } = await supabase.rpc('transition_question', { q_id: id, target, notes: notes || null });
+    if (error) reasons.set(error.message, (reasons.get(error.message) ?? 0) + 1);
+    else done++;
+  }
+  revalidatePath('/questions');
+  return { done, failures: [...reasons].map(([reason, count]) => ({ reason, count })) };
 }
