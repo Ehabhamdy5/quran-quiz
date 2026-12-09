@@ -1,24 +1,17 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
-import { STATUS_LABELS, isQuestionStatus, type QuestionStatus } from '@/lib/status';
-import { DIFFICULTY_LABELS, type Difficulty } from '@/lib/question-schema';
+import { isQuestionStatus, type Role } from '@/lib/status';
+import { BulkQuestionList, type ListRow } from '@/components/BulkQuestionList';
 
-type ListRow = {
-  id: string;
-  prompt: string;
-  status: QuestionStatus;
-  difficulty: Difficulty;
-  origin: 'human' | 'ai';
-  categories: { name_ar: string } | null;
-  question_media: { broken_at: string | null }[];
-};
+const LIMIT = 300;
 
 export default async function QuestionsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string; broken?: string; reported?: string }>;
+  searchParams: Promise<{ status?: string; broken?: string; reported?: string; cat?: string }>;
 }) {
-  const { status, broken, reported } = await searchParams;
+  const { status, broken, reported, cat } = await searchParams;
+  const catId = Number(cat) || null;
   const onlyBroken = broken === '1';
   const onlyReported = reported === '1';
   const supabase = await createClient();
@@ -29,16 +22,44 @@ export default async function QuestionsPage({
       `id, prompt, status, difficulty, origin, categories(name_ar), ${onlyBroken ? 'question_media!inner(broken_at)' : 'question_media(broken_at)'}${onlyReported ? ', question_reports!inner(resolved_at)' : ''}`,
     )
     .order('updated_at', { ascending: false })
-    .limit(200);
+    .limit(LIMIT);
   if (status && isQuestionStatus(status)) query = query.eq('status', status);
+  if (catId) query = query.eq('category_id', catId);
   if (onlyBroken) query = query.not('question_media.broken_at', 'is', null);
   if (onlyReported) query = query.is('question_reports.resolved_at', null);
 
-  const { data, error } = await query.returns<ListRow[]>();
+  const [{ data, error }, { data: categories }, { data: role }] = await Promise.all([
+    query.returns<ListRow[]>(),
+    supabase.from('categories').select('id, name_ar').order('id'),
+    supabase.rpc('my_role'),
+  ]);
   if (error) return <p className="text-red-700">{error.message}</p>;
+
+  // روابط التصنيف تحفظ بقية التصفية (الحالة، المعطل، البلاغات).
+  const hrefFor = (id: number | null) => {
+    const p = new URLSearchParams();
+    if (status) p.set('status', status);
+    if (onlyBroken) p.set('broken', '1');
+    if (onlyReported) p.set('reported', '1');
+    if (id) p.set('cat', String(id));
+    const q = p.toString();
+    return q ? `/questions?${q}` : '/questions';
+  };
+  const chip = (on: boolean) =>
+    `rounded-full border px-3 py-1 ${on ? 'border-brand-olive bg-brand-olive text-white' : 'hover:bg-gray-100'}`;
 
   return (
     <div className="space-y-3">
+      <nav className="flex flex-wrap gap-2 text-sm" aria-label="التصنيف">
+        <Link href={hrefFor(null)} className={chip(!catId)}>
+          كل التصنيفات
+        </Link>
+        {(categories ?? []).map((c) => (
+          <Link key={c.id} href={hrefFor(c.id)} className={chip(catId === c.id)}>
+            {c.name_ar}
+          </Link>
+        ))}
+      </nav>
       {onlyReported && (
         <p className="rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
           أسئلة عليها بلاغات من اللاعبين لم تُعالج بعد. يُوقف السؤال المنشور آليًا عند ثلاثة بلاغات.
@@ -52,34 +73,10 @@ export default async function QuestionsPage({
       {!data || data.length === 0 ? (
         <p className="text-gray-600">لا توجد أسئلة في هذه القائمة.</p>
       ) : (
-        <table className="w-full border-collapse bg-brand-paper text-sm">
-          <thead>
-            <tr className="border-b">
-              <th className="p-2 text-start">السؤال</th>
-              <th className="p-2 text-start">التصنيف</th>
-              <th className="p-2 text-start">المستوى</th>
-              <th className="p-2 text-start">الحالة</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((q) => (
-              <tr key={q.id} className="border-b hover:bg-gray-50">
-                <td className="p-2">
-                  <Link href={`/questions/${q.id}`} className="text-brand-deep hover:underline">
-                    {q.prompt}
-                  </Link>
-                  {q.origin === 'ai' && <span className="ms-2 rounded bg-amber-100 px-1.5 text-xs text-amber-900">آلي</span>}
-                  {q.question_media.some((m) => m.broken_at) && (
-                    <span className="ms-2 rounded bg-red-100 px-1.5 text-xs text-red-900">رابط معطل</span>
-                  )}
-                </td>
-                <td className="p-2">{q.categories?.name_ar}</td>
-                <td className="p-2">{DIFFICULTY_LABELS[q.difficulty]}</td>
-                <td className="p-2">{STATUS_LABELS[q.status]}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <>
+          <BulkQuestionList key={`${status}-${catId}-${broken}-${reported}`} rows={data} role={(role ?? 'writer') as Role} />
+          {data.length === LIMIT && <p className="text-xs text-gray-600">تظهر أحدث {LIMIT} سؤال فقط؛ ضيّق التصفية لرؤية البقية.</p>}
+        </>
       )}
     </div>
   );

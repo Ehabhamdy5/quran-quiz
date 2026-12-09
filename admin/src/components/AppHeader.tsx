@@ -47,6 +47,9 @@ export async function AppHeader() {
       <Link href="/questions/new" className="rounded bg-brand-olive px-3 py-1.5 text-white">
         سؤال جديد
       </Link>
+      <Link href="/account/password" className="text-sm text-gray-600 hover:underline">
+        كلمة المرور
+      </Link>
       <form action={signOut}>
         <button className="text-sm text-gray-600 hover:underline">خروج</button>
       </form>
