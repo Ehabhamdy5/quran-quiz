@@ -160,6 +160,8 @@ class _Body extends StatelessWidget {
             );
           },
         ),
+        const SizedBox(height: 16),
+        DeleteMyDataButton(api: api),
       ],
     );
   }

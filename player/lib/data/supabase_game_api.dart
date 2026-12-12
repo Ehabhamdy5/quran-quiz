@@ -153,4 +153,20 @@ class SupabaseGameApi implements GameApi {
 
   @override
   Future<void> signOut() => _call(() => client.auth.signOut());
+
+  @override
+  Future<void> deleteMyData() async {
+    try {
+      await client.functions.invoke('delete-account');
+    } on FunctionException catch (e) {
+      final d = e.details;
+      throw GameException(d is Map && d['error'] is String ? d['error'] as String : 'تعذّر حذف بياناتك، تحقق من الاتصال وحاول مرة أخرى');
+    }
+    // الحساب حُذف من الخادم، فيكفي مسح الجلسة من هذا الجهاز.
+    try {
+      await client.auth.signOut(scope: SignOutScope.local);
+    } on AuthException {
+      // الجلسة لم تعد صالحة على الخادم، وقد مُسحت محليًّا.
+    }
+  }
 }

@@ -27,3 +27,16 @@ jobs:
       - run: supabase db push --remote --yes -p "$SUPABASE_DB_PASSWORD"
       # دالة حفظ حساب اللاعب ببريده (تستخدم مفتاح الخدمة المتاح داخل بيئة الدوال تلقائيًّا).
       - run: supabase functions deploy claim-account --project-ref "$SUPABASE_PROJECT_REF" --use-api --yes
+      # زر «احذف بياناتي» في التطبيق.
+      - run: supabase functions deploy delete-account --project-ref "$SUPABASE_PROJECT_REF" --use-api --yes
+      # الحذف الآلي بعد سنة دون لعب: يستدعيه مسار purge-inactive بالسر PURGE_SECRET لا بجلسة مستخدم.
+      - run: supabase functions deploy purge-inactive --project-ref "$SUPABASE_PROJECT_REF" --use-api --no-verify-jwt --yes
+      - name: Set PURGE_SECRET for purge-inactive
+        env:
+          PURGE_SECRET: ${{ secrets.PURGE_SECRET }}
+        run: |
+          if [ ${#PURGE_SECRET} -lt 16 ]; then
+            echo "::warning::Add PURGE_SECRET (a random string of 16+ characters) in Settings > Secrets and variables > Actions, then run this again. Until then the yearly auto-delete does not run."
+            exit 0
+          fi
+          supabase secrets set PURGE_SECRET="$PURGE_SECRET" --project-ref "$SUPABASE_PROJECT_REF"
