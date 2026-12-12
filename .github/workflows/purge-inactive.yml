@@ -1,0 +1,32 @@
+name: purge-inactive
+
+# الحذف الآلي الذي تَعِد به سياسة الخصوصية: كل يوم يُحذف كل لاعب مرّت سنة كاملة على آخر جولة له
+# (أو على تسجيله إن لم يلعب)، مع صوره وكل بياناته. حسابات فريق المحتوى لا تُحذف.
+# يحتاج السرّين SUPABASE_URL و PURGE_SECRET، ونشر الدالة purge-inactive بمسار deploy-database.
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      PURGE_SECRET: ${{ secrets.PURGE_SECRET }}
+    steps:
+      - name: Check secrets
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ ${#PURGE_SECRET} -lt 16 ]; then
+            echo "::error::Add SUPABASE_URL and PURGE_SECRET (16+ characters) in Settings > Secrets and variables > Actions, then run deploy-database"
+            exit 1
+          fi
+      - name: Delete players inactive for a year
+        run: |
+          curl --silent --show-error --fail-with-body --max-time 300 -X POST \
+            -H "x-purge-secret: $PURGE_SECRET" \
+            "${SUPABASE_URL%/}/functions/v1/purge-inactive"
+          echo

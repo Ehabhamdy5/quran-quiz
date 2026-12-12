@@ -31,6 +31,14 @@ class LocalStore {
   bool get soundMuted => _prefs.getBool('sound_muted') ?? false;
   Future<void> setSoundMuted(bool value) => _prefs.setBool('sound_muted', value);
 
+  /// بعد «احذف بياناتي»: يمسح نتائج اللاعب المحفوظة على الجهاز، ويبقي المظهر والصوت لأنهما إعدادات الجهاز.
+  Future<void> clearPlayerData() async {
+    for (final key in _prefs.getKeys().toList()) {
+      if (key.startsWith('best_') || key == 'last_score' || key == 'seen_how_to') await _prefs.remove(key);
+    }
+    changes.value++;
+  }
+
   /// يسجّل نتيجة جولة ويعيد أفضل نتيجة سابقة (قبل هذه الجولة) لنفس التصنيف.
   Future<int?> recordScore(int? category, int score) async {
     final previous = best(category);

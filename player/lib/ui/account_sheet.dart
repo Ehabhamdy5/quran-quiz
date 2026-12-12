@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/game_api.dart';
+import '../data/local_store.dart';
 import '../data/models.dart';
 import 'brand.dart';
 import 'start_screen.dart';
@@ -218,6 +219,71 @@ class _AccountCardState extends State<AccountCard> {
               ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// «احذف بياناتي» في آخر «ملفي»: يحذف حساب اللاعب نهائيًّا بعد التأكيد، ويعيد التطبيق إلى البداية.
+class DeleteMyDataButton extends StatefulWidget {
+  const DeleteMyDataButton({super.key, required this.api});
+  final GameApi api;
+
+  @override
+  State<DeleteMyDataButton> createState() => _DeleteMyDataButtonState();
+}
+
+class _DeleteMyDataButtonState extends State<DeleteMyDataButton> {
+  bool _deleting = false;
+
+  Future<void> _deleteData() async {
+    final saved = widget.api.accountEmail != null;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('حذف بياناتك نهائيًّا؟'),
+        content: Text(
+          'يُحذف من الخادم اسمك ومستواك ونقاطك وجولاتك وإجاباتك وشاراتك ودفتر فوائدك وبلاغاتك وصورتك'
+          '${saved ? '، وحسابك المحفوظ ببريدك' : ''}، وتختفي من لوحات المتصدرين. لا يمكن التراجع عن هذا.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: TextButton.styleFrom(foregroundColor: Theme.of(ctx).colorScheme.error),
+            child: const Text('احذف'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _deleting = true);
+    try {
+      await widget.api.deleteMyData();
+    } on GameException catch (e) {
+      if (!mounted) return;
+      setState(() => _deleting = false);
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      return;
+    }
+    await (await LocalStore.open()).clearPlayerData();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('حُذفت بياناتك.')));
+    restartGame(context, widget.api);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final error = Theme.of(context).colorScheme.error;
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: TextButton.icon(
+        onPressed: _deleting ? null : _deleteData,
+        style: TextButton.styleFrom(foregroundColor: error),
+        icon: _deleting
+            ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+            : const Icon(Icons.delete_forever_outlined),
+        label: const Text('احذف بياناتي'),
       ),
     );
   }

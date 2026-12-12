@@ -74,6 +74,18 @@ class FakeGameApi implements GameApi {
     player = null;
   }
 
+  bool deleted = false;
+  String? deleteError;
+
+  @override
+  Future<void> deleteMyData() async {
+    if (deleteError != null) throw GameException(deleteError!);
+    deleted = true;
+    email = null;
+    player = null;
+    accounts.clear();
+  }
+
   @override
   Future<void> ensureSession() async {}
 

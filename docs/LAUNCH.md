@@ -30,6 +30,7 @@
 | `SUPABASE_URL` | Project URL |
 | `SUPABASE_SERVICE_ROLE_KEY` | Secret key |
 | `SUPABASE_PUBLISHABLE_KEY` | Publishable key |
+| `PURGE_SECRET` | نص عشوائي من 16 حرفًا أو أكثر تخترعه أنت. يحمي الحذف الآلي لحسابات من لم يلعب سنة كاملة |
 
 ## ٣. بناء الجداول
 
