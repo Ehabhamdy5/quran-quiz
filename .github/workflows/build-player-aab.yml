@@ -18,26 +18,35 @@ jobs:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
       UPLOAD_KEY_ALIAS: upload
     steps:
       - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
       - name: Check secrets and fetch upload key
         run: |
           set -euo pipefail
-          for v in SUPABASE_URL SUPABASE_PUBLISHABLE_KEY SUPABASE_ACCESS_TOKEN SUPABASE_PROJECT_REF; do
+          for v in SUPABASE_URL SUPABASE_PUBLISHABLE_KEY SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD SUPABASE_PROJECT_REF; do
             if [ -z "${!v}" ]; then echo "::error::Add $v in Settings > Secrets and variables > Actions"; exit 1; fi
           done
           echo "PLAYER_SUPABASE_URL=$(echo "$SUPABASE_URL" | sed -E 's#^[[:space:]]*(https?://[^/[:space:]]+).*#\1#')" >> "$GITHUB_ENV"
           echo "PLAYER_SUPABASE_KEY=$(echo "$SUPABASE_PUBLISHABLE_KEY" | tr -d '[:space:]')" >> "$GITHUB_ENV"
           # مفتاح الرفع وكلمة مروره في خزنة أسرار Supabase (أنشأهما سير عمل create-upload-key).
-          res=$(jq -n '{query:"select name, decrypted_secret as v from vault.decrypted_secrets where name in (\u0027play_upload_keystore\u0027,\u0027play_upload_key_password\u0027)"}' \
-            | curl -sSf -X POST "https://api.supabase.com/v1/projects/$(echo "$SUPABASE_PROJECT_REF" | tr -d '[:space:]')/database/query" \
-                -H "Authorization: Bearer $(echo "$SUPABASE_ACCESS_TOKEN" | tr -d '[:space:]')" -H "Content-Type: application/json" -d @-)
-          PW=$(echo "$res" | jq -r '.[] | select(.name=="play_upload_key_password") | .v')
+          # المستودع عام وسجلاته عامة: القيم تُلتقط في متغيرات ولا تُطبع، وتُقنَّع فور قراءتها.
+          cd "$GITHUB_WORKSPACE"
+          supabase link --project-ref "$SUPABASE_PROJECT_REF" -p "$SUPABASE_DB_PASSWORD" > /dev/null
+          secret() {
+            supabase db query --remote --read-only --output-format json \
+              "select decrypted_secret as v from vault.decrypted_secrets where name = '$1'" | jq -r '[.. | objects | .v? // empty][0] // empty'
+          }
+          PW=$(secret play_upload_key_password)
           if [ -z "$PW" ]; then echo "::error::No upload key yet: run the create-upload-key workflow once."; exit 1; fi
           echo "::add-mask::$PW"
-          echo "$res" | jq -r '.[] | select(.name=="play_upload_keystore") | .v' | base64 -d > "$RUNNER_TEMP/upload.jks"
+          B64=$(secret play_upload_keystore); echo "::add-mask::$B64"
+          echo "$B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           { echo "UPLOAD_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks"; echo "UPLOAD_KEYSTORE_PASSWORD=$PW"; echo "UPLOAD_KEY_PASSWORD=$PW"; } >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with:
