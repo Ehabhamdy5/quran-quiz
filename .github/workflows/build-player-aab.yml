@@ -38,14 +38,20 @@ jobs:
           # المستودع عام وسجلاته عامة: القيم تُلتقط في متغيرات ولا تُطبع، وتُقنَّع فور قراءتها.
           cd "$GITHUB_WORKSPACE"
           supabase link --project-ref "$SUPABASE_PROJECT_REF" -p "$SUPABASE_DB_PASSWORD" > /dev/null
+          # بلا --read-only: وضع القراءة فقط يعمل بمستخدم لا يملك فكّ تشفير الخزنة.
           secret() {
-            supabase db query --remote --read-only --output-format json \
-              "select decrypted_secret as v from vault.decrypted_secrets where name = '$1'" | jq -r '[.. | objects | .v? // empty][0] // empty'
+            local out
+            if ! out=$(supabase db query --remote --yes --output-format json \
+                "select decrypted_secret as v from vault.decrypted_secrets where name = '$1'" 2>"$RUNNER_TEMP/q.err"); then
+              echo "::error::Reading $1 from Supabase Vault failed: $(cat "$RUNNER_TEMP/q.err") $out" >&2
+              return 1
+            fi
+            echo "$out" | jq -r '[.. | objects | .v? // empty][0] // empty'
           }
-          PW=$(secret play_upload_key_password)
+          PW=$(secret play_upload_key_password) || exit 1
           if [ -z "$PW" ]; then echo "::error::No upload key yet: run the create-upload-key workflow once."; exit 1; fi
           echo "::add-mask::$PW"
-          B64=$(secret play_upload_keystore); echo "::add-mask::$B64"
+          B64=$(secret play_upload_keystore) || exit 1; echo "::add-mask::$B64"
           echo "$B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           { echo "UPLOAD_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks"; echo "UPLOAD_KEYSTORE_PASSWORD=$PW"; echo "UPLOAD_KEY_PASSWORD=$PW"; } >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
