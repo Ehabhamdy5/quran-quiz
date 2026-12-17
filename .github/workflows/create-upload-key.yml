@@ -21,8 +21,8 @@ jobs:
           set -euo pipefail
           sql() {
             jq -n --arg q "$1" '{query:$q}' | curl -sSf -X POST \
-              "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF/database/query" \
-              -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d @-
+              "https://api.supabase.com/v1/projects/$(echo "$SUPABASE_PROJECT_REF" | tr -d '[:space:]')/database/query" \
+              -H "Authorization: Bearer $(echo "$SUPABASE_ACCESS_TOKEN" | tr -d '[:space:]')" -H "Content-Type: application/json" -d @-
           }
           n=$(sql "select count(*)::int as n from vault.secrets where name in ('play_upload_keystore','play_upload_key_password')" | jq '.[0].n')
           if [ "$n" != "0" ]; then

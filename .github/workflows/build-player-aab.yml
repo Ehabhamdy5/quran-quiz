@@ -32,8 +32,8 @@ jobs:
           echo "PLAYER_SUPABASE_KEY=$(echo "$SUPABASE_PUBLISHABLE_KEY" | tr -d '[:space:]')" >> "$GITHUB_ENV"
           # مفتاح الرفع وكلمة مروره في خزنة أسرار Supabase (أنشأهما سير عمل create-upload-key).
           res=$(jq -n '{query:"select name, decrypted_secret as v from vault.decrypted_secrets where name in (\u0027play_upload_keystore\u0027,\u0027play_upload_key_password\u0027)"}' \
-            | curl -sSf -X POST "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF/database/query" \
-                -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d @-)
+            | curl -sSf -X POST "https://api.supabase.com/v1/projects/$(echo "$SUPABASE_PROJECT_REF" | tr -d '[:space:]')/database/query" \
+                -H "Authorization: Bearer $(echo "$SUPABASE_ACCESS_TOKEN" | tr -d '[:space:]')" -H "Content-Type: application/json" -d @-)
           PW=$(echo "$res" | jq -r '.[] | select(.name=="play_upload_key_password") | .v')
           if [ -z "$PW" ]; then echo "::error::No upload key yet: run the create-upload-key workflow once."; exit 1; fi
           echo "::add-mask::$PW"
