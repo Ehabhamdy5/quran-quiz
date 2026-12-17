@@ -1,0 +1,35 @@
+name: create-upload-key
+
+# يُشغَّل مرة واحدة فقط: ينشئ مفتاح الرفع إلى Google Play محميًّا بكلمة المرور الموجودة في السر UPLOAD_KEY_PASSWORD.
+# الناتج ملف مرفق بالتشغيل (Artifacts) فيه:
+#   upload.jks                  نسخة احتياطية من المفتاح؛ احفظها في مكان آمن خارج GitHub.
+#   UPLOAD_KEYSTORE_BASE64.txt  انسخ محتواه في سرّ جديد بالاسم نفسه، ثم احذف الملف المرفق من صفحة التشغيل.
+# المفتاح لا يعمل دون كلمة المرور، ولا تُطبع كلمة المرور في أي سجل.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  key:
+    runs-on: ubuntu-latest
+    env:
+      UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+    steps:
+      - name: Create key
+        run: |
+          if [ ${#UPLOAD_KEY_PASSWORD} -lt 12 ]; then
+            echo "::error::Add a secret named UPLOAD_KEY_PASSWORD (12+ characters) in Settings > Secrets and variables > Actions, then run again"
+            exit 1
+          fi
+          mkdir out
+          keytool -genkeypair -keystore out/upload.jks -storetype PKCS12 -alias upload -keyalg RSA -keysize 4096 -validity 10000 \
+            -storepass:env UPLOAD_KEY_PASSWORD -keypass:env UPLOAD_KEY_PASSWORD -dname "CN=Quran Quiz" >/dev/null
+          base64 -w0 out/upload.jks > out/UPLOAD_KEYSTORE_BASE64.txt
+          keytool -list -keystore out/upload.jks -storepass:env UPLOAD_KEY_PASSWORD -alias upload | grep -o "SHA-256.*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: play-upload-key
+          path: out/
+          retention-days: 1
