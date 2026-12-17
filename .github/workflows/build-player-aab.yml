@@ -17,21 +17,28 @@ jobs:
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
-      UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
-      UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
-      UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
       UPLOAD_KEY_ALIAS: upload
     steps:
       - uses: actions/checkout@v4
-      - name: Check secrets
+      - name: Check secrets and fetch upload key
         run: |
-          for v in SUPABASE_URL SUPABASE_PUBLISHABLE_KEY UPLOAD_KEYSTORE_BASE64 UPLOAD_KEY_PASSWORD; do
+          set -euo pipefail
+          for v in SUPABASE_URL SUPABASE_PUBLISHABLE_KEY SUPABASE_ACCESS_TOKEN SUPABASE_PROJECT_REF; do
             if [ -z "${!v}" ]; then echo "::error::Add $v in Settings > Secrets and variables > Actions"; exit 1; fi
           done
           echo "PLAYER_SUPABASE_URL=$(echo "$SUPABASE_URL" | sed -E 's#^[[:space:]]*(https?://[^/[:space:]]+).*#\1#')" >> "$GITHUB_ENV"
           echo "PLAYER_SUPABASE_KEY=$(echo "$SUPABASE_PUBLISHABLE_KEY" | tr -d '[:space:]')" >> "$GITHUB_ENV"
-          echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
-          echo "UPLOAD_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+          # مفتاح الرفع وكلمة مروره في خزنة أسرار Supabase (أنشأهما سير عمل create-upload-key).
+          res=$(jq -n '{query:"select name, decrypted_secret as v from vault.decrypted_secrets where name in (\u0027play_upload_keystore\u0027,\u0027play_upload_key_password\u0027)"}' \
+            | curl -sSf -X POST "https://api.supabase.com/v1/projects/$SUPABASE_PROJECT_REF/database/query" \
+                -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d @-)
+          PW=$(echo "$res" | jq -r '.[] | select(.name=="play_upload_key_password") | .v')
+          if [ -z "$PW" ]; then echo "::error::No upload key yet: run the create-upload-key workflow once."; exit 1; fi
+          echo "::add-mask::$PW"
+          echo "$res" | jq -r '.[] | select(.name=="play_upload_keystore") | .v' | base64 -d > "$RUNNER_TEMP/upload.jks"
+          { echo "UPLOAD_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks"; echo "UPLOAD_KEYSTORE_PASSWORD=$PW"; echo "UPLOAD_KEY_PASSWORD=$PW"; } >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
