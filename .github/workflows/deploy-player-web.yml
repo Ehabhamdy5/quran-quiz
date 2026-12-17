@@ -39,6 +39,10 @@ jobs:
           --base-href "/${{ github.event.repository.name }}/"
           --dart-define=SUPABASE_URL=$PLAYER_SUPABASE_URL
           --dart-define=SUPABASE_PUBLISHABLE_KEY=$PLAYER_SUPABASE_KEY
+      # صفحة حذف الحساب تحتاج عنوان المشروع ومفتاحه العام؛ يُملآن من الأسرار هنا لا في الكود.
+      - run: |
+          sed -i "s#__SUPABASE_URL__#$PLAYER_SUPABASE_URL#; s#__SUPABASE_PUBLISHABLE_KEY__#$PLAYER_SUPABASE_KEY#" build/web/delete-account.html
+          ! grep -q "__SUPABASE_" build/web/delete-account.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: player/build/web

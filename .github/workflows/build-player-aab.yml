@@ -1,0 +1,58 @@
+name: build-player-aab
+
+# يبني حزمة AAB موقَّعة بمفتاح الرفع للنشر على Google Play، ويرفعها ملفًّا مرفقًا بتشغيل سير العمل
+# (Actions > build-player-aab > آخر تشغيل > Artifacts). رقم الإصدار يزيد تلقائيًّا مع كل تشغيل.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: player
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+      UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+      UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+      UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+      UPLOAD_KEY_ALIAS: upload
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        run: |
+          for v in SUPABASE_URL SUPABASE_PUBLISHABLE_KEY UPLOAD_KEYSTORE_BASE64 UPLOAD_KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then echo "::error::Add $v in Settings > Secrets and variables > Actions"; exit 1; fi
+          done
+          echo "PLAYER_SUPABASE_URL=$(echo "$SUPABASE_URL" | sed -E 's#^[[:space:]]*(https?://[^/[:space:]]+).*#\1#')" >> "$GITHUB_ENV"
+          echo "PLAYER_SUPABASE_KEY=$(echo "$SUPABASE_PUBLISHABLE_KEY" | tr -d '[:space:]')" >> "$GITHUB_ENV"
+          echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          echo "UPLOAD_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.1
+      - run: flutter pub get
+      - run: >
+          flutter build appbundle --release
+          --build-number=${{ github.run_number }}
+          --dart-define=SUPABASE_URL=$PLAYER_SUPABASE_URL
+          --dart-define=SUPABASE_PUBLISHABLE_KEY=$PLAYER_SUPABASE_KEY
+      - name: Verify upload signature
+        run: |
+          jarsigner -verify -verbose:summary build/app/outputs/bundle/release/app-release.aab | tail -3
+          keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab | grep -E "Owner|SHA256" | head -2
+          rm -f "$UPLOAD_KEYSTORE_PATH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quran-quiz-play-${{ github.run_number }}
+          path: player/build/app/outputs/bundle/release/app-release.aab
+          retention-days: 30

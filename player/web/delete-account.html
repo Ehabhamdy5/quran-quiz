@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حذف الحساب والبيانات — اختبر معلوماتك القرآنية</title>
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --green:#3f5a2e; --deep:#2f4423; --gold:#b8953f; --paper:#f7f3e8; --ink:#2b2a24; --muted:#6b675b; --red:#b23a2e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.85 "Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,sans-serif; }
+  header { background:var(--deep); color:#fff; padding:28px 20px; text-align:center; border-bottom:4px solid var(--gold); }
+  header img { width:84px; height:84px; border-radius:20px; border:2px solid var(--gold); }
+  header h1 { margin:10px 0 2px; font-size:26px; }
+  header p { margin:0; color:#e6dcc0; }
+  main { max-width:680px; margin:0 auto; padding:24px 20px 48px; }
+  h2 { color:var(--green); font-size:21px; margin:28px 0 8px; }
+  .card { background:#fff; border:1px solid #e0d6bd; border-radius:14px; padding:18px 20px; margin:12px 0; }
+  ol, ul { padding-inline-start:22px; margin:6px 0; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input[type=email], input[type=password] { width:100%; padding:10px 12px; font-size:16px; border:1px solid #cfc4a6; border-radius:10px; direction:ltr; text-align:left; background:#fffdf7; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin:14px 0; font-weight:400; }
+  .check input { margin-top:7px; width:18px; height:18px; }
+  button { width:100%; padding:12px; font-size:17px; font-weight:700; border:0; border-radius:12px; background:var(--red); color:#fff; cursor:pointer; font-family:inherit; }
+  button:disabled { opacity:.5; cursor:default; }
+  #msg { margin-top:12px; font-weight:600; min-height:1.5em; }
+  #msg.err { color:var(--red); } #msg.ok { color:var(--green); }
+  a { color:var(--green); font-weight:600; }
+  footer { text-align:center; color:var(--muted); font-size:14px; padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/Icon-192.png" alt="">
+  <h1>حذف الحساب والبيانات</h1>
+  <p>تطبيق «اختبر معلوماتك القرآنية»</p>
+</header>
+<main>
+  <p>الحذف نهائي ولا يمكن التراجع عنه. يُحذف من الخادم: اسمك ومستواك ونقاطك وجولاتك وإجاباتك وشاراتك ودفتر فوائدك وبلاغاتك وصورتك وحسابك المحفوظ ببريدك، وتختفي من لوحات المتصدرين. لا نُبقي من بياناتك شيئًا بعد الحذف.</p>
+
+  <h2>الطريقة الأولى: من داخل التطبيق</h2>
+  <div class="card">
+    <ol>
+      <li>افتح التطبيق، ثم صفحة «ملفي».</li>
+      <li>انزل إلى آخر الصفحة واضغط «احذف بياناتي».</li>
+      <li>أكّد الحذف.</li>
+    </ol>
+  </div>
+
+  <h2>الطريقة الثانية: من هنا دون التطبيق</h2>
+  <div class="card">
+    <p>لمن حفظ مسيرته ببريده وكلمة مرور. ادخل بهما ثم احذف:</p>
+    <form id="f" autocomplete="on">
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" required autocomplete="email">
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" required autocomplete="current-password">
+      <label class="check"><input id="sure" type="checkbox"> أفهم أن بياناتي ستُحذف كلها نهائيًّا ولا يمكن استعادتها.</label>
+      <button id="go" type="submit" disabled>احذف حسابي وبياناتي</button>
+      <div id="msg" role="status"></div>
+    </form>
+  </div>
+
+  <h2>إن لعبت دون حفظ حسابك ببريد</h2>
+  <div class="card">
+    <ul>
+      <li>احذف بياناتك من داخل التطبيق بالطريقة الأولى ما دام مثبّتًا على جهازك.</li>
+      <li>إن حذفت التطبيق قبل ذلك، تُحذف بياناتك تلقائيًّا بعد سنة كاملة دون لعب.</li>
+      <li>ولطلب الحذف قبل ذلك راسلنا على <a href="mailto:ehhamdy5@gmail.com?subject=طلب حذف بيانات - اختبر معلوماتك القرآنية">ehhamdy5@gmail.com</a> واذكر اسمك المعروض في التطبيق، ونحذفها خلال 30 يومًا.</li>
+    </ul>
+  </div>
+  <p>للمزيد: <a href="privacy.html">سياسة الخصوصية</a>.</p>
+</main>
+<footer>«اختبر معلوماتك القرآنية» · <a href="./">افتح التطبيق</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // يُملأ العنوان والمفتاح العام عند النشر من أسرار GitHub (سير عمل deploy-player-web).
+  const URL_ = '__SUPABASE_URL__', KEY = '__SUPABASE_PUBLISHABLE_KEY__';
+  const $ = (id) => document.getElementById(id);
+  const say = (t, ok) => { $('msg').textContent = t; $('msg').className = ok ? 'ok' : 'err'; };
+  $('sure').addEventListener('change', () => { $('go').disabled = !$('sure').checked; });
+  $('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!$('sure').checked) return;
+    $('go').disabled = true; say('جارٍ الحذف…', true);
+    try {
+      const sb = supabase.createClient(URL_, KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+      const { data, error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+      if (error || !data.session) throw new Error('البريد أو كلمة المرور غير صحيحة');
+      const res = await fetch(URL_ + '/functions/v1/delete-account', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + data.session.access_token, apikey: KEY },
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || 'تعذّر الحذف الآن، حاول مرة أخرى');
+      $('f').reset();
+      say('حُذف حسابك وكل بياناتك نهائيًّا. نسأل الله أن ينفعك بما تعلّمت.', true);
+    } catch (err) {
+      say(err.message || 'تعذّر الحذف الآن، حاول مرة أخرى', false);
+      $('go').disabled = !$('sure').checked;
+    }
+  });
+</script>
+</body>
+</html>

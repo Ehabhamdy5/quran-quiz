@@ -29,11 +29,23 @@ android {
         versionName = flutter.versionName
     }
 
+    // مفتاح الرفع إلى Google Play يأتي من أسرار GitHub في سير عمل build-player-aab فقط؛
+    // دونه (التجربة المحلية ونسخة APK للتجربة) يُوقَّع بمفتاح التطوير.
+    val uploadKeystore = System.getenv("UPLOAD_KEYSTORE_PATH")
+    signingConfigs {
+        if (uploadKeystore != null) {
+            create("upload") {
+                storeFile = file(uploadKeystore)
+                storePassword = System.getenv("UPLOAD_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("UPLOAD_KEY_ALIAS")
+                keyPassword = System.getenv("UPLOAD_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (uploadKeystore != null) "upload" else "debug")
         }
     }
 }
