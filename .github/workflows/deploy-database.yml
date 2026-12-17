@@ -39,4 +39,4 @@ jobs:
             echo "::warning::Add PURGE_SECRET (a random string of 16+ characters) in Settings > Secrets and variables > Actions, then run this again. Until then the yearly auto-delete does not run."
             exit 0
           fi
-          supabase secrets set PURGE_SECRET="$PURGE_SECRET" --project-ref "$SUPABASE_PROJECT_REF"
+          supabase secrets set PURGE_SECRET="$PURGE_SECRET" --project-ref "$SUPABASE_PROJECT_REF" --yes
