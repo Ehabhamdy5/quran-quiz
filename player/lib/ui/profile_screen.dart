@@ -228,7 +228,7 @@ class _Stat extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-                if (note != null) Text(note!, style: TextStyle(fontSize: 12, color: BrandColors.muted)),
+                if (note != null) Text(note!, style: Theme.of(context).textTheme.labelSmall),
               ],
             ),
           ),

@@ -115,15 +115,15 @@ class _StartScreenState extends State<StartScreen> {
                               ],
                             ),
                             const SizedBox(height: 24),
-                            TextField(
-                              controller: _name,
-                              maxLength: 24,
-                              textInputAction: TextInputAction.go,
-                              decoration: const InputDecoration(
-                                labelText: 'اسمك في لوحة المتصدرين',
-                                prefixIcon: Icon(Icons.person_outline),
+                            LabeledField(
+                              label: 'اسمك في لوحة المتصدرين',
+                              field: TextField(
+                                controller: _name,
+                                maxLength: 24,
+                                textInputAction: TextInputAction.go,
+                                decoration: const InputDecoration(hintText: 'اكتب اسمك', prefixIcon: Icon(Icons.person_outline)),
+                                onSubmitted: (_) => _register(),
                               ),
-                              onSubmitted: (_) => _register(),
                             ),
                             if (_error != null) Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
                             const SizedBox(height: 12),

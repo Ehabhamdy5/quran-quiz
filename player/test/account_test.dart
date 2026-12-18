@@ -7,6 +7,8 @@ import 'package:quran_quiz/data/models.dart';
 import 'package:quran_quiz/ui/profile_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:quran_quiz/ui/brand.dart';
+
 import 'fake_api.dart';
 
 void phone(WidgetTester tester) {
@@ -14,6 +16,9 @@ void phone(WidgetTester tester) {
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 }
+
+/// حقل النص الذي تسميته [label] (التسمية فوق الحقل لا داخله).
+Finder field(String label) => find.descendant(of: find.widgetWithText(LabeledField, label), matching: find.byType(TextField));
 
 void main() {
   setUp(() {
@@ -43,13 +48,13 @@ void main() {
 
     await tester.tap(find.text('احفظ مسيرتي'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.widgetWithText(TextField, 'البريد الإلكتروني'), 'ahmad@example.com');
-    await tester.enterText(find.widgetWithText(TextField, 'كلمة المرور (8 أحرف على الأقل)'), 'short');
+    await tester.enterText(field('البريد الإلكتروني'), 'ahmad@example.com');
+    await tester.enterText(field('كلمة المرور (8 أحرف على الأقل)'), 'short');
     await tester.tap(find.widgetWithText(FilledButton, 'احفظ مسيرتي').last);
     await tester.pumpAndSettle();
     expect(find.text('كلمة المرور من 8 أحرف على الأقل'), findsOneWidget);
 
-    await tester.enterText(find.widgetWithText(TextField, 'كلمة المرور (8 أحرف على الأقل)'), 'secret-123');
+    await tester.enterText(field('كلمة المرور (8 أحرف على الأقل)'), 'secret-123');
     await tester.tap(find.widgetWithText(FilledButton, 'احفظ مسيرتي').last);
     await tester.pumpAndSettle();
     expect(api.accountEmail, 'ahmad@example.com');
@@ -65,13 +70,13 @@ void main() {
 
     await tester.tap(find.text('لدي حساب محفوظ؟ ادخل به'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.widgetWithText(TextField, 'البريد الإلكتروني'), 'saved@example.com');
-    await tester.enterText(find.widgetWithText(TextField, 'كلمة المرور (8 أحرف على الأقل)'), 'wrong-pass');
+    await tester.enterText(field('البريد الإلكتروني'), 'saved@example.com');
+    await tester.enterText(field('كلمة المرور (8 أحرف على الأقل)'), 'wrong-pass');
     await tester.tap(find.widgetWithText(FilledButton, 'دخول'));
     await tester.pumpAndSettle();
     expect(find.text('البريد أو كلمة المرور غير صحيحة'), findsOneWidget);
 
-    await tester.enterText(find.widgetWithText(TextField, 'كلمة المرور (8 أحرف على الأقل)'), 'secret-123');
+    await tester.enterText(field('كلمة المرور (8 أحرف على الأقل)'), 'secret-123');
     await tester.tap(find.widgetWithText(FilledButton, 'دخول'));
     await tester.pumpAndSettle();
     expect(api.accountEmail, 'saved@example.com');

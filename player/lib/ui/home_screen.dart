@@ -194,7 +194,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     crossAxisCount: columns,
                     mainAxisSpacing: 12,
                     crossAxisSpacing: 12,
-                    mainAxisExtent: 112 + 52 * MediaQuery.textScalerOf(context).scale(1),
+                    mainAxisExtent: 118 + 56 * MediaQuery.textScalerOf(context).scale(1),
                   ),
                   children: [
                     for (final c in categoryNames.entries)
@@ -263,17 +263,16 @@ class _Hero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const white = TextStyle(color: Colors.white);
+    final white = TextStyle(color: BrandColors.deepGreen);
+    final secondary = TextStyle(color: BrandColors.muted);
     final season = seasonOf(DateTime.now());
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [BrandColors.olive, BrandColors.oliveDark],
-            begin: AlignmentDirectional.topStart,
-            end: AlignmentDirectional.bottomEnd,
-          ),
+          color: BrandColors.card,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: BrandColors.gold.withValues(alpha: 0.55)),
         ),
         child: CustomPaint(
           painter: _HeroPattern(),
@@ -285,7 +284,7 @@ class _Hero extends StatelessWidget {
                 if (season != null) ...[
                   Row(
                     children: [
-                      Icon(Icons.nightlight_round, color: BrandColors.goldBright, size: 18),
+                      Icon(Icons.nightlight_round, color: BrandColors.gold, size: 18),
                       const SizedBox(width: 6),
                       Text(season.title, style: white.copyWith(fontSize: 14, fontWeight: FontWeight.w700)),
                       const SizedBox(width: 8),
@@ -293,7 +292,7 @@ class _Hero extends StatelessWidget {
                         child: Text(
                           season.line,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontFamily: quranFrameFont, fontSize: 16, color: BrandColors.goldBright),
+                          style: TextStyle(fontFamily: quranFrameFont, fontSize: 16, color: BrandColors.gold),
                         ),
                       ),
                     ],
@@ -312,7 +311,7 @@ class _Hero extends StatelessWidget {
                           padding: const EdgeInsets.all(2),
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            border: Border.all(color: BrandColors.goldBright, width: 2),
+                            border: Border.all(color: BrandColors.gold, width: 2),
                           ),
                           child: avatar,
                         ),
@@ -332,19 +331,19 @@ class _Hero extends StatelessWidget {
                             spacing: 10,
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
-                              Text('مستواك: $level', style: white.copyWith(fontSize: 14)),
+                              Text('مستواك: $level', style: secondary.copyWith(fontSize: 14.5)),
                               if (streak >= 1)
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(Icons.local_fire_department, color: BrandColors.goldBright, size: 17),
+                                    Icon(Icons.local_fire_department, color: BrandColors.warning, size: 18),
                                     Text(
                                       streak == 1 ? 'بدأت سلسلتك' : '$streak أيام',
                                       style: white.copyWith(fontSize: 13.5, fontWeight: FontWeight.w700),
                                     ),
                                   ],
                                 ),
-                              if (best != null) Text('أفضل نتيجة: $best', style: white.copyWith(fontSize: 13.5)),
+                              if (best != null) Text('أفضل نتيجة: $best', style: secondary.copyWith(fontSize: 14.5)),
                             ],
                           ),
                         ],
@@ -354,11 +353,7 @@ class _Hero extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: BrandColors.goldBright,
-                    foregroundColor: BrandColors.oliveDark,
-                    padding: const EdgeInsets.symmetric(vertical: 13),
-                  ),
+                  style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 13)),
                   onPressed: onPlay,
                   icon: const Icon(Icons.play_arrow_rounded, size: 26),
                   label: const Text('جولة منوّعة', style: TextStyle(fontSize: 18)),
@@ -366,7 +361,7 @@ class _Hero extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   'عشرة أسئلة منوّعة · $seconds ثانية للسؤال · بلا خصم على الخطأ',
-                  style: white.copyWith(fontSize: 13),
+                  style: secondary.copyWith(fontSize: 14),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -382,7 +377,7 @@ class _Hero extends StatelessWidget {
 class _HeroPattern extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = Colors.white.withValues(alpha: 0.07);
+    final paint = Paint()..color = BrandColors.olive.withValues(alpha: 0.05);
     for (final (dx, dy, r) in [(0.08, 0.2, 46.0), (0.02, 0.85, 30.0), (0.25, 0.98, 18.0), (0.93, 1.05, 40.0)]) {
       drawStar(canvas, Offset(size.width * dx, size.height * dy), r, paint);
     }
@@ -582,7 +577,7 @@ class _DailyCard extends StatelessWidget {
                   const Text('تحدي اليوم', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                   Text(
                     d.played ? 'أنهيته بـ ${d.score ?? 0} نقطة. التحدي التالي $reset.' : 'خمسة أسئلة موحدة لكل اللاعبين، بنقاط مضاعفة.',
-                    style: TextStyle(fontSize: 14, color: BrandColors.muted),
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
               ),

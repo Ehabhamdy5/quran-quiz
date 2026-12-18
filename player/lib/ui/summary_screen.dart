@@ -210,15 +210,19 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 const SizedBox(height: 12),
                 Container(
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(color: BrandColors.oliveDark, borderRadius: BorderRadius.circular(16)),
+                  decoration: BoxDecoration(
+                    color: BrandColors.correctTint,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: BrandColors.olive.withValues(alpha: 0.4)),
+                  ),
                   child: Row(
                     children: [
-                      Icon(Icons.military_tech, color: BrandColors.goldBright, size: 36),
+                      Icon(Icons.military_tech, color: BrandColors.gold, size: 36),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
                           'بارك الله فيك، انتقلت إلى المستوى «${levelNames[s.promotedTo] ?? s.promotedTo}»',
-                          style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700),
+                          style: TextStyle(color: BrandColors.deepGreen, fontSize: 16, fontWeight: FontWeight.w700),
                         ),
                       ),
                     ],
@@ -279,7 +283,7 @@ class _ChallengeResult extends StatelessWidget {
             '$score',
             style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: highlight ? BrandColors.olive : BrandColors.muted),
           ),
-          Text('$correct من ${me.total}', style: TextStyle(fontSize: 13, color: BrandColors.muted)),
+          Text('$correct من ${me.total}', style: Theme.of(context).textTheme.bodySmall),
         ],
       ),
     );
@@ -339,7 +343,7 @@ class _NewBadges extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(badgeInfo[id]?.$1 ?? id, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                      Text(badgeInfo[id]?.$2 ?? '', style: TextStyle(fontSize: 13, color: BrandColors.muted)),
+                      Text(badgeInfo[id]?.$2 ?? '', style: Theme.of(context).textTheme.bodySmall),
                     ],
                   ),
                 ),

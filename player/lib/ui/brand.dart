@@ -81,7 +81,15 @@ ThemeData buildBrandTheme() {
     error: BrandColors.wrong,
     outline: BrandColors.border,
   );
-  final base = ThemeData(colorScheme: scheme, fontFamily: brandFontFamily);
+  // كثافة قياسية على كل الأجهزة: على الويب في الحاسوب تصير الكثافة الافتراضية «مضغوطة» فتنزل أهداف اللمس إلى 40.
+  // وخط أميري احتياطي للرموز التي لا يحملها خط الواجهة، مثل ﷺ.
+  final base = ThemeData(
+    colorScheme: scheme,
+    fontFamily: brandFontFamily,
+    fontFamilyFallback: const ['Amiri'],
+    visualDensity: VisualDensity.standard,
+    materialTapTargetSize: MaterialTapTargetSize.padded,
+  );
   final ink = BrandColors.deepGreen;
   final text = base.textTheme
       .copyWith(
@@ -93,10 +101,11 @@ ThemeData buildBrandTheme() {
         titleSmall: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, height: 1.5, color: BrandColors.gold),
         bodyLarge: TextStyle(fontSize: 16, height: 1.7),
         bodyMedium: TextStyle(fontSize: 15, height: 1.7),
-        bodySmall: TextStyle(fontSize: 13, height: 1.5, color: BrandColors.muted),
+        // النصوص الثانوية: 14 و13 بدل 13 و12، بلون أغمق (تباين 7:1 تقريبًا على الخلفية الكريمية).
+        bodySmall: TextStyle(fontSize: 14, height: 1.55, color: BrandColors.muted),
         labelLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-        labelMedium: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: BrandColors.muted),
-        labelSmall: TextStyle(fontSize: 12, height: 1.5, color: BrandColors.muted),
+        labelMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: BrandColors.muted),
+        labelSmall: TextStyle(fontSize: 13, height: 1.5, color: BrandColors.muted),
       )
       .apply(fontFamily: brandFontFamily, bodyColor: ink, displayColor: ink);
   // apply() يوحّد اللون، فنعيد ألوان العناوين المميزة.
@@ -148,6 +157,9 @@ ThemeData buildBrandTheme() {
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       ),
     ),
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(minimumSize: const Size(minTouch, minTouch), visualDensity: VisualDensity.standard),
+    ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: BrandColors.olive,
@@ -158,6 +170,7 @@ ThemeData buildBrandTheme() {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: BrandColors.card,
+      hintStyle: TextStyle(fontFamily: brandFontFamily, fontSize: 15, color: BrandColors.muted),
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
@@ -186,6 +199,26 @@ ThemeData buildBrandTheme() {
     ),
     dividerTheme: DividerThemeData(color: BrandColors.border, space: 1),
     progressIndicatorTheme: ProgressIndicatorThemeData(color: BrandColors.olive),
+  );
+}
+
+/// حقل نص بتسمية فوقه خارج الإطار، فلا تقطع التسميةُ إطارَ الحقل كما في التسمية العائمة.
+class LabeledField extends StatelessWidget {
+  const LabeledField({super.key, required this.label, required this.field});
+  final String label;
+  final Widget field;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Padding(
+        padding: const EdgeInsetsDirectional.only(start: 4, bottom: 6),
+        child: Text(label, style: Theme.of(context).textTheme.titleSmall?.copyWith(color: BrandColors.deepGreen)),
+      ),
+      field,
+    ],
   );
 }
 

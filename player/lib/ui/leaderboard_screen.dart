@@ -161,7 +161,7 @@ class _Row extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: BrandColors.olive),
             ),
             const SizedBox(width: 4),
-            Text('نقطة', style: TextStyle(fontSize: 13, color: BrandColors.muted)),
+            Text('نقطة', style: Theme.of(context).textTheme.bodySmall),
           ],
         ),
       ),
