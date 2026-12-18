@@ -101,27 +101,32 @@ class _AccountSheetState extends State<_AccountSheet> {
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: 14),
-            TextField(
-              controller: _email,
-              keyboardType: TextInputType.emailAddress,
-              textDirection: TextDirection.ltr,
-              autofillHints: const [AutofillHints.email],
-              decoration: const InputDecoration(labelText: 'البريد الإلكتروني', prefixIcon: Icon(Icons.alternate_email)),
+            LabeledField(
+              label: 'البريد الإلكتروني',
+              field: TextField(
+                controller: _email,
+                keyboardType: TextInputType.emailAddress,
+                textDirection: TextDirection.ltr,
+                autofillHints: const [AutofillHints.email],
+                decoration: const InputDecoration(prefixIcon: Icon(Icons.alternate_email)),
+              ),
             ),
             const SizedBox(height: 10),
-            TextField(
-              controller: _password,
-              obscureText: _hide,
-              textDirection: TextDirection.ltr,
-              autofillHints: [_signIn ? AutofillHints.password : AutofillHints.newPassword],
-              onSubmitted: (_) => _submit(),
-              decoration: InputDecoration(
-                labelText: 'كلمة المرور (8 أحرف على الأقل)',
-                prefixIcon: const Icon(Icons.lock_outline),
-                suffixIcon: IconButton(
-                  tooltip: _hide ? 'إظهار' : 'إخفاء',
-                  icon: Icon(_hide ? Icons.visibility_outlined : Icons.visibility_off_outlined),
-                  onPressed: () => setState(() => _hide = !_hide),
+            LabeledField(
+              label: 'كلمة المرور (8 أحرف على الأقل)',
+              field: TextField(
+                controller: _password,
+                obscureText: _hide,
+                textDirection: TextDirection.ltr,
+                autofillHints: [_signIn ? AutofillHints.password : AutofillHints.newPassword],
+                onSubmitted: (_) => _submit(),
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.lock_outline),
+                  suffixIcon: IconButton(
+                    tooltip: _hide ? 'إظهار' : 'إخفاء',
+                    icon: Icon(_hide ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                    onPressed: () => setState(() => _hide = !_hide),
+                  ),
                 ),
               ),
             ),

@@ -99,7 +99,7 @@ class _StartScreenState extends State<StartScreen> {
                             Text('اختبر معلوماتك القرآنية', style: theme.textTheme.headlineMedium, textAlign: TextAlign.center),
                             const SizedBox(height: 8),
                             Text(
-                              'أسئلة في التفسير ومعاني الكلمات وقصص القرآن، يراجعها الفريق العلمي لمركز تفسير.',
+                              'أسئلة في التفسير ومعاني الكلمات وقصص القرآن.',
                               style: theme.textTheme.bodyMedium,
                               textAlign: TextAlign.center,
                             ),
@@ -115,15 +115,15 @@ class _StartScreenState extends State<StartScreen> {
                               ],
                             ),
                             const SizedBox(height: 24),
-                            TextField(
-                              controller: _name,
-                              maxLength: 24,
-                              textInputAction: TextInputAction.go,
-                              decoration: const InputDecoration(
-                                labelText: 'اسمك في لوحة المتصدرين',
-                                prefixIcon: Icon(Icons.person_outline),
+                            LabeledField(
+                              label: 'اسمك في لوحة المتصدرين',
+                              field: TextField(
+                                controller: _name,
+                                maxLength: 24,
+                                textInputAction: TextInputAction.go,
+                                decoration: const InputDecoration(hintText: 'اكتب اسمك', prefixIcon: Icon(Icons.person_outline)),
+                                onSubmitted: (_) => _register(),
                               ),
-                              onSubmitted: (_) => _register(),
                             ),
                             if (_error != null) Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
                             const SizedBox(height: 12),
@@ -135,7 +135,11 @@ class _StartScreenState extends State<StartScreen> {
                               label: const Text('لدي حساب محفوظ؟ ادخل به'),
                             ),
                             const SizedBox(height: 16),
-                            Text('مراجعة علمية: الفريق العلمي لمركز تفسير', style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
+                            Text(
+                              'جميع الأسئلة وأجوبتها موثّقة بمصادرها المعتمدة',
+                              style: theme.textTheme.bodySmall,
+                              textAlign: TextAlign.center,
+                            ),
                           ],
                         ),
                       ),

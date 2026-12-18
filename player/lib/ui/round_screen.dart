@@ -8,7 +8,7 @@ import 'package:pointer_interceptor/pointer_interceptor.dart';
 
 import '../data/game_api.dart';
 import '../data/models.dart';
-import 'avatars.dart';
+import 'benefit_share.dart';
 import 'brand.dart';
 import 'extras.dart';
 import 'media_view.dart';
@@ -16,7 +16,6 @@ import 'ornaments.dart';
 import 'question_view.dart';
 import 'report_dialog.dart';
 import 'round_chrome.dart';
-import '../data/local_store.dart';
 import 'summary_screen.dart';
 
 /// جولة كاملة: سؤال بعدّاد، ثم كشف الإجابة في مكانها مع الفائدة، حتى الملخص.
@@ -46,10 +45,7 @@ class _RoundScreenState extends State<RoundScreen> {
   int _position = 1;
   double _remaining = 0;
   double _delay = 0;
-  int _streak = 0;
   final _saved = <String>{};
-  Player? _player;
-  int? _best;
   Timer? _timer;
   final _review = <ReviewItem>[];
 
@@ -57,19 +53,6 @@ class _RoundScreenState extends State<RoundScreen> {
   void initState() {
     super.initState();
     _start();
-    _loadPlayer();
-  }
-
-  /// صورة اللاعب ومستواه وأفضل نتيجة له، لخانات الشاشة؛ لا تعطّل الجولة إن تعذّرت.
-  Future<void> _loadPlayer() async {
-    try {
-      final p = await widget.api.currentPlayer();
-      if (mounted) setState(() => _player = p);
-    } catch (_) {}
-    try {
-      final best = (await LocalStore.open()).best(widget.categoryId);
-      if (mounted) setState(() => _best = best);
-    } catch (_) {}
   }
 
   @override
@@ -119,8 +102,8 @@ class _RoundScreenState extends State<RoundScreen> {
         _remaining = (_remaining - 0.1).clamp(0, double.infinity);
       }
     });
-    // تكة خفيفة في الثواني الثلاث الأخيرة.
-    if (_delay == 0 && _remaining.ceil() != before && before <= 3 && before > 0) {
+    // تكة خفيفة في الثواني الأخيرة، مع التنبيه البصري في شريط الوقت.
+    if (_delay == 0 && _remaining.ceil() != before && before <= TimerBar.urgentFrom && before > 0) {
       HapticFeedback.selectionClick();
       Sfx.tick();
     }
@@ -155,10 +138,7 @@ class _RoundScreenState extends State<RoundScreen> {
         HapticFeedback.mediumImpact();
         Sfx.wrong();
       }
-      setState(() {
-        _result = r;
-        _streak = r.streak;
-      });
+      setState(() => _result = r);
     });
     if (mounted) setState(() => _sending = false);
   }
@@ -235,18 +215,19 @@ class _RoundScreenState extends State<RoundScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Padding(padding: const EdgeInsets.fromLTRB(10, 6, 10, 0), child: _header(q)),
-                        Padding(
-                          padding: EdgeInsets.fromLTRB(40, compactRound(context) ? 4 : 12, 40, 0),
-                          child: StarProgress(total: q.questionCount, current: q.position),
-                        ),
+                        Padding(padding: const EdgeInsets.fromLTRB(4, 4, 4, 0), child: _header(q)),
+                        if (_result == null)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(12, 14, 12, 0),
+                            child: TimerBar(remaining: _remaining, total: q.timeLimit.toDouble(), waiting: _delay > 0),
+                          ),
                         Expanded(
                           // قبل الإجابة يتوسط السؤال المساحة؛ وبعدها يُقرأ من الأعلى مع الفائدة.
                           child: _result == null && q.media == null && q.type != 'ordering'
                               // السؤال وخياراته كاملة على الشاشة دائمًا: إن طال النص صُغّرت الكتلة كلها قليلًا بدل أن يختفي خيار.
                               ? LayoutBuilder(
                                   builder: (context, box) => Padding(
-                                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                                     child: FittedBox(
                                       fit: BoxFit.scaleDown,
                                       child: SizedBox(
@@ -263,9 +244,9 @@ class _RoundScreenState extends State<RoundScreen> {
                               : _result == null && q.media == null
                               ? LayoutBuilder(
                                   builder: (context, box) => SingleChildScrollView(
-                                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                                     child: ConstrainedBox(
-                                      constraints: BoxConstraints(minHeight: (box.maxHeight - 20).clamp(0, double.infinity)),
+                                      constraints: BoxConstraints(minHeight: (box.maxHeight - 24).clamp(0, double.infinity)),
                                       child: Column(
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -274,7 +255,7 @@ class _RoundScreenState extends State<RoundScreen> {
                                     ),
                                   ),
                                 )
-                              : ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: _body(q)),
+                              : ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: _body(q)),
                         ),
                       ],
                     ),
@@ -286,20 +267,12 @@ class _RoundScreenState extends State<RoundScreen> {
   }
 
   Widget _header(ShownQuestion q) {
-    final p = _player;
     final r = _result;
     return RoundHeader(
-      title: 'السؤال ${q.position} من ${q.questionCount}',
+      current: q.position,
+      total: q.questionCount,
       score: r?.score ?? q.score,
-      streak: _streak,
-      level: p == null ? null : levelNames[p.level],
       onClose: () => Navigator.of(context).maybePop(),
-      avatar: PlayerAvatar(
-        name: p?.name ?? '',
-        avatar: p?.avatar,
-        photoUrl: p?.photoPath == null ? null : widget.api.photoUrl(p!.photoPath!),
-        size: 44,
-      ),
       floating: r != null && r.isCorrect && r.points > 0 ? FloatingPoints(key: ValueKey('pts-${q.questionId}'), points: r.points) : null,
     );
   }
@@ -332,22 +305,23 @@ class _RoundScreenState extends State<RoundScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            // النص يلتف بلا حد لعدد الأسطر، في الوسط، داخل حشو أفقي واسع.
             QuranText(
               q.prompt,
               textAlign: TextAlign.center,
               style: (r == null ? theme.textTheme.titleLarge : theme.textTheme.titleMedium)?.copyWith(
-                fontSize: r == null ? (compactRound(context) ? 19 : 21) : 17,
-                height: compactRound(context) ? 1.55 : 1.7,
+                fontSize: r == null ? (compactRound(context) ? 19 : 21) : 17.5,
+                height: compactRound(context) ? 1.6 : 1.7,
               ),
             ),
             if (where != null) ...[
-              const SizedBox(height: 4),
-              Text(q.ayah == null ? 'سورة $where' : '$where: ${q.ayah}', style: theme.textTheme.labelSmall),
+              const SizedBox(height: 10),
+              _AyahRef(text: q.ayah == null ? 'سورة $where' : 'سورة $where، الآية ${q.ayah}'),
             ],
           ],
         ),
       ),
-      SizedBox(height: compactRound(context) ? 10 : 18),
+      SizedBox(height: compactRound(context) ? 14 : 20),
       if (q.media != null && r == null) ...[MediaView(q.media!, key: ValueKey('q-${q.questionId}')), const SizedBox(height: 16)],
       AnswerInput(
         key: ValueKey(q.questionId),
@@ -375,8 +349,7 @@ class _RoundScreenState extends State<RoundScreen> {
     ];
   }
 
-  /// أسفل الشاشة دائمًا: تقدّم الجولة والتتابع، ثم زرّا الانتقال والإبلاغ بعد الإجابة.
-  /// أسفل الشاشة: العدّاد بين خانتي الصحيحة وأفضل نتيجة، ونجوم الجولة؛ وبعد الإجابة زرّا الانتقال والإبلاغ.
+  /// أسفل الشاشة: قبل الإجابة تلميح ونجوم الدقة؛ وبعدها زرّا الانتقال والإبلاغ.
   Widget _footer(ShownQuestion q, AnswerResult? r) {
     final answered = _review.length;
     final correct = _review.where((x) => x.isCorrect).length;
@@ -387,39 +360,24 @@ class _RoundScreenState extends State<RoundScreen> {
         child: Readable(
           shrinkHeight: true,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (r == null) ...[
-                  TimerPanel(
-                    remaining: _remaining,
-                    total: q.timeLimit.toDouble(),
-                    waiting: _delay > 0,
-                    start: (Icons.check_circle, '$correct/$answered', 'إجابات صحيحة'),
-                    end: (Icons.emoji_events, _best == null ? '—' : '$_best', 'أفضل نتيجة'),
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+            child: r == null
+                ? Row(
                     children: [
-                      Flexible(
+                      Expanded(
                         child: Text(
                           _delay > 0
                               ? 'شاهد اللقطة، ثم يبدأ العدّاد'
                               : (q.type == 'ordering' ? 'رتّب ثم أكّد قبل انتهاء الوقت' : 'اختر إجابتك قبل انتهاء الوقت'),
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(color: BrandColors.deepGreen, fontWeight: FontWeight.w700),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(color: BrandColors.deepGreen, fontWeight: FontWeight.w700),
                         ),
                       ),
                       const SizedBox(width: 10),
                       MedalStars(correct: correct, answered: answered),
                     ],
-                  ),
-                ] else ...[
-                  const SizedBox(height: 6),
-                  _actions(q, r),
-                ],
-              ],
-            ),
+                  )
+                : _actions(q, r),
           ),
         ),
       ),
@@ -431,8 +389,9 @@ class _RoundScreenState extends State<RoundScreen> {
       Expanded(
         child: FilledButton.icon(
           onPressed: _next,
+          iconAlignment: IconAlignment.end,
           icon: Icon(r.isLast ? Icons.emoji_events : Icons.arrow_forward),
-          label: Text(r.isLast ? 'عرض النتيجة' : 'السؤال التالي'),
+          label: Text(r.isLast ? 'عرض النتيجة' : 'السؤال التالي (${q.position + 1} من ${q.questionCount})'),
         ),
       ),
       const SizedBox(width: 8),
@@ -524,7 +483,7 @@ class _Verdict extends StatelessWidget {
     final note = ok
         ? (r.streak >= 3 ? 'تتابع ${r.streak} إجابات صحيحة' : _praise[r.points % _praise.length])
         : 'لا خصم على الخطأ، والفائدة مكسب.';
-    return Container(
+    final box = Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(color: ok ? BrandColors.correct : BrandColors.wrong, borderRadius: BorderRadius.circular(16)),
       child: Row(
@@ -539,14 +498,48 @@ class _Verdict extends StatelessWidget {
                   title,
                   style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
                 ),
-                Text(note, style: const TextStyle(color: Colors.white, fontSize: 14)),
+                Text(note, style: const TextStyle(color: Colors.white, fontSize: 15)),
               ],
             ),
           ),
         ],
       ),
     );
+    if (!ok) return box;
+    // المكافأة: نجوم تنطلق من البطاقة لحظة الإجابة الصحيحة.
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        box,
+        const Positioned.fill(child: RewardBurst()),
+      ],
+    );
   }
+}
+
+/// مرجع الآية تحت نص السؤال: أيقونة المصحف واسم السورة ورقم الآية بخط واضح.
+class _AyahRef extends StatelessWidget {
+  const _AyahRef({required this.text});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+    decoration: BoxDecoration(color: BrandColors.correctTint, borderRadius: BorderRadius.circular(14)),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(Icons.menu_book_outlined, size: 17, color: BrandColors.olive),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(
+            text,
+            style: TextStyle(fontFamily: brandFontFamily, fontSize: 14.5, fontWeight: FontWeight.w700, color: BrandColors.deepGreen),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 const _praise = ['أحسنت، بارك الله فيك', 'إجابة موفّقة', 'ما شاء الله', 'زادك الله علمًا'];
@@ -588,7 +581,6 @@ class _BenefitCard extends StatelessWidget {
                     child: TextButton.icon(
                       onPressed: onSave,
                       style: TextButton.styleFrom(
-                        visualDensity: VisualDensity.compact,
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         textStyle: TextStyle(fontFamily: brandFontFamily, fontSize: 13.5, fontWeight: FontWeight.w700),
                       ),
@@ -618,6 +610,11 @@ class _BenefitCard extends StatelessWidget {
                 Expanded(child: Text('المصدر: $source', style: theme.textTheme.bodySmall)),
               ],
             ),
+          ),
+          const SizedBox(height: 4),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: BenefitShareButtons(benefit: benefit, source: source),
           ),
         ],
       ),

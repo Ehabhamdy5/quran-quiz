@@ -80,7 +80,7 @@ class AyahFrame extends StatelessWidget {
                 SizedBox(height: compact ? 2 : 6),
                 Text(
                   where,
-                  style: TextStyle(fontFamily: brandFontFamily, fontSize: 12.5, color: BrandColors.muted),
+                  style: TextStyle(fontFamily: brandFontFamily, fontSize: 13.5, color: BrandColors.muted),
                 ),
               ],
             ],
@@ -222,18 +222,8 @@ class _RingPainter extends CustomPainter {
   bool shouldRepaint(_RingPainter old) => old.value != value || old.color != color;
 }
 
-/// لون مميز لكل تصنيف، متناسق مع الهوية.
-Color categoryAccent(int? id) => switch (id) {
-  1 => const Color(0xFF617335),
-  2 => const Color(0xFF3E7C74),
-  3 => const Color(0xFF9A6B2F),
-  4 => const Color(0xFF4F6B3A),
-  5 => const Color(0xFF6B5B95),
-  6 => const Color(0xFFA0522D),
-  7 => const Color(0xFF2F6E8E),
-  8 => const Color(0xFFB08A1E),
-  _ => BrandColors.olive,
-};
+/// لون التصنيفات: نظام لوني واحد هو اللون الأساسي للوحة اللاعب، وتتميز التصنيفات بأيقوناتها وأسمائها.
+Color categoryAccent(int? id) => BrandColors.olive;
 
 /// شارة التصنيف أعلى شاشة السؤال.
 class CategoryChip extends StatelessWidget {

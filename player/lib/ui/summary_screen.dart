@@ -12,9 +12,6 @@ import 'ornaments.dart';
 import 'round_screen.dart';
 import 'share_sheet.dart';
 
-/// رابط اللعبة الذي يُرفق بالمشاركة.
-const shareUrl = 'https://ehabhamdy5.github.io/quran-quiz/';
-
 /// نتيجة الجولة: نقاط متحركة، تقييم، أفضل نتيجة، مراجعة الأخطاء، ومشاركة وإعادة.
 class SummaryScreen extends StatefulWidget {
   const SummaryScreen({super.key, required this.summary, this.review = const [], this.api, this.categoryId});
@@ -154,7 +151,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
     };
 
     return Scaffold(
-      appBar: AppBar(title: Text(title), automaticallyImplyLeading: false),
+      appBar: AppBar(
+        title: Text(title),
+        leading: IconButton(tooltip: 'العودة إلى الرئيسية', icon: const BackButtonIcon(), onPressed: () => Navigator.of(context).pop()),
+      ),
       body: SafeArea(
         child: Readable(
           child: ListView(
@@ -210,15 +210,19 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 const SizedBox(height: 12),
                 Container(
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(color: BrandColors.oliveDark, borderRadius: BorderRadius.circular(16)),
+                  decoration: BoxDecoration(
+                    color: BrandColors.correctTint,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: BrandColors.olive.withValues(alpha: 0.4)),
+                  ),
                   child: Row(
                     children: [
-                      Icon(Icons.military_tech, color: BrandColors.goldBright, size: 36),
+                      Icon(Icons.military_tech, color: BrandColors.gold, size: 36),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
                           'بارك الله فيك، انتقلت إلى المستوى «${levelNames[s.promotedTo] ?? s.promotedTo}»',
-                          style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700),
+                          style: TextStyle(color: BrandColors.deepGreen, fontSize: 16, fontWeight: FontWeight.w700),
                         ),
                       ),
                     ],
@@ -226,21 +230,29 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 ),
               ],
               const SizedBox(height: 16),
-              if (widget.api != null) ...[
-                FilledButton.icon(onPressed: _replay, icon: const Icon(Icons.replay), label: const Text('جولة أخرى')),
-                const SizedBox(height: 10),
-              ],
-              OutlinedButton.icon(onPressed: _shareResult, icon: const Icon(Icons.share), label: const Text('شارك نتيجتك')),
-              if (_challengeLink != null) ...[
-                const SizedBox(height: 10),
-                OutlinedButton.icon(
-                  onPressed: _challengeFriend,
-                  icon: const Icon(Icons.sports_kabaddi),
-                  label: const Text('تحدَّ صديقًا بالأسئلة نفسها'),
+              // مخرج أساسي واحد، والمشاركة والتحدي خياران ثانويان أصغر، والعودة بسهم الرجوع أعلى الشاشة.
+              if (widget.api != null)
+                FilledButton.icon(onPressed: _replay, icon: const Icon(Icons.replay), label: const Text('جولة أخرى'))
+              else
+                FilledButton.icon(
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.home_outlined),
+                  label: const Text('العودة إلى الرئيسية'),
                 ),
-              ],
-              const SizedBox(height: 8),
-              TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('العودة')),
+              const SizedBox(height: 6),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 4,
+                children: [
+                  TextButton.icon(onPressed: _shareResult, icon: const Icon(Icons.share, size: 20), label: const Text('شارك نتيجتك')),
+                  if (_challengeLink != null)
+                    TextButton.icon(
+                      onPressed: _challengeFriend,
+                      icon: const Icon(Icons.sports_kabaddi, size: 20),
+                      label: const Text('تحدَّ صديقًا بالأسئلة نفسها'),
+                    ),
+                ],
+              ),
               if (mistakes.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Text('راجع ما فاتك (${mistakes.length})', style: theme.textTheme.titleMedium),
@@ -279,7 +291,7 @@ class _ChallengeResult extends StatelessWidget {
             '$score',
             style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: highlight ? BrandColors.olive : BrandColors.muted),
           ),
-          Text('$correct من ${me.total}', style: TextStyle(fontSize: 13, color: BrandColors.muted)),
+          Text('$correct من ${me.total}', style: Theme.of(context).textTheme.bodySmall),
         ],
       ),
     );
@@ -339,7 +351,7 @@ class _NewBadges extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(badgeInfo[id]?.$1 ?? id, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                      Text(badgeInfo[id]?.$2 ?? '', style: TextStyle(fontSize: 13, color: BrandColors.muted)),
+                      Text(badgeInfo[id]?.$2 ?? '', style: Theme.of(context).textTheme.bodySmall),
                     ],
                   ),
                 ),

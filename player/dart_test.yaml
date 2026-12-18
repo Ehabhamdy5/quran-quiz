@@ -1,2 +1,4 @@
 tags:
   integration:
+  screenshots:
+    skip: "لقطات للمراجعة البصرية؛ شغّلها بـ --run-skipped --tags screenshots --update-goldens"
