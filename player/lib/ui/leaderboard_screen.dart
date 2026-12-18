@@ -65,11 +65,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                   ],
                 ),
               ),
-              if (_kind == 'weekly')
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                  child: Text('تبدأ لوحة الأسبوع من جديد كل جمعة', style: theme.textTheme.bodySmall),
-                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: _ScoringNote(weekly: _kind == 'weekly'),
+              ),
               const SizedBox(height: 8),
               Expanded(
                 child: FutureBuilder<List<LeaderboardEntry>>(
@@ -79,22 +78,38 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                     if (!snap.hasData) return const Center(child: CircularProgressIndicator());
                     final rows = snap.data!;
                     if (rows.isEmpty) {
-                      return Center(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.emoji_events_outlined, size: 48, color: BrandColors.muted),
-                            const SizedBox(height: 8),
-                            Text('لا نتائج بعد. كن أول من يلعب!', style: theme.textTheme.bodyLarge),
-                          ],
-                        ),
+                      return Column(
+                        children: [
+                          Expanded(
+                            child: Center(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.emoji_events_outlined, size: 48, color: BrandColors.muted),
+                                  const SizedBox(height: 8),
+                                  Text('لا نتائج بعد. كن أول من يلعب!', style: theme.textTheme.bodyLarge),
+                                ],
+                              ),
+                            ),
+                          ),
+                          _MyPlace(entry: null, api: widget.api),
+                        ],
                       );
                     }
-                    return ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                      itemCount: rows.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 8),
-                      itemBuilder: (_, i) => _Row(entry: rows[i], api: widget.api),
+                    final me = rows.where((e) => e.isMe).firstOrNull;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: ListView.separated(
+                            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                            itemCount: rows.length,
+                            separatorBuilder: (_, _) => const SizedBox(height: 8),
+                            itemBuilder: (_, i) => _Row(entry: rows[i], api: widget.api),
+                          ),
+                        ),
+                        _MyPlace(entry: me, api: widget.api),
+                      ],
                     );
                   },
                 ),
@@ -163,6 +178,114 @@ class _Row extends StatelessWidget {
             const SizedBox(width: 4),
             Text('نقطة', style: Theme.of(context).textTheme.bodySmall),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// سطر يشرح طريقة حساب النقاط، كما يحسبها الخادم.
+class _ScoringNote extends StatelessWidget {
+  const _ScoringNote({required this.weekly});
+  final bool weekly;
+
+  static const rules =
+      'للإجابة الصحيحة 10 أو 20 أو 30 نقطة بحسب صعوبة السؤال، وتزيد حتى النصف كلما أسرعت، '
+      'ومن ثالث إجابة صحيحة متتالية 5 نقاط إضافية لكل إجابة. نقاط تحدي اليوم مضاعفة، ولا خصم على الخطأ.';
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+    decoration: BoxDecoration(
+      color: BrandColors.paper,
+      borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: BrandColors.border),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Icon(Icons.info_outline, size: 18, color: BrandColors.olive),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            weekly ? '$rules تبدأ لوحة الأسبوع من جديد كل جمعة.' : rules,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: BrandColors.deepGreen),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// بطاقة «مركزك» ثابتة أسفل اللوحة، تظهر حتى لو كان اللاعب خارج القائمة الظاهرة.
+class _MyPlace extends StatelessWidget {
+  const _MyPlace({required this.entry, required this.api});
+  final LeaderboardEntry? entry;
+  final GameApi api;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = entry;
+    final theme = Theme.of(context);
+    return Material(
+      color: BrandColors.cream,
+      child: SafeArea(
+        top: false,
+        child: Container(
+          margin: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: BrandColors.correctTint,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: BrandColors.olive, width: 1.6),
+            boxShadow: const [BoxShadow(color: Color(0x143F4B26), blurRadius: 10, offset: Offset(0, -2))],
+          ),
+          child: e == null
+              ? Row(
+                  children: [
+                    Icon(Icons.flag_outlined, color: BrandColors.olive),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text('مركزك: لم تدخل هذه اللوحة بعد. أجب إجابة صحيحة في جولة لتظهر فيها.', style: theme.textTheme.bodyMedium),
+                    ),
+                  ],
+                )
+              : Semantics(
+                  label: 'مركزك ${e.rank}، ${e.points} نقطة',
+                  excludeSemantics: true,
+                  child: Row(
+                    children: [
+                      Text('مركزك', style: theme.textTheme.titleSmall?.copyWith(color: BrandColors.deepGreen)),
+                      const SizedBox(width: 10),
+                      Text('${e.rank}', style: theme.textTheme.headlineSmall?.copyWith(color: BrandColors.olive, height: 1.1)),
+                      const SizedBox(width: 12),
+                      PlayerAvatar(
+                        name: e.name,
+                        avatar: e.avatar,
+                        photoUrl: e.photoPath == null ? null : api.photoUrl(e.photoPath!),
+                        size: 34,
+                        highlight: true,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          e.name,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                      Text(
+                        '${e.points}',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: BrandColors.olive),
+                      ),
+                      const SizedBox(width: 4),
+                      Text('نقطة', style: theme.textTheme.bodySmall),
+                    ],
+                  ),
+                ),
         ),
       ),
     );

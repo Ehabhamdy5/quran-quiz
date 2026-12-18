@@ -154,7 +154,10 @@ class _SummaryScreenState extends State<SummaryScreen> {
     };
 
     return Scaffold(
-      appBar: AppBar(title: Text(title), automaticallyImplyLeading: false),
+      appBar: AppBar(
+        title: Text(title),
+        leading: IconButton(tooltip: 'العودة إلى الرئيسية', icon: const BackButtonIcon(), onPressed: () => Navigator.of(context).pop()),
+      ),
       body: SafeArea(
         child: Readable(
           child: ListView(
@@ -230,21 +233,29 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 ),
               ],
               const SizedBox(height: 16),
-              if (widget.api != null) ...[
-                FilledButton.icon(onPressed: _replay, icon: const Icon(Icons.replay), label: const Text('جولة أخرى')),
-                const SizedBox(height: 10),
-              ],
-              OutlinedButton.icon(onPressed: _shareResult, icon: const Icon(Icons.share), label: const Text('شارك نتيجتك')),
-              if (_challengeLink != null) ...[
-                const SizedBox(height: 10),
-                OutlinedButton.icon(
-                  onPressed: _challengeFriend,
-                  icon: const Icon(Icons.sports_kabaddi),
-                  label: const Text('تحدَّ صديقًا بالأسئلة نفسها'),
+              // مخرج أساسي واحد، والمشاركة والتحدي خياران ثانويان أصغر، والعودة بسهم الرجوع أعلى الشاشة.
+              if (widget.api != null)
+                FilledButton.icon(onPressed: _replay, icon: const Icon(Icons.replay), label: const Text('جولة أخرى'))
+              else
+                FilledButton.icon(
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.home_outlined),
+                  label: const Text('العودة إلى الرئيسية'),
                 ),
-              ],
-              const SizedBox(height: 8),
-              TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('العودة')),
+              const SizedBox(height: 6),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 4,
+                children: [
+                  TextButton.icon(onPressed: _shareResult, icon: const Icon(Icons.share, size: 20), label: const Text('شارك نتيجتك')),
+                  if (_challengeLink != null)
+                    TextButton.icon(
+                      onPressed: _challengeFriend,
+                      icon: const Icon(Icons.sports_kabaddi, size: 20),
+                      label: const Text('تحدَّ صديقًا بالأسئلة نفسها'),
+                    ),
+                ],
+              ),
               if (mistakes.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 Text('راجع ما فاتك (${mistakes.length})', style: theme.textTheme.titleMedium),

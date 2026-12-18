@@ -156,7 +156,10 @@ void main() {
     await tester.pumpWidget(wrap(LeaderboardScreen(api: FakeGameApi())));
     await tester.pumpAndSettle();
     expect(find.text('أنا (أنت)'), findsOneWidget);
-    expect(find.text('تبدأ لوحة الأسبوع من جديد كل جمعة'), findsOneWidget);
+    expect(find.textContaining('تبدأ لوحة الأسبوع من جديد كل جمعة'), findsOneWidget);
+    // سطر طريقة حساب النقاط، وبطاقة «مركزك» الثابتة.
+    expect(find.textContaining('بحسب صعوبة السؤال'), findsOneWidget);
+    expect(find.bySemanticsLabel('مركزك 2، 120 نقطة'), findsOneWidget);
 
     await tester.tap(find.text('كل الأوقات'));
     await tester.pumpAndSettle();
@@ -175,6 +178,11 @@ void main() {
     expect(find.text('ما معنى «الصمد» في قوله تعالى: ﴿الله الصمد﴾؟'), findsOneWidget);
     expect(find.text('الخالق'), findsOneWidget);
     expect(find.bySemanticsLabel('السيد الذي تصمد إليه الخلائق، الإجابة الصحيحة'), findsOneWidget);
+    // البند 15: الخياران الآخران يبقيان ظاهرين للمقارنة، والحالة نص وأيقونة مع اللون (البند 14).
+    expect(find.text('الرزاق'), findsOneWidget);
+    expect(find.text('القريب'), findsOneWidget);
+    expect(find.textContaining('الإجابة الصحيحة', findRichText: true), findsOneWidget);
+    expect(find.textContaining(RegExp(r'اختيارك$'), findRichText: true), findsOneWidget);
     expect(find.bySemanticsLabel('الخالق، اختيارك غير صحيح'), findsOneWidget);
     expect(find.text('إجابة غير صحيحة'), findsOneWidget);
   });
