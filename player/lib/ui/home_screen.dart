@@ -227,7 +227,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 20),
                 Center(
                   child: Text(
-                    'مراجعة علمية: الفريق العلمي لمركز تفسير للدراسات القرآنية',
+                    'جميع الأسئلة وأجوبتها موثّقة بمصادرها المعتمدة',
                     style: theme.textTheme.bodySmall,
                     textAlign: TextAlign.center,
                   ),

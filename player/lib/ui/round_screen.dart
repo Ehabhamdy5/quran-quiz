@@ -8,6 +8,7 @@ import 'package:pointer_interceptor/pointer_interceptor.dart';
 
 import '../data/game_api.dart';
 import '../data/models.dart';
+import 'benefit_share.dart';
 import 'brand.dart';
 import 'extras.dart';
 import 'media_view.dart';
@@ -609,6 +610,11 @@ class _BenefitCard extends StatelessWidget {
                 Expanded(child: Text('المصدر: $source', style: theme.textTheme.bodySmall)),
               ],
             ),
+          ),
+          const SizedBox(height: 4),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: BenefitShareButtons(benefit: benefit, source: source),
           ),
         ],
       ),

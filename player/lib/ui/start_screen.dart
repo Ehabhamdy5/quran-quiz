@@ -99,7 +99,7 @@ class _StartScreenState extends State<StartScreen> {
                             Text('اختبر معلوماتك القرآنية', style: theme.textTheme.headlineMedium, textAlign: TextAlign.center),
                             const SizedBox(height: 8),
                             Text(
-                              'أسئلة في التفسير ومعاني الكلمات وقصص القرآن، يراجعها الفريق العلمي لمركز تفسير.',
+                              'أسئلة في التفسير ومعاني الكلمات وقصص القرآن.',
                               style: theme.textTheme.bodyMedium,
                               textAlign: TextAlign.center,
                             ),
@@ -135,7 +135,11 @@ class _StartScreenState extends State<StartScreen> {
                               label: const Text('لدي حساب محفوظ؟ ادخل به'),
                             ),
                             const SizedBox(height: 16),
-                            Text('مراجعة علمية: الفريق العلمي لمركز تفسير', style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
+                            Text(
+                              'جميع الأسئلة وأجوبتها موثّقة بمصادرها المعتمدة',
+                              style: theme.textTheme.bodySmall,
+                              textAlign: TextAlign.center,
+                            ),
                           ],
                         ),
                       ),

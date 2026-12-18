@@ -61,6 +61,9 @@ abstract final class BrandColors {
 /// خط الواجهة الذي اختاره اللاعب (مضمَّن في assets/fonts).
 String get brandFontFamily => AppSettings.instance.fontFamily;
 
+/// رابط اللعبة الذي يُرفق بالمشاركة.
+const shareUrl = 'https://ehabhamdy5.github.io/quran-quiz/';
+
 /// أقصى عرض للمحتوى: يمنع تمدد الشاشة على الكمبيوتر.
 const readableWidth = 720.0;
 

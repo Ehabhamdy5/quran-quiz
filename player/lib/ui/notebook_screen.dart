@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/game_api.dart';
 import '../data/models.dart';
+import 'benefit_share.dart';
 import 'brand.dart';
 import 'extras.dart';
 
@@ -135,6 +136,10 @@ class _Entry extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text('المصدر: ${entry.sourceText}', style: theme.textTheme.bodySmall),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: BenefitShareButtons(benefit: entry.benefit, source: entry.sourceText),
+            ),
           ],
         ),
       ),

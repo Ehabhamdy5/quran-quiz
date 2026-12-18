@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quran_quiz/data/local_store.dart';
 import 'package:quran_quiz/data/models.dart';
+import 'package:quran_quiz/ui/benefit_share.dart';
 import 'package:quran_quiz/ui/brand.dart';
 import 'package:quran_quiz/ui/extras.dart';
 import 'package:quran_quiz/ui/home_screen.dart';
@@ -152,5 +153,21 @@ void main() {
     await tester.pumpWidget(_app(NotebookScreen(api: FakeGameApi(player: player))));
     await tester.pumpAndSettle();
     await shot('09-notebook');
+  });
+
+  testWidgets('benefit image', (tester) async {
+    tester.view.physicalSize = const Size(360 * 3, 450 * 3);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      _app(
+        const BenefitImageCard(
+          benefit: 'في الأنصار، كانوا يتحرجون من الطواف بين الصفا والمروة لأنهما كانا من شعائر الجاهلية، فنزل قوله تعالى ﴿إن الصفا والمروة من شعائر الله﴾.',
+          source: 'صحيح البخاري، كتاب التفسير، حديث عائشة رضي الله عنها',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await shot('10-benefit-image');
   });
 }

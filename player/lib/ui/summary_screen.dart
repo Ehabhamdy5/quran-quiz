@@ -12,9 +12,6 @@ import 'ornaments.dart';
 import 'round_screen.dart';
 import 'share_sheet.dart';
 
-/// رابط اللعبة الذي يُرفق بالمشاركة.
-const shareUrl = 'https://ehabhamdy5.github.io/quran-quiz/';
-
 /// نتيجة الجولة: نقاط متحركة، تقييم، أفضل نتيجة، مراجعة الأخطاء، ومشاركة وإعادة.
 class SummaryScreen extends StatefulWidget {
   const SummaryScreen({super.key, required this.summary, this.review = const [], this.api, this.categoryId});
