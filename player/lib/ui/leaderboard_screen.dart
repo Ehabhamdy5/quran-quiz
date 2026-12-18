@@ -48,21 +48,20 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                   onSelectionChanged: (s) => _change(kind: s.first),
                 ),
               ),
-              SizedBox(
-                height: minTouch,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+              // التصنيفات تلتف على سطرين بدل صف أفقي يخرج بعضه عن الشاشة.
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
                   children: [
                     ChoiceChip(label: const Text('الكل'), selected: _category == null, onSelected: (_) => _change(clearCategory: true)),
-                    for (final c in categoryNames.entries) ...[
-                      const SizedBox(width: 8),
+                    for (final c in categoryNames.entries)
                       ChoiceChip(
                         label: Text(c.value),
                         selected: _category == c.key,
                         onSelected: (_) => _change(category: c.key),
                       ),
-                    ],
                   ],
                 ),
               ),

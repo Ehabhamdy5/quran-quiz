@@ -17,6 +17,7 @@ import 'package:quran_quiz/ui/round_chrome.dart';
 import 'package:quran_quiz/ui/round_screen.dart';
 
 import 'fake_api.dart';
+import 'long_questions.dart';
 
 Widget wrap(Widget child) => MaterialApp(locale: const Locale('ar'), home: child);
 
@@ -74,7 +75,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(find.text('السؤال 1 من 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('السؤال 1 من 3'), findsOneWidget);
     await tester.tap(find.text('السيد الذي تصمد إليه الخلائق'));
     await tester.pump();
     await tester.pump();
@@ -82,7 +83,7 @@ void main() {
     expect(find.text('فائدة السؤال 1'), findsOneWidget);
     expect(find.text('المصدر: تفسير السعدي، تفسير الآية 112:1'), findsOneWidget);
 
-    await tester.tap(find.text('السؤال التالي'));
+    await tester.tap(find.text('السؤال التالي (2 من 3)'));
     await tester.pump();
     await tester.pump();
     await tester.tap(find.text('خطأ'));
@@ -91,7 +92,7 @@ void main() {
     expect(find.text('إجابة غير صحيحة'), findsOneWidget);
     expect(find.text('صواب'), findsOneWidget); // الإجابة الصحيحة تُعرض
 
-    await tester.tap(find.text('السؤال التالي'));
+    await tester.tap(find.textContaining('السؤال التالي'));
     await tester.pump();
     await tester.pump();
     await tester.tap(find.text('تأكيد الترتيب'));
@@ -121,7 +122,7 @@ void main() {
     await tester.pumpWidget(wrap(RoundScreen(api: api, categoryId: 1)));
     await tester.pump();
     await tester.pump();
-    expect(find.byType(TimerPanel), findsOneWidget);
+    expect(find.byType(TimerBar), findsOneWidget);
     expect(find.text('00:20'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 10));
@@ -222,17 +223,17 @@ void main() {
     await tester.pumpWidget(wrap(RoundScreen(api: api, categoryId: null, kind: 'daily')));
     await tester.pump();
     await tester.pump();
-    expect(find.text('السؤال 1 من 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('السؤال 1 من 3'), findsOneWidget);
     await tester.tap(find.text('السيد الذي تصمد إليه الخلائق'));
     await tester.pump();
     await tester.pump();
-    await tester.tap(find.text('السؤال التالي'));
+    await tester.tap(find.textContaining('السؤال التالي'));
     await tester.pump();
     await tester.pump();
     await tester.tap(find.text('صواب'));
     await tester.pump();
     await tester.pump();
-    await tester.tap(find.text('السؤال التالي'));
+    await tester.tap(find.textContaining('السؤال التالي'));
     await tester.pump();
     await tester.pump();
     await tester.tap(find.text('تأكيد الترتيب'));
@@ -259,7 +260,7 @@ void main() {
     await tester.pump();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('السؤال 1 من 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('السؤال 1 من 3'), findsOneWidget);
   });
 
   testWidgets('the profile shows level progress, stats and badges', (tester) async {
@@ -345,4 +346,36 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('نُسخ النص والرابط، الصقه حيث تريد'), findsOneWidget);
   });
+
+  // البند 1: أطول سؤال في البنك وأطول خيارات يظهران كاملين دون قص على أصغر شاشة جوال شائعة.
+  for (final (w, h) in [(360.0, 640.0), (390.0, 844.0)]) {
+    testWidgets('the longest questions in the bank fit a ${w.toInt()}x${h.toInt()} screen without clipping', (tester) async {
+      tester.view.physicalSize = Size(w * 3, h * 3);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final api = FakeGameApi(questions: longQuestions);
+      await tester.pumpWidget(wrap(RoundScreen(api: api, categoryId: null)));
+      await tester.pump();
+      await tester.pump();
+      for (final (i, q) in longQuestions.indexed) {
+        expect(tester.takeException(), isNull);
+        final frame = tester.getRect(find.byType(QuestionFrame));
+        expect(frame.left, greaterThanOrEqualTo(0));
+        expect(frame.right, lessThanOrEqualTo(w));
+        // النص كله داخل البطاقة، والخيار الأخير فوق الشريط السفلي.
+        final prompt = tester.getRect(find.byWidgetPredicate((x) => x is RichText && x.text.toPlainText() == q.prompt));
+        expect(frame.contains(prompt.topLeft) && frame.contains(prompt.bottomRight), isTrue, reason: 'السؤال ${i + 1} داخل البطاقة');
+        final lastOption = q.type == 'true_false' ? 'خطأ' : q.options!.last;
+        expect(tester.getRect(find.text(lastOption)).bottom, lessThan(h));
+        await tester.tap(find.text(q.type == 'true_false' ? 'صواب' : q.options!.first));
+        await tester.pump();
+        await tester.pump();
+        if (i < longQuestions.length - 1) {
+          await tester.tap(find.textContaining('السؤال التالي'));
+          await tester.pump();
+          await tester.pump();
+        }
+      }
+    });
+  }
 }
